@@ -55,6 +55,10 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+
+            //* OpenStreetMap dependencies
+            //* The OpenStreetMap library is used to display maps in the app.
+            //* @ItsDragon99
             implementation("org.osmdroid:osmdroid-android:6.1.10")
         }
         commonMain.dependencies {
