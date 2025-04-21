@@ -51,10 +51,11 @@ kotlin {
     }
     
     sourceSets {
-        
+
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+            implementation("org.osmdroid:osmdroid-android:6.1.10")
         }
         commonMain.dependencies {
             implementation(compose.runtime)
