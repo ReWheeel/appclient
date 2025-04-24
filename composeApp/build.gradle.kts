@@ -56,6 +56,10 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             implementation("org.osmdroid:osmdroid-android:6.1.10")
+
+
+            implementation("com.google.android.gms:play-services-location:21.0.1")
+
         }
         commonMain.dependencies {
             implementation(compose.runtime)

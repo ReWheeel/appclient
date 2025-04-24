@@ -31,6 +31,7 @@ fun MapComponent(
 ) {
     val context = LocalContext.current
 
+
     AndroidView(
         modifier = modifier,
         factory = {
