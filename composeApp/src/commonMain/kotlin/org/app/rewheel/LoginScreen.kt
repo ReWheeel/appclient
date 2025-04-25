@@ -2,8 +2,6 @@ package org.app.rewheel
 
 import androidx.compose.foundation.Image
 import org.jetbrains.compose.resources.painterResource
-
-
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -12,7 +10,6 @@ import androidx.compose.material.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -20,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.bike_image
-import org.jetbrains.compose.resources.ExperimentalResourceApi
+import appclient.composeapp.generated.resources.logo
 
 
 @Composable
@@ -39,19 +36,14 @@ fun LoginScreen(
         modifier = Modifier
             .fillMaxWidth()
             .height(200.dp)
-
+            .padding(bottom = 16.dp)
     ) {
-        // Here you would load your actual image
-        // Para cargar la imagen real, usa:
-
         Image(
-            painter = painterResource(Res.drawable.bike_image), // Uso correcto para KMP
-            contentDescription = null, // Idealmente, usa stringResource(Res.string.bike_desc)
+            painter = painterResource(Res.drawable.bike_image),
+            contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
-
-
     }
 
     Box(
@@ -70,20 +62,14 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             // Logo RW con icono de bicicleta
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-                modifier = Modifier.padding(8.dp)
-            ) {
-                Text(
-                    text = "RW",
-                    fontSize = 32.sp,
-                    color = Color.Black
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                // Placeholder for bicycle icon
-                Text("🚲", fontSize = 24.sp)
-            }
+            Image(
+                painter = painterResource(Res.drawable.logo),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.height(100.dp).padding(16.dp)
+            )
+
+
 
             Spacer(modifier = Modifier.height(16.dp))
 
