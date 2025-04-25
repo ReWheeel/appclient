@@ -36,7 +36,7 @@ fun LoginScreen(
         modifier = Modifier
             .fillMaxWidth()
             .height(200.dp)
-            .padding(bottom = 16.dp)
+            .padding(bottom = 24.dp)
     ) {
         Image(
             painter = painterResource(Res.drawable.bike_image),
