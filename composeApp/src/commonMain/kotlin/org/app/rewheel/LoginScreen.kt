@@ -24,7 +24,7 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 
 @Composable
-@OptIn(ExperimentalResourceApi::class)
+
 fun LoginScreen(
     onLoginClick: (email: String, password: String) -> Unit,
     onRegisterClick: () -> Unit,
@@ -34,6 +34,25 @@ fun LoginScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(200.dp)
+
+    ) {
+        // Here you would load your actual image
+        // Para cargar la imagen real, usa:
+
+        Image(
+            painter = painterResource(Res.drawable.bike_image), // Uso correcto para KMP
+            contentDescription = null, // Idealmente, usa stringResource(Res.string.bike_desc)
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+
+
+    }
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -46,24 +65,7 @@ fun LoginScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Placeholder for bike image
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(200.dp)
 
-            ) {
-                // Here you would load your actual image
-                // Para cargar la imagen real, usa:
-
-                Image(
-                    painter = painterResource(Res.drawable.bike_image), // Uso correcto para KMP
-                    contentDescription = null, // Idealmente, usa stringResource(Res.string.bike_desc)
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-
-
-            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
