@@ -2,6 +2,8 @@ package org.app.rewheel
 
 import androidx.compose.foundation.Image
 import org.jetbrains.compose.resources.painterResource
+
+
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -17,10 +19,12 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.bike_image
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
-@OptIn(ExperimentalResourceApi::class)
+
 @Composable
+@OptIn(ExperimentalResourceApi::class)
 fun LoginScreen(
     onLoginClick: (email: String, password: String) -> Unit,
     onRegisterClick: () -> Unit,
@@ -46,16 +50,17 @@ fun LoginScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(200.dp)
-                    .clip(RoundedCornerShape(8.dp))
+
             ) {
                 // Here you would load your actual image
                 // Para cargar la imagen real, usa:
-                //Image(
-                //    painter = painterResource(Res.drawable.bike_image), // Uso correcto para KMP
-                //    contentDescription = "Bicicleta", // Idealmente, usa stringResource(Res.string.bike_desc)
-                //    contentScale = ContentScale.Crop,
-                //    modifier = Modifier.fillMaxSize()
-                //)
+
+                Image(
+                    painter = painterResource(Res.drawable.bike_image), // Uso correcto para KMP
+                    contentDescription = null, // Idealmente, usa stringResource(Res.string.bike_desc)
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
 
 
             }
