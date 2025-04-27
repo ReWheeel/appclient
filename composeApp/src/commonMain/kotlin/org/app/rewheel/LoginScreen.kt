@@ -31,6 +31,7 @@ fun LoginScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
+    val orangeButton = Color(0xFFFF8D4E)
 
     Box(
         modifier = Modifier
@@ -87,7 +88,11 @@ fun LoginScreen(
                 onValueChange = { email = it },
                 label = { Text("Correo electrónico") },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
+                singleLine = true,
+                colors = TextFieldDefaults.outlinedTextFieldColors(
+                    backgroundColor = Color.White,
+                    focusedBorderColor = orangeButton
+                )
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -100,6 +105,10 @@ fun LoginScreen(
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                colors = TextFieldDefaults.outlinedTextFieldColors(
+                    backgroundColor = Color.White,
+                    focusedBorderColor = orangeButton
+                ),
                 trailingIcon = {
                     TextButton(
                         onClick = { passwordVisible = !passwordVisible },
@@ -217,6 +226,7 @@ fun SocialLoginButton(
                 "facebook" -> Color(0xFF1877F2)
                 "google" -> Color.White
                 else -> Color.Gray
+
             }
         ),
         contentPadding = PaddingValues(0.dp)

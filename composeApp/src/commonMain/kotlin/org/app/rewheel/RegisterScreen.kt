@@ -1,5 +1,6 @@
 package org.app.rewheel
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -10,11 +11,15 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.logo
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, password: String) -> Unit) {
@@ -27,7 +32,7 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, pas
     var confirmPasswordVisible by remember { mutableStateOf(false) }
 
     val orangeButton = Color(0xFFFF8D4E)
-    val backgroundColor = Color(0xFFF5F5F5)
+    val backgroundColor = Color.White
 
     Column(
         modifier = Modifier
@@ -51,21 +56,12 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, pas
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Placeholder for logo
-            Box(modifier = Modifier.height(40.dp)) {
-                Text(
-                    text = "RW",
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                // Small bicycle icon next to the logo
-                Text(
-                    text = "🚲",
-                    fontSize = 20.sp,
-                    modifier = Modifier.padding(start = 60.dp)
-                )
-            }
+            Image(
+                painter = painterResource(Res.drawable.logo),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.height(100.dp).padding(16.dp)
+            )
 
             Spacer(modifier = Modifier.weight(1f))
         }
