@@ -12,6 +12,8 @@ plugins {
 }
 
 kotlin {
+    jvm()
+
     androidTarget {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
@@ -51,10 +53,15 @@ kotlin {
     }
     
     sourceSets {
-        
+
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+            implementation("org.osmdroid:osmdroid-android:6.1.10")
+
+
+            implementation("com.google.android.gms:play-services-location:21.0.1")
+
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -65,6 +72,14 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
+
+            implementation("io.ktor:ktor-client-core:2.3.0")
+            implementation("io.ktor:ktor-client-json:2.3.0")
+            implementation("io.ktor:ktor-client-serialization:2.3.0")
+
+
+            implementation("com.ionspin.kotlin:bignum:0.3.8")
+
         }
     }
 }
