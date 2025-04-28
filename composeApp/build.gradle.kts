@@ -12,6 +12,8 @@ plugins {
 }
 
 kotlin {
+    jvm()
+
     androidTarget {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
@@ -70,6 +72,14 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
+
+            implementation("io.ktor:ktor-client-core:2.3.0")
+            implementation("io.ktor:ktor-client-json:2.3.0")
+            implementation("io.ktor:ktor-client-serialization:2.3.0")
+
+
+            implementation("com.ionspin.kotlin:bignum:0.3.8")
+
         }
     }
 }
