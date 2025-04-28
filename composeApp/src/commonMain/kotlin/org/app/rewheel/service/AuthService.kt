@@ -1,5 +1,6 @@
 package org.app.rewheel.service
 
+import org.app.rewheel.models.auth.LoginJWT
 import org.app.rewheel.models.auth.LoginUser
 import org.app.rewheel.models.auth.RegisterUser
 
