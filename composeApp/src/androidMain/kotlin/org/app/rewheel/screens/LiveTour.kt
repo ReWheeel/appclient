@@ -1,144 +1,120 @@
 package org.app.rewheel.screens
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.location.Location
-import android.util.Log
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import androidx.core.content.ContextCompat
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
-import com.google.android.gms.tasks.CancellationTokenSource
-import com.google.android.gms.tasks.Tasks
-import kotlinx.coroutines.Dispatchers
-import org.app.rewheel.components.MapComponent
-import org.osmdroid.util.GeoPoint
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
+import org.app.rewheel.components.map.MapComponent
+import org.app.rewheel.components.buttons.ButtonRide
+import org.app.rewheel.components.viewmodels.LiveTourViewModel
+
 
 @Composable
-fun LiveTour() {
-    val context = LocalContext.current
-    val fusedLocationClient = remember {
-        LocationServices.getFusedLocationProviderClient(context)
-    }
+fun LiveTour(viewModel: LiveTourViewModel) {
+    val route = viewModel.route
+    val is_tracking by viewModel.is_tracking
+    val elapsed_seconds by viewModel.elapsed_seconds
+    val initial_latitude by viewModel.initial_latitude
+    val initial_longitude by viewModel.initial_longitude
 
-    val route = remember { mutableStateListOf<GeoPoint>() }
-    var last_location by remember { mutableStateOf<Location?>(null) }
-    var total_distance by remember { mutableStateOf(0f) }
-    var is_tracking by remember { mutableStateOf(false) }
-    var elapsed_seconds by remember { mutableStateOf(0) }
+    val minutes = elapsed_seconds / 60
+    val seconds = elapsed_seconds % 60
+    val date_formated = String.format("%02d:%02d", minutes, seconds)
+    var date_time by remember { mutableStateOf(java.text.SimpleDateFormat("dd 'de' MMMM 'del' yyyy", java.util.Locale("es", "ES")).format(System.currentTimeMillis())) }
+    val orange = Color(0xFFF5853F)
 
-    LaunchedEffect(is_tracking) {
-        while (is_tracking) {
-            delay(1000)
-            elapsed_seconds++
-        }
-    }
-    LaunchedEffect(is_tracking) {
-        while (is_tracking) {
-            delay(10_000)
-            val hasPermission = ContextCompat.checkSelfPermission(
-                context, Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED
 
-            if (!hasPermission) {
-                Log.e("LiveTour", "No tiene permiso de ubicación")
-                continue
-            }
-
-            try {
-                val location = withContext(Dispatchers.IO) {
-                    Tasks.await(
-                        fusedLocationClient.getCurrentLocation(
-                            Priority.PRIORITY_HIGH_ACCURACY,
-                            CancellationTokenSource().token
-                        )
+    Column(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        Surface(
+            color = Color.White,
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentHeight()
+                .zIndex(1f)
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .padding(32.dp)
+                    .fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(end = 16.dp)
+                ) {
+                    Text(
+                        text = "Mi recorrido",
+                        color = Color.Black,
+                        style = MaterialTheme.typography.h6
+                            .copy(fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    )
+                    Text(
+                        text = "$date_time",
+                        color = Color(0xFF3700B3),
+                        style = MaterialTheme.typography.body1
                     )
                 }
 
-                location?.let {
-                    val geoPoint = GeoPoint(it.latitude, it.longitude)
-                    route.add(geoPoint)
-
-                    last_location?.let { last ->
-                        total_distance += last.distanceTo(it)
+                Box {
+                    if (!is_tracking) {
+                        val offsets = listOf(
+                            DpOffset(-1.dp, -1.dp),
+                            DpOffset(1.dp, -1.dp),
+                            DpOffset(-1.dp, 1.dp),
+                            DpOffset(1.dp, 1.dp)
+                        )
+                        offsets.forEach { offset ->
+                            Text(
+                                text = date_formated,
+                                color = orange,
+                                style = MaterialTheme.typography.h6.copy(
+                                    fontSize = 40.sp,
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                modifier = Modifier.offset(x = offset.x, y = offset.y)
+                            )
+                        }
                     }
-                    last_location = it
+                    Text(
+                        text = date_formated,
+                        color = if (is_tracking) orange else Color.White,
+                        style = MaterialTheme.typography.h6.copy(
+                            fontSize = 40.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    )
                 }
-            } catch (e: Exception) {
-                Log.e("LiveTour", "Error al obtener ubicación", e)
             }
         }
-    }
-    val minutes = elapsed_seconds / 60
-    val seconds = elapsed_seconds % 60
 
-    Column(modifier = Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(53.dp)
-                .background(Color(0xFF3700B3))
-                .zIndex(1f),
-            contentAlignment = Alignment.Center
+                .fillMaxSize()
         ) {
-            Text("Live Tour", color = Color.White, style = MaterialTheme.typography.h6)
-        }
-
-        Column(modifier = 
-            Modifier.padding(8.dp)
-            .zIndex(1f)
-        ) {
-            Text("Tiempo transcurrido: ${"%02d:%02d".format(minutes, seconds)}")
-            Text("Distancia recorrida: ${total_distance.toInt()} m")
-        }
-
-        Box(modifier = Modifier.weight(1f)) {
             MapComponent(
                 modifier = Modifier.fillMaxSize(),
+                latitude = initial_latitude,
+                longitude = initial_longitude,
                 route_points = route
             )
 
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.BottomCenter
-            ) {
-                Box(
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .background(
-                            color = if (is_tracking) Color.Red else Color.Green,
-                            shape = MaterialTheme.shapes.medium
-                        )
-                        .clickable {
-                            is_tracking = !is_tracking
-                            if (!is_tracking) {
-                                elapsed_seconds = 0
-                                total_distance = 0f
-                                route.clear()
-                                last_location = null
-                            }
-                        }
-                        .padding(horizontal = 24.dp, vertical = 12.dp)
-                ) {
-                    Text(
-                        text = if (is_tracking) "parar" else "iniiciar",
-                        color = Color.White
-                    )
-                }
-            }
+            ButtonRide(
+                is_tracking,
+                onClick = { viewModel.toggleTracking() },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+            )
         }
     }
 }

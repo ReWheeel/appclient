@@ -15,6 +15,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.compose_multiplatform
+import org.app.rewheel.components.buttons.ButtonRide
 
 @Composable
 @Preview

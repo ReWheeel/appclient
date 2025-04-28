@@ -1,7 +1,7 @@
-package org.app.rewheel.components
+package org.app.rewheel.components.map
 
 
-import android.content.Context
+import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.preference.PreferenceManager
 import androidx.compose.runtime.Composable
@@ -46,7 +46,7 @@ fun MapComponent(
                 controller.setCenter(GeoPoint(latitude, longitude))
 
                 if (route_points.isNotEmpty()) {
-                    markLine(route_points, android.graphics.Color.BLUE, this, overlays)
+                    markLine(route_points, Color.BLUE, this, overlays)
                 } else {
                     overlays.clear()
                 }
@@ -57,7 +57,7 @@ fun MapComponent(
             mapView.controller.setCenter(GeoPoint(latitude, longitude))
             mapView.overlays.clear()
             if (route_points.isNotEmpty()) {
-                markLine(route_points, android.graphics.Color.BLUE, mapView, mapView.overlays)
+                markLine(route_points, Color.BLUE, mapView, mapView.overlays)
             } else {
                 mapView.overlays.clear()
             }
@@ -84,6 +84,6 @@ fun markLine(allPoints: List<GeoPoint>, color: Int, mapView: MapView, overlays: 
     }
     mapView.overlays.add(polyline)
     for (routePoint in allPoints) {
-        markPoint(routePoint, android.graphics.Color.RED, mapView, overlays)
+        markPoint(routePoint, Color.RED, mapView, overlays)
     }
 }
