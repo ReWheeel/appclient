@@ -33,7 +33,6 @@ fun LoginScreen(
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
     val orangeButton = Color(0xFFFF8D4E)
 
     Box(

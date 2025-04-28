@@ -23,6 +23,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.app.rewheel.components.CustomTextField
 import org.app.rewheel.components.PasswordField
 import org.app.rewheel.components.CustomButton
+import org.app.rewheel.components.SocialMediaRow
+
 
 @Composable
 fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, password: String) -> Unit) {
@@ -151,6 +153,7 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, pas
         )
 
         // Social login options
+        Spacer(modifier = Modifier.height(16.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -167,17 +170,7 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, pas
         Spacer(modifier = Modifier.height(16.dp))
 
         // Social media icons
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            SocialIcon("X")
-            SocialIcon("Instagram")
-            SocialIcon("Facebook")
-            SocialIcon("Google")
-        }
+        SocialMediaRow()
     }
 }
 

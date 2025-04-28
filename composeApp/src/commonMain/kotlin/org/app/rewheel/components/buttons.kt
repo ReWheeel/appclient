@@ -1,8 +1,13 @@
 package org.app.rewheel.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
@@ -12,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.app.rewheel.screens.SocialLoginButton
 
 @Composable
 fun CustomButton(
@@ -41,3 +47,52 @@ fun CustomButton(
     }
 }
 
+@Composable
+fun SocialMediaRow(){
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+        SocialLoginButton(provider = "twitter") {}
+        SocialLoginButton(provider = "instagram") {}
+        SocialLoginButton(provider = "facebook") {}
+        SocialLoginButton(provider = "google") {}
+    }
+}
+
+@Composable
+fun SocialLoginButton(
+    provider: String,
+    onClick: () -> Unit
+) {
+    val iconText = when (provider) {
+        "twitter" -> "𝕏"
+        "instagram" -> "📸"
+        "facebook" -> "f"
+        "google" -> "G"
+        else -> "?"
+    }
+
+    Button(
+        onClick = onClick,
+        modifier = Modifier.size(48.dp),
+        shape = CircleShape,
+        colors = ButtonDefaults.buttonColors(
+            backgroundColor = when (provider) {
+                "twitter" -> Color.Black
+                "instagram" -> Color(0xFFE1306C)
+                "facebook" -> Color(0xFF1877F2)
+                "google" -> Color.White
+                else -> Color.Gray
+
+            }
+        ),
+        contentPadding = PaddingValues(0.dp)
+    ) {
+        Text(
+            text = iconText,
+            color = if (provider == "google") Color.Black else Color.White,
+            fontSize = 18.sp
+        )
+    }
+}
