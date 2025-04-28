@@ -9,6 +9,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+
+    kotlin("plugin.serialization") version "1.9.10"
 }
 
 kotlin {
@@ -73,12 +75,18 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
 
-            implementation("io.ktor:ktor-client-core:2.3.0")
-            implementation("io.ktor:ktor-client-json:2.3.0")
-            implementation("io.ktor:ktor-client-serialization:2.3.0")
+            implementation("io.ktor:ktor-client-json:2.3.4")
+            implementation("io.ktor:ktor-client-serialization:2.3.4")
 
+            implementation("io.ktor:ktor-client-content-negotiation:2.3.4")
+
+            implementation("io.ktor:ktor-client-core:2.3.4")
+            implementation("io.ktor:ktor-client-cio:2.3.4")
+            implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.4")
 
             implementation("com.ionspin.kotlin:bignum:0.3.8")
+
+
 
         }
     }

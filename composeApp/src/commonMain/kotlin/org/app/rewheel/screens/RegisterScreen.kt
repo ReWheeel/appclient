@@ -27,7 +27,7 @@ import org.app.rewheel.components.SocialMediaRow
 
 
 @Composable
-fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, password: String) -> Unit) {
+fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (name:String, email: String, password: String) -> Unit) {
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -143,7 +143,7 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, pas
             text = "Registrarse",
             onClick = {
                 // Aquí iría la lógica de registro cuando se integre el ViewModel
-                onRegisterClick(email, password)
+                onRegisterClick(name, email, password)
                 println("Registro: $name, $email, $password")
             },
             backgroundColor = orangeButton,

@@ -1,0 +1,9 @@
+package org.app.rewheel.service
+
+import org.app.rewheel.models.auth.LoginUser
+import org.app.rewheel.models.auth.RegisterUser
+
+interface AuthService {
+    suspend fun login(user: LoginUser): Boolean
+    suspend fun register(user: RegisterUser): Boolean
+}

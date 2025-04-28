@@ -12,7 +12,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            LiveTour(viewModel = LiveTourViewModel(application))
+//            LiveTour(viewModel = LiveTourViewModel(application))
+            App()
         }
     }
 }
