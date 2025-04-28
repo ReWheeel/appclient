@@ -1,4 +1,4 @@
-package org.app.rewheel
+package org.app.rewheel.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

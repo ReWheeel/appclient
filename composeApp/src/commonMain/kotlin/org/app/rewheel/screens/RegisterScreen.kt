@@ -1,4 +1,4 @@
-package org.app.rewheel
+package org.app.rewheel.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -20,6 +20,9 @@ import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.logo
 import org.jetbrains.compose.resources.painterResource
+import org.app.rewheel.components.CustomTextField
+import org.app.rewheel.components.PasswordField
+import org.app.rewheel.components.CustomButton
 
 @Composable
 fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, password: String) -> Unit) {
@@ -81,96 +84,36 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, pas
             modifier = Modifier.padding(bottom = 24.dp)
         )
 
-        // Name field
-        Text(
-            text = "Nombre",
-            fontSize = 16.sp,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        OutlinedTextField(
+        //nombre
+        CustomTextField(
             value = name,
             onValueChange = { name = it },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 16.dp),
-            shape = RoundedCornerShape(8.dp),
-            singleLine = true,
-            colors = TextFieldDefaults.outlinedTextFieldColors(
-                backgroundColor = Color.White,
-                focusedBorderColor = orangeButton
-            )
+            label = "Nombre"
         )
-
-        // Email field
-        Text(
-            text = "Correo Electrónico",
-            fontSize = 16.sp,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        OutlinedTextField(
+        Spacer(modifier = Modifier.height(16.dp))
+        //email
+        CustomTextField(
             value = email,
             onValueChange = { email = it },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 16.dp),
-            shape = RoundedCornerShape(8.dp),
-            singleLine = true,
-            colors = TextFieldDefaults.outlinedTextFieldColors(
-                backgroundColor = Color.White,
-                focusedBorderColor = orangeButton
-            )
+            label = "Correo Electronico"
         )
-
-        // Password field
+        Spacer(modifier = Modifier.height(16.dp))
+        //password
+        PasswordField(
+            value = password,
+            onValueChange = { password = it },
+            focusedBorderColor = orangeButton
+        )
+        Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = "Contraseña",
+            text = "Repita la contraseña",
             fontSize = 16.sp,
             modifier = Modifier.padding(bottom = 8.dp)
         )
-
-        OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 16.dp),
-            placeholder = { Text("Crear una contraseña") },
-            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-            trailingIcon = {
-                IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                    Text(text = if (passwordVisible) "👁️" else "👁️‍🗨️")
-                }
-            },
-            shape = RoundedCornerShape(8.dp),
-            singleLine = true,
-            colors = TextFieldDefaults.outlinedTextFieldColors(
-                backgroundColor = Color.White,
-                focusedBorderColor = orangeButton
-            )
-        )
-
-        // Confirm password field
-        OutlinedTextField(
+        PasswordField(
             value = confirmPassword,
             onValueChange = { confirmPassword = it },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 16.dp),
-            placeholder = { Text("Repita la contraseña") },
-            visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-            trailingIcon = {
-                IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
-                    Text(text = if (confirmPasswordVisible) "👁️" else "👁️‍🗨️")
-                }
-            },
-            shape = RoundedCornerShape(8.dp),
-            singleLine = true,
-            colors = TextFieldDefaults.outlinedTextFieldColors(
-                backgroundColor = Color.White,
-                focusedBorderColor = orangeButton
-            )
+            focusedBorderColor = orangeButton
         )
 
         // Terms and conditions checkbox
@@ -194,28 +137,18 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, pas
         }
 
         // Register button
-        Button(
+        CustomButton(
+            text = "Registrarse",
             onClick = {
                 // Aquí iría la lógica de registro cuando se integre el ViewModel
                 onRegisterClick(email, password)
                 println("Registro: $name, $email, $password")
             },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-                .padding(vertical = 8.dp),
-            shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.buttonColors(backgroundColor = orangeButton),
+            backgroundColor = orangeButton,
             enabled = name.isNotBlank() && email.isNotBlank() &&
                     password.isNotBlank() && confirmPassword.isNotBlank() &&
                     password == confirmPassword && termsAccepted
-        ) {
-            Text(
-                text = "Registrarse",
-                color = Color.White,
-                fontSize = 16.sp
-            )
-        }
+        )
 
         // Social login options
         Row(

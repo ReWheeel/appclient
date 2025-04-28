@@ -1,4 +1,4 @@
-package org.app.rewheel
+package org.app.rewheel.screens
 
 import androidx.compose.foundation.Image
 import org.jetbrains.compose.resources.painterResource
@@ -18,6 +18,9 @@ import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.bike_image
 import appclient.composeapp.generated.resources.logo
+import org.app.rewheel.components.CustomTextField
+import org.app.rewheel.components.PasswordField
+import org.app.rewheel.components.CustomButton
 
 
 @Composable
@@ -83,43 +86,19 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             // Email field
-            OutlinedTextField(
+            CustomTextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("Correo electrónico") },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                colors = TextFieldDefaults.outlinedTextFieldColors(
-                    backgroundColor = Color.White,
-                    focusedBorderColor = orangeButton
-                )
+                label = "Correo electrónico"
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             // Password field with visibility toggle
-            OutlinedTextField(
+            PasswordField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("Contraseña") },
-                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                colors = TextFieldDefaults.outlinedTextFieldColors(
-                    backgroundColor = Color.White,
-                    focusedBorderColor = orangeButton
-                ),
-                trailingIcon = {
-                    TextButton(
-                        onClick = { passwordVisible = !passwordVisible },
-                        contentPadding = PaddingValues(8.dp)
-                    ) {
-                        Text(
-                            text = if (passwordVisible) "👁️" else "👁️‍🗨️",
-                            fontSize = 18.sp
-                        )
-                    }
-                }
+                focusedBorderColor = orangeButton
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -139,20 +118,12 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Login button
-            Button(
+            CustomButton(
+                text = "Iniciar Sesión",
                 onClick = { onLoginClick(email, password) },
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFFFF8C42)),
-                shape = RoundedCornerShape(8.dp)
-            ) {
-                Text(
-                    "Iniciar Sesión",
-                    color = Color.White,
-                    modifier = Modifier.padding(vertical = 8.dp),
-                    fontSize = 16.sp
-                )
-            }
+                backgroundColor = Color(0xFFFF8C42),
+                modifier = Modifier
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
 

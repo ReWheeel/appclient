@@ -1,4 +1,4 @@
-package org.app.rewheel
+package org.app.rewheel.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*

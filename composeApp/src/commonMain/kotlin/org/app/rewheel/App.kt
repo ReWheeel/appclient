@@ -1,12 +1,14 @@
 package org.app.rewheel
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.delay
+import org.app.rewheel.screens.HomeScreen
+import org.app.rewheel.screens.LoginScreen
+import org.app.rewheel.screens.RegisterScreen
+import org.app.rewheel.screens.SplashScreen
 
 @Composable
 fun App() {
