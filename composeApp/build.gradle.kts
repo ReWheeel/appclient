@@ -87,6 +87,7 @@ kotlin {
             implementation("com.ionspin.kotlin:bignum:0.3.8")
 
 
+            implementation("com.russhwolf:multiplatform-settings:1.1.1")
 
         }
     }

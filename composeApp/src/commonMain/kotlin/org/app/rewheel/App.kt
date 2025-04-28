@@ -8,22 +8,30 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import org.app.rewheel.config.HttpClientProvider
-import org.app.rewheel.models.auth.LoginUser
 import org.app.rewheel.screens.HomeScreen
 import org.app.rewheel.screens.LoginScreen
 import org.app.rewheel.screens.RegisterScreen
 import org.app.rewheel.screens.SplashScreen
 import org.app.rewheel.serviceImpl.AuthServiceImpl
+import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.usescase.AuthUseCase
 
 @Composable
 fun App() {
-    val authService = remember { AuthServiceImpl(HttpClientProvider.client) }
+    val authService = remember {
+        AuthServiceImpl(
+            client = HttpClientProvider.client,
+            tokenStorage = TokenStorage
+        )
+    }
+
     val authUseCase = remember { AuthUseCase(authService) }
 
     var currentScreen by remember { mutableStateOf("splash") }
     var userEmail by remember { mutableStateOf("") }
     val coroutineScope = rememberCoroutineScope()
+
+
 
     when (currentScreen) {
         "splash" -> {
@@ -37,8 +45,12 @@ fun App() {
             LoginScreen(
                 onLoginClick = { email, password ->
                     coroutineScope.launch{
-                        val success = authUseCase.execute(email, password)
+                        println("Iniciando sesion con: " + email + " y " + password)
+                        val success = authUseCase.login(email, password)
+
                         if (success) {
+                            val token = TokenStorage.getToken()
+                            println("El token actual es: $token")
                             userEmail = email
                             currentScreen = "home"
                         } else {
@@ -62,7 +74,7 @@ fun App() {
                 onBackClick = { currentScreen = "login" },
                 onRegisterClick = {name,  email, password ->
                     coroutineScope.launch {
-                        val success = authUseCase.register(email, password)
+                        val success = authUseCase.register(name, email, password)
                         if (success) {
                             userEmail = email
                             currentScreen = "home"

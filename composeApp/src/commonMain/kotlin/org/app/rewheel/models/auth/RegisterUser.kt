@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class RegisterUser (
-//    var username: String? = null,
+    var name: String,
     var email: String,
     var password: String
 )

@@ -1,6 +1,7 @@
 package org.app.rewheel.models
 
 import com.ionspin.kotlin.bignum.integer.BigInteger
+import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -11,10 +12,12 @@ data class User(
     val email: String,
 
     val phone: String,
-//    val points: BigInteger,
+
+    @Contextual
+    val points: BigInteger,
     val photo: String?,
 //    val role: UserRole,
 //    val suscription: Suscription?,
-//    val routes: List<RouteDTO>,
+//    val routes: List<Route>,
 //    val friendships: List<Friendship>
 )
