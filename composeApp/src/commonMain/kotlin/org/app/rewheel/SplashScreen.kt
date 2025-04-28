@@ -1,0 +1,85 @@
+package org.app.rewheel
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.bike
+
+import appclient.composeapp.generated.resources.rw
+import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.painterResource
+
+@OptIn(ExperimentalResourceApi::class)
+@Composable
+fun SplashScreen(onSplashComplete: () -> Unit) {
+    val orangeColor = Color(0xFFFF7728) // Color naranja similar al de la imagen
+
+    LaunchedEffect(key1 = true) {
+        delay(2000) // Espera 2 segundos antes de navegar a la siguiente pantalla
+        onSplashComplete()
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(orangeColor),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            // Logo RW
+            Image(
+                painter = painterResource(Res.drawable.rw),//cambiar imagen
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.height(200.dp).width(350.dp).padding(16.dp)
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Texto en español
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = "Convierte cada kilómetro",
+                    color = Color.White,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Normal,
+                    textAlign = TextAlign.Center
+                )
+
+                Text(
+                    text = "en una recompensa",
+                    color = Color.White,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Normal,
+                    textAlign = TextAlign.Center
+                )
+            }
+
+            Spacer(modifier = Modifier.height(80.dp))
+
+            // Icono del ciclista
+            Image(
+                painter = painterResource(Res.drawable.bike),//cambiar imagen
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.height(150.dp).width(150.dp).padding(16.dp)
+            )
+        }
+    }
+}

@@ -149,7 +149,8 @@ fun LoginScreen(
                 Text(
                     "Iniciar Sesión",
                     color = Color.White,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    modifier = Modifier.padding(vertical = 8.dp),
+                    fontSize = 16.sp
                 )
             }
 

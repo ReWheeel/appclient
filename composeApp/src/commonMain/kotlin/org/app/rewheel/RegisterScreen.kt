@@ -218,14 +218,20 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterClick: (email: String, pas
         }
 
         // Social login options
-        Text(
-            text = "Registrate con:",
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(vertical = 16.dp),
-            fontSize = 14.sp,
-            color = Color.Gray
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Divider(modifier = Modifier.weight(1f))
+            Text(
+                text = "Registrate con:",
+                modifier = Modifier.padding(horizontal = 8.dp),
+                color = Color.Gray
+            )
+            Divider(modifier = Modifier.weight(1f))
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Social media icons
         Row(

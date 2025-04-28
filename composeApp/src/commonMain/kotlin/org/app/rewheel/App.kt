@@ -1,23 +1,28 @@
 package org.app.rewheel
 
-// En commonMain/kotlin/tu/paquete/App.kt
-
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-
-
-
+import kotlinx.coroutines.delay
 
 @Composable
 fun App() {
     // Estado para controlar la navegación
-    var currentScreen by remember { mutableStateOf("login") }
+    var currentScreen by remember { mutableStateOf("splash") } // Comenzamos con "splash"
     var userEmail by remember { mutableStateOf("") }
+
     // Mostrar la pantalla correspondiente según el estado
     when (currentScreen) {
+        "splash" -> {
+            SplashScreen(
+                onSplashComplete = {
+                    currentScreen = "login"
+                }
+            )
+        }
         "login" -> {
             LoginScreen(
                 onLoginClick = { email, password ->
@@ -58,7 +63,5 @@ fun App() {
                 }
             )
         }
-
     }
 }
-
