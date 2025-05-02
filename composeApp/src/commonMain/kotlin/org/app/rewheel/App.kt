@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import org.app.rewheel.config.HttpClientProvider
 import org.app.rewheel.models.auth.LoginUser
+import org.app.rewheel.screens.FriendsScreen
 import org.app.rewheel.screens.HomeScreen
 import org.app.rewheel.screens.LoginScreen
 import org.app.rewheel.screens.RegisterScreen
@@ -28,7 +29,7 @@ fun App() {
 
     val authUseCase = remember { AuthUseCase(authService) }
 
-    var currentScreen by remember { mutableStateOf("splash") }
+    var currentScreen by remember { mutableStateOf("friends") }
     var userEmail by remember { mutableStateOf("") }
     val coroutineScope = rememberCoroutineScope()
 
@@ -93,6 +94,11 @@ fun App() {
                     currentScreen = "login"
                     userEmail = ""
                 }
+            )
+        }
+        "friends" -> {
+            FriendsScreen(
+                onBackClick = { currentScreen = "home" },
             )
         }
     }
