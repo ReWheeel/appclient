@@ -10,6 +10,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import org.app.rewheel.config.ApiConfig
+import org.app.rewheel.models.User
 import org.app.rewheel.models.auth.LoginJWT
 import org.app.rewheel.models.auth.RegisterUser
 import org.app.rewheel.storage.TokenStorage
@@ -60,5 +61,17 @@ class AuthServiceImpl(
         return false
 
         return response.status.value == 200
+    }
+
+    override suspend fun me(): User {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun logout(): Boolean {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun googleOauth(): Boolean {
+        TODO("Not yet implemented")
     }
 }

@@ -14,11 +14,17 @@ import org.app.rewheel.screens.LoginScreen
 import org.app.rewheel.screens.RegisterScreen
 import org.app.rewheel.screens.SplashScreen
 import org.app.rewheel.serviceImpl.AuthServiceImpl
+import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.usescase.AuthUseCase
 
 @Composable
 fun App() {
-    val authService = remember { AuthServiceImpl(HttpClientProvider.client) }
+    val authService = remember {
+        AuthServiceImpl(
+            client = HttpClientProvider.client,
+            tokenStorage = TokenStorage
+        )
+    }
     val authUseCase = remember { AuthUseCase(authService) }
 
     var currentScreen by remember { mutableStateOf("splash") }
@@ -66,7 +72,7 @@ fun App() {
                 onBackClick = { currentScreen = "login" },
                 onRegisterClick = {name,  email, password ->
                     coroutineScope.launch {
-                        val success = authUseCase.register(email, password)
+                        val success = authUseCase.register(name, email, password)
                         if (success) {
                             userEmail = email
                             currentScreen = "home"
@@ -88,3 +94,4 @@ fun App() {
         }
     }
 }
+
