@@ -11,6 +11,7 @@ import org.app.rewheel.config.HttpClientProvider
 import org.app.rewheel.models.auth.LoginUser
 import org.app.rewheel.screens.FriendsScreen
 import org.app.rewheel.screens.HomeScreen
+import org.app.rewheel.screens.LeaderboardScreen
 import org.app.rewheel.screens.LoginScreen
 import org.app.rewheel.screens.RegisterScreen
 import org.app.rewheel.screens.SplashScreen
@@ -29,7 +30,7 @@ fun App() {
 
     val authUseCase = remember { AuthUseCase(authService) }
 
-    var currentScreen by remember { mutableStateOf("friends") }
+    var currentScreen by remember { mutableStateOf("leaderboard") }
     var userEmail by remember { mutableStateOf("") }
     val coroutineScope = rememberCoroutineScope()
 
@@ -98,6 +99,11 @@ fun App() {
         }
         "friends" -> {
             FriendsScreen(
+                onBackClick = { currentScreen = "home" },
+            )
+        }
+        "leaderboard" -> {
+            LeaderboardScreen(
                 onBackClick = { currentScreen = "home" },
             )
         }

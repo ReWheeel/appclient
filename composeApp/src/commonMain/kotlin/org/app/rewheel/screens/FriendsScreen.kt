@@ -53,7 +53,7 @@ fun FriendsScreen(onBackClick: () -> Unit) {
             CustomButtonWithIcon(
                 text = "Tabla de posiciones",
                 drawableResId = Res.drawable.leaderboard,
-                onClick = { },
+                onClick = { onBackClick() },
                 backgroundColor = Color(0xFFFF8C42),
                 modifier = Modifier
                     .padding(horizontal = 32.dp),
