@@ -4,6 +4,7 @@ import com.ionspin.kotlin.bignum.integer.BigInteger
 import io.ktor.client.HttpClient
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
@@ -25,8 +26,13 @@ class EventServiceImpl(
 
     override suspend fun getEventByUUID(uuid: String): Event? {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/$uuid") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token") 
             }
             handleResponseUtil(response)
             parseObjectResponseUtil(response, Event.serializer())
@@ -39,8 +45,13 @@ class EventServiceImpl(
 
     override suspend fun createEvent(event: Event): Event {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.post("${ApiConfig.BASE_URL}/events") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token") 
                 setBody(event)
             }
             handleResponseUtil(response)
@@ -53,8 +64,13 @@ class EventServiceImpl(
     }
     override suspend fun updateEvent(event: Event, uuid: String): Event {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.put("${ApiConfig.BASE_URL}/events/$uuid") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
                 setBody(event)
             }
             handleResponseUtil(response)
@@ -70,8 +86,13 @@ class EventServiceImpl(
 
     override suspend fun deleteEvent(uuid: String): String {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.delete("${ApiConfig.BASE_URL}/events/$uuid") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             response.bodyAsText()
@@ -84,8 +105,13 @@ class EventServiceImpl(
 
     override suspend fun getEventByName(name: String): Event? {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/name/$name") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseObjectResponseUtil(response, Event.serializer())
@@ -98,8 +124,13 @@ class EventServiceImpl(
 
     override suspend fun getAllEventsByLocation(location: String): List<Event> {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/location/$location") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseListResponseUtil(response, Event.serializer())
@@ -112,8 +143,13 @@ class EventServiceImpl(
 
     override suspend fun getAllEventsByPointsReward(pointsReward: BigInteger): List<Event> {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/points-reward/$pointsReward") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseListResponseUtil(response, Event.serializer())
@@ -126,8 +162,13 @@ class EventServiceImpl(
 
     override suspend fun getAllEventsByStartDate(startDate: String): List<Event> {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/start-date/$startDate") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseListResponseUtil(response, Event.serializer())
@@ -140,8 +181,13 @@ class EventServiceImpl(
 
     override suspend fun getAllEventsByEndDate(endDate: String): List<Event> {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/end-date/$endDate") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseListResponseUtil(response, Event.serializer())
@@ -154,8 +200,13 @@ class EventServiceImpl(
 
     override suspend fun getEventBySubscriptionUUID(uuid: String): List<Event> {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/subscription/$uuid") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseListResponseUtil(response, Event.serializer())
@@ -168,8 +219,13 @@ class EventServiceImpl(
 
     override suspend fun searchEvent(search: String): List<Event> {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/search?search=$search") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseListResponseUtil(response, Event.serializer())
@@ -182,8 +238,13 @@ class EventServiceImpl(
 
     override suspend fun getAllEvents(page: Int): List<Event> {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/all?page=$page") {
-                contentType(ContentType.Application.Json)
+                contentType(ContentType.Application.Json) 
+                   header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseListResponseUtil(response, Event.serializer())

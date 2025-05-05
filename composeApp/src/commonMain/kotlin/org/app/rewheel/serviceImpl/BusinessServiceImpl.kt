@@ -14,6 +14,7 @@ import org.app.rewheel.models.Business
 import org.app.rewheel.service.BusinessService
 import org.app.rewheel.storage.TokenStorage
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.put
 import org.app.rewheel.utils.*
@@ -25,8 +26,13 @@ class BusinessServiceImpl(
 
     override suspend fun allBusinesses(): List<Business> {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/business/all") {
                 contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseListResponseUtil(response, Business.serializer())
@@ -39,8 +45,13 @@ class BusinessServiceImpl(
 
     override suspend fun createBusiness(business: Business): Business {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response = client.post("${ApiConfig.BASE_URL}/business/create") {
                 contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
                 setBody(business)
             }
             handleResponseUtil(response)
@@ -55,8 +66,13 @@ class BusinessServiceImpl(
 
     override suspend fun getBusinessByUUID(uuid: String): Business {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response = client.get("${ApiConfig.BASE_URL}/business/$uuid") {
                 contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             parseObjectResponseUtil(response, Business.serializer())
@@ -70,8 +86,13 @@ class BusinessServiceImpl(
 
     override suspend fun updateBusiness(business: Business): Business {
         return  try{
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val  response = client.put("${ApiConfig.BASE_URL}/business/${business.uuid}") {
                 contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
                 setBody(business)
             }
             handleResponseUtil(response)
@@ -88,8 +109,14 @@ class BusinessServiceImpl(
         status: Boolean
     ): Boolean {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response = client.put("${ApiConfig.BASE_URL}/business/${business.uuid}/status?status=$status") {
                 contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+
                 setBody(business)
             }
             handleResponseUtil(response)
@@ -103,8 +130,13 @@ class BusinessServiceImpl(
 
     override suspend fun deleteBusiness(business: Business): Boolean {
         return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
             val response = client.delete("${ApiConfig.BASE_URL}/business/${business.uuid}") {
                 contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
             true

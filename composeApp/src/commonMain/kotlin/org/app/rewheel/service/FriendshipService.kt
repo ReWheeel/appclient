@@ -12,5 +12,5 @@ interface FriendshipService {
         uuid: String,
         friendUUID: String,
         status: String
-    ): Boolean
+    ): Friendship
 }
