@@ -30,7 +30,7 @@ import org.app.rewheel.components.TopBar
 
 
 @Composable
-fun FriendsScreen(onBackClick: () -> Unit) {
+fun FriendsScreen(onBackClick: () -> Unit, onButtonClick: (String) -> Unit) {
     LazyColumn (){
         item {
             Row (modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
@@ -43,7 +43,7 @@ fun FriendsScreen(onBackClick: () -> Unit) {
             CustomButtonWithIcon(
                 text = "Nuevo Amigo",
                 drawableResId = Res.drawable.add,
-                onClick = { },
+                onClick = { onButtonClick("searchfriends") },
                 backgroundColor = Color(0xFFFF8C42),
                 modifier = Modifier
                     .padding(horizontal = 32.dp)
@@ -53,7 +53,7 @@ fun FriendsScreen(onBackClick: () -> Unit) {
             CustomButtonWithIcon(
                 text = "Tabla de posiciones",
                 drawableResId = Res.drawable.leaderboard,
-                onClick = { onBackClick() },
+                onClick = { onButtonClick("leaderboard") },
                 backgroundColor = Color(0xFFFF8C42),
                 modifier = Modifier
                     .padding(horizontal = 32.dp),
