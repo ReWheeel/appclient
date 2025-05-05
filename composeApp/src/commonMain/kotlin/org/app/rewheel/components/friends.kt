@@ -3,7 +3,9 @@ package org.app.rewheel.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,6 +31,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.addfriend
 import appclient.composeapp.generated.resources.default
 import org.jetbrains.compose.resources.painterResource
 
@@ -128,4 +131,52 @@ fun FriendsRequestRow(){
 
     }
     Divider(color = Color.LightGray, thickness = 1.dp, modifier = Modifier.padding(horizontal = 32.dp))
+}
+
+@Composable
+fun SearchFriendsRow(){
+    Row (modifier = Modifier
+        .padding(start = 32.dp, end = 32.dp, top = 32.dp, bottom = 16.dp)
+        .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween) {
+        Image(
+            painter = painterResource(Res.drawable.default),
+            contentDescription = null,
+            modifier = Modifier
+                .height(75.dp)
+                .width(75.dp)
+                .clip(CircleShape)
+                .border(2.dp, Color(0xFFFF8C42), CircleShape),
+            contentScale = ContentScale.Crop
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Column {
+            Text(
+                text = "Natanael Cano",
+                style = MaterialTheme.typography.h6,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+
+
+            )
+
+
+                CustomButtonWithIcon(
+                    text = "Enviar solicitud",
+                    drawableResId = Res.drawable.addfriend,
+                    onClick = {  },
+                    modifier = Modifier
+                        .padding(end = 16.dp)
+                        .height(56.dp)
+                        .width(250.dp),
+                    textColor = Color.White,
+                    backgroundColor = Color(0xFFFF8C42)
+                )
+
+        }
+
+
+
+    }
 }
