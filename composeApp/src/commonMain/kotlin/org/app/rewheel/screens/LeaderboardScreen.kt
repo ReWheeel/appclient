@@ -21,10 +21,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Icon
+
 import androidx.compose.material.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.default
+import appclient.composeapp.generated.resources.crown
 import org.app.rewheel.components.TopBarCustomText
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -116,7 +115,11 @@ fun PodiumItem(user: UserRanking, crown: Boolean, height: Dp) {
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         if (crown) {
-            Icon(Icons.Default.Email, contentDescription = null, tint = Color(0xFFFF9800))
+            Image(
+                painter = painterResource(Res.drawable.crown),
+                contentDescription = "corona",
+                modifier = Modifier.size(24.dp)
+            )
         }
         Image(
             painter = painterResource(user.drawableResId),
