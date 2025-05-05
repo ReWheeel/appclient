@@ -1,6 +1,5 @@
 package org.app.rewheel.usescase
 
-import org.app.rewheel.models.auth.LoginJWT
 import org.app.rewheel.models.auth.LoginUser
 import org.app.rewheel.models.auth.RegisterUser
 import org.app.rewheel.service.AuthService

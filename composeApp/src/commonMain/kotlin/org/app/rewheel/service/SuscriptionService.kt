@@ -1,6 +1,11 @@
 package org.app.rewheel.service
 
+import org.app.rewheel.models.Suscription
+
 interface SuscriptionService {
-    //? I need to add a method to get the subscription status
-    //? @ItsDragon99
+    suspend fun getAllSuscriptions(): List<Suscription>
+    suspend fun createSuscription(suscription: Suscription): Suscription
+    suspend fun updateSuscription(suscription: Suscription): Boolean
+    suspend fun deleteSuscription(uuid: String): String
+
 }

@@ -10,6 +10,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import org.app.rewheel.config.ApiConfig
+import org.app.rewheel.errors.*
 import org.app.rewheel.models.User
 import org.app.rewheel.models.auth.LoginJWT
 import org.app.rewheel.models.auth.RegisterUser
@@ -26,49 +27,90 @@ class AuthServiceImpl(
                 contentType(ContentType.Application.Json)
                 setBody(user)
             }
-            println("El response: " + response)
-            if (response.status == HttpStatusCode.OK) {
-                val responseBody = response.body<LoginJWT>()
-                val token = responseBody.token
 
-                if (!token.isNullOrEmpty()) {
-                    tokenStorage.saveToken(token)
-                    return true
+            when (response.status) {
+                HttpStatusCode.OK -> {
+                    val token = response.body<LoginJWT>().token
+                    if (!token.isNullOrEmpty()) {
+                        tokenStorage.saveToken(token)
+                        return true
+                    } else {
+                        throw UnauthorizedException("Token is empty")
+                    }
                 }
+                HttpStatusCode.BadRequest -> throw BadRequestException("Invalid login data")
+                HttpStatusCode.Unauthorized -> throw UnauthorizedException("Invalid credentials")
+                HttpStatusCode.NotFound -> throw ResourceNotFoundException("Login endpoint not found")
+                HttpStatusCode.InternalServerError -> throw ServerErrorException("Server error during login")
+                else -> throw UnknownApiException("Unexpected status: ${response.status}")
             }
-            return false
 
+        } catch (e: GlobalException) {
+            throw e
         } catch (e: Exception) {
-            println("Error en login: ${e.message}")
-            return false
+            throw NetworkException("Network error: ${e.message}")
         }
     }
 
     override suspend fun register(user: RegisterUser): Boolean {
-//        val response: HttpResponse = client.post("${ApiConfig.BASE_URL}/auth/signup") {
-//            contentType(ContentType.Application.Json)
-//            setBody(user)
-//        }
+        try {
+            val response: HttpResponse = client.post("${ApiConfig.BASE_URL}/auth/signup") {
+                contentType(ContentType.Application.Json)
+                setBody(user)
+            }
 
-        val response: HttpResponse = client.post("${ApiConfig.BASE_URL}/auth/signup") {
-            contentType(ContentType.Application.Json)
-            setBody(user)
-        }
-        if (response.status.value == 200) {
-            println("User registered successfully")
-            return true
-        }
-        return false
+            when (response.status) {
+                HttpStatusCode.OK, HttpStatusCode.Created -> {
+                    println("User registered successfully")
+                    return true
+                }
+                HttpStatusCode.BadRequest -> throw BadRequestException("Invalid registration data")
+                HttpStatusCode.Conflict -> throw BadRequestException("User already exists")
+                HttpStatusCode.InternalServerError -> throw ServerErrorException("Server error during registration")
+                else -> throw UnknownApiException("Unexpected status: ${response.status}")
+            }
 
-        return response.status.value == 200
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
     }
 
     override suspend fun me(): User {
-        TODO("Not yet implemented")
+        val token = tokenStorage.getToken()
+        if (token == null) {
+            throw UnauthorizedException("Token not found. User is not logged in.")
+        }
+
+        val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/auth/me") {
+            contentType(ContentType.Application.Json)
+            header("Authorization", "Bearer $token")
+        }
+
+        return when (response.status) {
+            HttpStatusCode.OK -> response.body()
+            HttpStatusCode.NotFound -> throw ResourceNotFoundException("User not found")
+            HttpStatusCode.Unauthorized -> throw UnauthorizedException("Invalid or expired token")
+            else -> throw GlobalException(response.status.value, "Unexpected error: ${response.status.description}")
+        }
     }
 
     override suspend fun logout(): Boolean {
-        TODO("Not yet implemented")
+        try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("No token found. User may not be logged in.")
+            }
+            tokenStorage.clearToken()
+            return true
+        } catch (e: UnauthorizedException) {
+            throw e
+        } catch (e: NetworkException) {
+            throw e
+        } catch (e: Exception) {
+            throw InternalServerException("Unexpected error during logout: ${e.message}")
+        }
     }
 
     override suspend fun googleOauth(): Boolean {

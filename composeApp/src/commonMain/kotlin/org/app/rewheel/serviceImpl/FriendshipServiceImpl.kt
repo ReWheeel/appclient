@@ -1,15 +1,46 @@
 package org.app.rewheel.serviceImpl
 
+import io.ktor.client.HttpClient
+import io.ktor.client.request.*
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import org.app.rewheel.config.ApiConfig
+import org.app.rewheel.errors.*
 import org.app.rewheel.models.Friendship
 import org.app.rewheel.service.FriendshipService
+import org.app.rewheel.storage.TokenStorage
+import org.app.rewheel.utils.*
 
-class FriendshipServiceImpl : FriendshipService {
+class FriendshipServiceImpl(
+    private val client: HttpClient,
+    private val tokenStorage: TokenStorage
+): FriendshipService {
     override suspend fun getAllFriendships(): List<Friendship> {
-        TODO("Not yet implemented")
+        return try {
+            val response = client.get("${ApiConfig.BASE_URL}/friendships/getAllFriendships") {
+                contentType(ContentType.Application.Json)
+            }
+            handleResponseUtil(response)
+            parseListResponseUtil(response, Friendship.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
     }
 
-    override suspend fun gellMyFriendships(uuid: String): List<Friendship> {
-        TODO("Not yet implemented")
+    override suspend fun getAllMyFriendships(uuid: String): List<Friendship> {
+       return try {
+            val response = client.get("${ApiConfig.BASE_URL}/friendships/getAllMyFriendships/$uuid") {
+                contentType(ContentType.Application.Json)
+            }
+            handleResponseUtil(response)
+            parseListResponseUtil(response, Friendship.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
     }
 
     override suspend fun getMyPendingFriendships(uuid: String): List<Friendship> {

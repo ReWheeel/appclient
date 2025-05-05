@@ -4,9 +4,9 @@ import org.app.rewheel.models.Business
 
 interface BusinessService {
     suspend fun allBusinesses(): List<Business>
-    suspend fun createBusiness(business: Business): Boolean
+    suspend fun createBusiness(business: Business): Business
     suspend fun getBusinessByUUID(uuid: String): Business
-    suspend fun updateBusiness(business: Business): Boolean
-    suspend fun updateBusinessStatus(business: Business, boolean: Boolean): Boolean
-    suspend fun deleteBusiness(uuid: String): Boolean
+    suspend fun updateBusiness(business: Business): Business
+    suspend fun updateBusinessStatus(business: Business, status: Boolean): Boolean
+    suspend fun deleteBusiness(business: Business): Boolean
 }
