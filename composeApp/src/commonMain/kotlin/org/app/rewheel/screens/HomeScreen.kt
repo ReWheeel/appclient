@@ -2,30 +2,38 @@ package org.app.rewheel.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-
+import org.app.rewheel.components.CustomBottomNavBar
 
 @Composable
 fun HomeScreen(userEmail: String, onLogoutClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+    var selectedTab by remember { mutableStateOf(0) }
+
+    Box(
+        modifier = Modifier.fillMaxSize()
     ) {
-        Text(
-            text = "Hola, $userEmail 👋",
-            style = MaterialTheme.typography.h5
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(text = "Hola, $userEmail 👋", style = MaterialTheme.typography.h5)
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-        Button(onClick = onLogoutClick) {
-            Text("Cerrar sesión")
+            Button(onClick = onLogoutClick) { Text("Cerrar sesión") }
         }
+
+        CustomBottomNavBar(
+            selectedIndex = selectedTab,
+            onItemSelected = { selectedTab = it },
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
     }
 }
