@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.addfriend
 import appclient.composeapp.generated.resources.default
+import org.app.rewheel.models.User
 import org.jetbrains.compose.resources.painterResource
 
 
@@ -134,7 +135,7 @@ fun FriendsRequestRow(){
 }
 
 @Composable
-fun SearchFriendsRow(){
+fun SearchFriendsRow(user: User){
     Row (modifier = Modifier
         .padding(start = 32.dp, end = 32.dp, top = 32.dp, bottom = 16.dp)
         .fillMaxWidth(),
@@ -153,7 +154,7 @@ fun SearchFriendsRow(){
         Spacer(modifier = Modifier.width(16.dp))
         Column {
             Text(
-                text = "Natanael Cano",
+                text = user.name,
                 style = MaterialTheme.typography.h6,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

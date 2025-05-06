@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,11 +23,49 @@ import androidx.compose.ui.unit.dp
 import org.app.rewheel.components.CustomTextField
 import org.app.rewheel.components.SearchFriendsRow
 import org.app.rewheel.components.TopBarCustomText
+import org.app.rewheel.models.User
 
 
 @Composable
 fun SearchFriendsScreen(onBackClick: () -> Unit) {
-    var name by remember { mutableStateOf("") }
+    var searchText by remember { mutableStateOf("") }
+
+
+    val allUsers = remember {
+        listOf(
+            User(
+                uuid = "1",
+                nickname = "juanp",
+                name = "Juan Pérez",
+                email = "juan@ejemplo.com",
+                phone = "123456789",
+                photo = null
+            ),
+            User(
+                uuid = "2",
+                nickname = "mariag",
+                name = "María García",
+                email = "maria@ejemplo.com",
+                phone = "987654321",
+                photo = null
+            ),
+
+        )
+    }
+
+    val filteredUsers = remember(searchText) {
+        if (searchText.isEmpty()) {
+            allUsers
+        } else {
+            allUsers.filter { user ->
+                user.name.contains(searchText, ignoreCase = true) ||
+                        user.nickname.contains(searchText, ignoreCase = true)
+            }
+        }
+    }
+
+
+
 
     val bgGradient = Brush.linearGradient(
         0.0f to Color(0xFFFF5C02),
@@ -52,8 +91,8 @@ fun SearchFriendsScreen(onBackClick: () -> Unit) {
                     TopBarCustomText(onBackClick = onBackClick, text = "Buscar amigos")
                     Spacer(modifier = Modifier.height(16.dp))
                     CustomTextField(
-                        value = name,
-                        onValueChange = { name = it },
+                        value = searchText,
+                        onValueChange = { searchText = it },
                         label = "Nombre"
                     )
                     Spacer(modifier = Modifier.height(12.dp))
@@ -62,8 +101,9 @@ fun SearchFriendsScreen(onBackClick: () -> Unit) {
         }
 
         // Lista scrollable de amigos (esto puede ser muchas filas)
-        items(20) { // usa tu lista de amigos reales aquí
-            SearchFriendsRow() // Tu composable de cada fila
+        items(filteredUsers) { user ->
+            SearchFriendsRow(user = user)
         }
+
     }
 }
