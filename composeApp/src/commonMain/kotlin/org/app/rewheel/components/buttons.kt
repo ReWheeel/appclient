@@ -1,12 +1,15 @@
 package org.app.rewheel.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Button
@@ -15,9 +18,13 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.app.rewheel.screens.SocialLoginButton
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun CustomButton(
@@ -43,6 +50,44 @@ fun CustomButton(
             text = text,
             color = textColor,
             fontSize = fontSize.sp
+        )
+    }
+}
+@Composable
+fun CustomButtonWithIcon(
+    text: String,
+    drawableResId: DrawableResource,
+    onClick: () -> Unit,
+    backgroundColor: Color,
+    enabled: Boolean = true,
+    textColor: Color = Color.White,
+    fontSize: Int = 16,
+    iconSize: Dp = 24.dp,
+    iconTint: Color? = null,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier
+            .fillMaxWidth()
+            .height(56.dp)
+            .padding(vertical = 8.dp),
+        shape = RoundedCornerShape(8.dp),
+        colors = ButtonDefaults.buttonColors(backgroundColor = backgroundColor),
+        enabled = enabled
+    ) {
+        Text(
+            text = text,
+            color = textColor,
+            fontSize = fontSize.sp
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Image(
+            painter = painterResource(drawableResId),
+            contentDescription = null,
+            modifier = Modifier
+                            .size(iconSize),
+            colorFilter = iconTint?.let { ColorFilter.tint(it) }
         )
     }
 }

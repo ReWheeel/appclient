@@ -89,6 +89,11 @@ kotlin {
 
             implementation("com.russhwolf:multiplatform-settings:1.1.1")
 
+
+            implementation("cafe.adriel.voyager:voyager-navigator:1.0.0-rc06")
+            implementation("cafe.adriel.voyager:voyager-koin:1.0.0-rc06")
+            implementation("cafe.adriel.voyager:voyager-transitions:1.0.0-rc06")
+
         }
     }
 }

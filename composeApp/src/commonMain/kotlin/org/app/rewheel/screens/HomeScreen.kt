@@ -8,6 +8,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.app.rewheel.components.CustomBottomNavBar
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
 
 @Composable
 fun HomeScreen(userEmail: String, onLogoutClick: () -> Unit) {
