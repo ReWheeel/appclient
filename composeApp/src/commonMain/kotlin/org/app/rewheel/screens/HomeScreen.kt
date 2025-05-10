@@ -12,7 +12,15 @@ import org.app.rewheel.components.CustomBottomNavBar
 import org.app.rewheel.viewmodels.AuthViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.cupon
+import appclient.composeapp.generated.resources.leaderboard
+import cafe.adriel.voyager.navigator.LocalNavigator
 import kotlinx.coroutines.delay
+import org.app.rewheel.components.CustomButtonWithIcon
+import org.app.rewheel.screens.couponstore.CouponStoreScreen
+import org.app.rewheel.screens.friends.LeaderboardScreen
 
 object ViewModelProvider {
     val authViewModel = AuthViewModel()
@@ -30,7 +38,7 @@ object HomeScreen : Screen {
         }
         var selectedTab by remember { mutableStateOf(0) }
         println("email: $email")
-
+        val navigator = LocalNavigator.current!!
         Box(
             modifier = Modifier.fillMaxSize()
         ) {
@@ -46,6 +54,17 @@ object HomeScreen : Screen {
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Button(onClick = {}) { Text("Cerrar sesión") }
+
+                CustomButtonWithIcon(
+                    text = "Tabla de posiciones",
+                    drawableResId = Res.drawable.cupon,
+                    onClick = { navigator.push(CouponStoreScreen) },
+                    backgroundColor = Color(0xFFFF8C42),
+                    modifier = Modifier
+                        .padding(horizontal = 32.dp),
+                    textColor = Color.White
+                )
+
             }
 
             CustomBottomNavBar(

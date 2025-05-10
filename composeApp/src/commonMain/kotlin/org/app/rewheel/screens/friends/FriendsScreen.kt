@@ -20,15 +20,14 @@ import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.leaderboard
 import appclient.composeapp.generated.resources.add
+import appclient.composeapp.generated.resources.cupon
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import org.app.rewheel.components.CustomButtonWithIcon
 import org.app.rewheel.components.SearchRequestRow
 import org.app.rewheel.components.FriendsRow
 import org.app.rewheel.components.TopBar
-
-
-
+import org.app.rewheel.screens.couponstore.CouponStoreScreen
 
 
 object FriendsScreen : Screen {
@@ -59,6 +58,16 @@ object FriendsScreen : Screen {
                     text = "Tabla de posiciones",
                     drawableResId = Res.drawable.leaderboard,
                     onClick = { navigator.push(LeaderboardScreen) },
+                    backgroundColor = Color(0xFFFF8C42),
+                    modifier = Modifier
+                        .padding(horizontal = 32.dp),
+                    textColor = Color.White
+                )
+                val navigator = LocalNavigator.current!!
+                CustomButtonWithIcon(
+                    text = "Tabla de posiciones",
+                    drawableResId = Res.drawable.cupon,
+                    onClick = { navigator.push(CouponStoreScreen) },
                     backgroundColor = Color(0xFFFF8C42),
                     modifier = Modifier
                         .padding(horizontal = 32.dp),
