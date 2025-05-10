@@ -195,13 +195,18 @@ fun SettingsScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 16.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Default.ArrowBack, // Replace with dark mode icon
-                    contentDescription = "Dark Mode Icon",
-                    tint = Color(0xFFFF7F50),
-                    modifier = Modifier.size(24.dp)
+                Switch(
+                    checked = darkModeEnabled,
+                    onCheckedChange = {
+                        darkModeEnabled = it
+                        onDarkModeToggle(it)
+                    },
+                    modifier = Modifier.padding(start = 1.dp),
+                    colors = switchColors(
+                        checkedThumbColor = Color(0xFFFF7F50),
+                        checkedTrackColor = Color(0xFFFFC0A6)
+                    )
                 )
-
                 Text(
                     text = "Modo Oscuro",
                     modifier = Modifier
@@ -210,17 +215,7 @@ fun SettingsScreen(
                     fontSize = 16.sp
                 )
 
-                Switch(
-                    checked = darkModeEnabled,
-                    onCheckedChange = {
-                        darkModeEnabled = it
-                        onDarkModeToggle(it)
-                    },
-                    colors = switchColors(
-                        checkedThumbColor = Color(0xFFFF7F50),
-                        checkedTrackColor = Color(0xFFFFC0A6)
-                    )
-                )
+
             }
         }
 
