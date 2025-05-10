@@ -1,4 +1,4 @@
-package org.app.rewheel.components.viewmodels
+package org.app.rewheel.viewmodels
 
 
 import android.Manifest

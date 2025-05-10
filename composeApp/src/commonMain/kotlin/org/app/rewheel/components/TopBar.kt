@@ -23,18 +23,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.logo
+import cafe.adriel.voyager.navigator.LocalNavigator
 import org.jetbrains.compose.resources.painterResource
 
 
 @Composable
 fun TopBar(
-    onBackClick: () -> Unit,
 ){
+    val navigator = LocalNavigator.current!!
     Row (modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
         .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(onClick = { onBackClick() },
+        IconButton(onClick = { navigator.pop() },
             modifier = Modifier.size(42.dp)) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -53,16 +54,17 @@ fun TopBar(
 
 @Composable
 fun TopBarCustomText(
-    onBackClick: () -> Unit,
     text: String,
 ){
+    val navigator = LocalNavigator.current!!
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 32.dp, vertical = 16.dp)
     ) {
         IconButton(
-            onClick = { onBackClick() },
+            onClick = { navigator.pop()},
             modifier = Modifier
                 .size(42.dp)
                 .align(Alignment.CenterStart)

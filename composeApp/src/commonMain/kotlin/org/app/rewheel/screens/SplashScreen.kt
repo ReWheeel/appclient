@@ -17,69 +17,74 @@ import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.bike
 
 import appclient.composeapp.generated.resources.rw
+import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.LocalNavigator
 import kotlinx.coroutines.delay
+import org.app.rewheel.screens.auth.LoginScreen
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalResourceApi::class)
-@Composable
-fun SplashScreen(onSplashComplete: () -> Unit) {
-    val orangeColor = Color(0xFFFF7728) // Color naranja similar al de la imagen
+object SplashScreen : Screen {
+    @Composable
+    override fun Content() {
+        val navigator = LocalNavigator.current!!
+        val orangeColor = Color(0xFFFF7728)
+        LaunchedEffect(key1 = true) {
+            delay(2000)
+            navigator?.push(LoginScreen)
+        }
 
-    LaunchedEffect(key1 = true) {
-        delay(2000) // Espera 2 segundos antes de navegar a la siguiente pantalla
-        onSplashComplete()
-    }
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(orangeColor),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth()
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(orangeColor),
+            contentAlignment = Alignment.Center
         ) {
-            // Logo RW
-            Image(
-                painter = painterResource(Res.drawable.rw),//cambiar imagen
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.height(200.dp).width(350.dp).padding(16.dp)
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Texto en español
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = "Convierte cada kilómetro",
-                    color = Color.White,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Normal,
-                    textAlign = TextAlign.Center
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                // Logo RW
+                Image(
+                    painter = painterResource(Res.drawable.rw),//cambiar imagen
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.height(200.dp).width(350.dp).padding(16.dp)
                 )
 
-                Text(
-                    text = "en una recompensa",
-                    color = Color.White,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Normal,
-                    textAlign = TextAlign.Center
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Texto en español
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = "Convierte cada kilómetro",
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Normal,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Text(
+                        text = "en una recompensa",
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Normal,
+                        textAlign = TextAlign.Center
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(80.dp))
+
+                // Icono del ciclista
+                Image(
+                    painter = painterResource(Res.drawable.bike),//cambiar imagen
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.height(150.dp).width(150.dp).padding(16.dp)
                 )
             }
-
-            Spacer(modifier = Modifier.height(80.dp))
-
-            // Icono del ciclista
-            Image(
-                painter = painterResource(Res.drawable.bike),//cambiar imagen
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.height(150.dp).width(150.dp).padding(16.dp)
-            )
         }
     }
 }

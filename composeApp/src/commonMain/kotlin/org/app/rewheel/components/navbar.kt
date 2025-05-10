@@ -23,6 +23,11 @@ import appclient.composeapp.generated.resources.ic_navigation_black
 import appclient.composeapp.generated.resources.ic_navigation_white
 import appclient.composeapp.generated.resources.ic_people_black
 import appclient.composeapp.generated.resources.ic_people_white
+import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.Navigator
+import org.app.rewheel.screens.HomeScreen
+import org.app.rewheel.screens.friends.FriendsScreen
 import org.jetbrains.compose.resources.DrawableResource
 
 // Colores de la UI
@@ -39,6 +44,7 @@ fun CustomBottomNavBar(
     onItemSelected: (Int) -> Unit,
     modifier: Modifier
 ) {
+    val navigator = LocalNavigator.current!!
     Surface(
         modifier = modifier.fillMaxWidth(),
         elevation = 8.dp,
@@ -58,7 +64,9 @@ fun CustomBottomNavBar(
                 selectedIndex = selectedIndex,
                 iconResBlack = Res.drawable.ic_home_black,
                 iconResWhite = Res.drawable.ic_home_white,
-                onItemSelected = onItemSelected
+                onItemSelected = onItemSelected,
+                screen = HomeScreen,
+                navigator = navigator
             )
 
             // Calendar
@@ -67,7 +75,9 @@ fun CustomBottomNavBar(
                 selectedIndex = selectedIndex,
                 iconResBlack = Res.drawable.ic_calendar_black,
                 iconResWhite = Res.drawable.ic_calendar_white,
-                onItemSelected = onItemSelected
+                onItemSelected = onItemSelected,
+                screen = HomeScreen,
+                navigator = navigator
             )
 
             // Espacio central (ignorado)
@@ -79,7 +89,9 @@ fun CustomBottomNavBar(
                 selectedIndex = selectedIndex,
                 iconResBlack = Res.drawable.ic_navigation_black,
                 iconResWhite = Res.drawable.ic_navigation_white,
-                onItemSelected = onItemSelected
+                onItemSelected = onItemSelected,
+                screen = HomeScreen,
+                navigator = navigator
             )
 
             // People
@@ -88,7 +100,9 @@ fun CustomBottomNavBar(
                 selectedIndex = selectedIndex,
                 iconResBlack = Res.drawable.ic_people_black,
                 iconResWhite = Res.drawable.ic_people_white,
-                onItemSelected = onItemSelected
+                onItemSelected = onItemSelected,
+                screen = FriendsScreen,
+                navigator = navigator
             )
         }
     }
@@ -103,7 +117,9 @@ fun NavItem(
     selectedIndex: Int,
     iconResBlack: DrawableResource,
     iconResWhite: DrawableResource,
-    onItemSelected: (Int) -> Unit
+    onItemSelected: (Int) -> Unit,
+    screen: Screen,
+    navigator: Navigator
 ) {
     val isSelected = index == selectedIndex
 
@@ -112,7 +128,7 @@ fun NavItem(
             .size(52.dp)
             .clip(CircleShape)
             .background(if (isSelected) OrangeColor else Color.Transparent)
-            .clickable { onItemSelected(index) },
+            .clickable { navigator.push(screen) },
         contentAlignment = Alignment.Center
     ) {
         // Usar el icono blanco cuando está seleccionado, negro cuando no

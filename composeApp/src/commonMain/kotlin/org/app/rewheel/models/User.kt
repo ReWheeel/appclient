@@ -14,7 +14,7 @@ data class User(
     val phone: String,
 
     @Contextual
-    val points: BigInteger,
+    val points: BigInteger?,
     val photo: String?,
 //    val role: UserRole,
 //    val suscription: Suscription?,

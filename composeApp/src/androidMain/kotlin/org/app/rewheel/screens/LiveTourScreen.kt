@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import org.app.rewheel.components.map.MapComponent
 import org.app.rewheel.components.buttons.ButtonRide
-import org.app.rewheel.components.viewmodels.LiveTourViewModel
+import org.app.rewheel.viewmodels.LiveTourViewModel
 
 
 @Composable
