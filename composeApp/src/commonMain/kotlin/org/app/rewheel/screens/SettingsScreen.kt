@@ -15,7 +15,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,7 +72,7 @@ fun SettingsScreen(
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
                 )
-                // Here you'd add your bicycle icon
+                // Aquí podrías añadir tu icono de bicicleta
             }
         }
 
@@ -152,7 +151,7 @@ fun SettingsScreen(
             SettingsItem(
                 icon = {
                     Icon(
-                        imageVector = Icons.Default.Info, // Replace with terms icon
+                        imageVector = Icons.Default.Info,
                         contentDescription = "Terms Icon",
                         tint = Color(0xFFFF7F50),
                         modifier = Modifier.size(24.dp)
@@ -177,7 +176,7 @@ fun SettingsScreen(
             SettingsItem(
                 icon = {
                     Icon(
-                        imageVector = Icons.Default.ArrowBack, // Replace with language icon
+                        imageVector = Icons.Default.ArrowBack,
                         contentDescription = "Language Icon",
                         tint = Color(0xFFFF7F50),
                         modifier = Modifier.size(24.dp)
@@ -201,7 +200,7 @@ fun SettingsScreen(
                         darkModeEnabled = it
                         onDarkModeToggle(it)
                     },
-                    modifier = Modifier.padding(start = 1.dp),
+                    modifier = Modifier.padding(start = 3.dp),
                     colors = switchColors(
                         checkedThumbColor = Color(0xFFFF7F50),
                         checkedTrackColor = Color(0xFFFFC0A6)
@@ -214,7 +213,6 @@ fun SettingsScreen(
                         .padding(start = 16.dp),
                     fontSize = 16.sp
                 )
-
 
             }
         }
@@ -234,7 +232,7 @@ fun SettingsScreen(
             shape = RoundedCornerShape(8.dp)
         ) {
             Text(
-                text = "Cerrar sesion",
+                text = "Cerrar sesión",
                 color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium
@@ -273,12 +271,19 @@ fun SettingsItem(
             .clickable { onClick() }
             .padding(horizontal = 16.dp, vertical = 16.dp)
     ) {
-        icon()
+        // Espacio fijo para el icono y centrado
+        Box(
+            modifier = Modifier
+                .size(40.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            icon()
+        }
 
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(start = 16.dp)
+                .padding(start = 32.dp)
         ) {
             Text(
                 text = title,
