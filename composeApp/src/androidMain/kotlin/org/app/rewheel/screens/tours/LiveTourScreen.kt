@@ -1,10 +1,17 @@
 package org.app.rewheel.screens
 
+import android.Manifest
 import android.app.Application
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.AlertDialog
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
+import androidx.compose.material.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,6 +22,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import androidx.core.content.ContextCompat
 import cafe.adriel.voyager.core.screen.Screen
 import org.app.rewheel.components.map.MapComponent
 import org.app.rewheel.components.buttons.ButtonRide
@@ -26,12 +34,12 @@ object LiveTourScreen : Screen {
     override fun Content() {
         val context = LocalContext.current.applicationContext as Application
         val viewModel: LiveTourViewModel = remember { LiveTourViewModel(context) }
-
         val route = viewModel.route
         val is_tracking by viewModel.is_tracking
         val elapsed_seconds by viewModel.elapsed_seconds
         val initial_latitude by viewModel.initial_latitude
         val initial_longitude by viewModel.initial_longitude
+        val location_ready by viewModel.location_ready
 
         val minutes = elapsed_seconds / 60
         val seconds = elapsed_seconds % 60
@@ -44,9 +52,49 @@ object LiveTourScreen : Screen {
                 ).format(System.currentTimeMillis())
             )
         }
+
+        var showPermissionDialog by remember { mutableStateOf(false) }
+        val permissionLauncher = rememberLauncherForActivityResult (
+            contract = ActivityResultContracts.RequestPermission(),
+            onResult = { isGranted ->
+                if (isGranted) {
+                    viewModel.checkInitialLocation()
+                } else {
+                    showPermissionDialog = true
+                }
+            }
+        )
+        LaunchedEffect(Unit) {
+            val permission = Manifest.permission.ACCESS_FINE_LOCATION
+            val granted = ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                permissionLauncher.launch(permission)
+            } else {
+                viewModel.checkInitialLocation()
+            }
+        }
+        if (showPermissionDialog) {
+            AlertDialog(
+                onDismissRequest = {},
+                confirmButton = {
+                    TextButton(onClick = {
+                        showPermissionDialog = false
+                        permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                    }) {
+                        Text("Conceder permiso")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showPermissionDialog = false }) {
+                        Text("Cancelar")
+                    }
+                },
+                title = { Text("Permiso de ubicación requerido") },
+                text = { Text("Esta aplicación necesita acceso a tu ubicación para mostrar el mapa.") }
+            )
+        }
+
         val orange = Color(0xFFF5853F)
-
-
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
@@ -116,21 +164,25 @@ object LiveTourScreen : Screen {
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                MapComponent(
-                    modifier = Modifier.fillMaxSize(),
-                    latitude = initial_latitude,
-                    longitude = initial_longitude,
-                    route_points = route
-                )
-
-                ButtonRide(
-                    is_tracking,
-                    onClick = { viewModel.toggleTracking() },
-                    modifier = Modifier
-                        .padding(56.dp)
-                        .align(Alignment.BottomCenter)
-                )
+                if (location_ready) {
+                    MapComponent(
+                        modifier = Modifier.fillMaxSize(),
+                        latitude = initial_latitude,
+                        longitude = initial_longitude,
+                        route_points = route
+                    )
+                    ButtonRide(
+                        is_tracking,
+                        onClick = { viewModel.toggleTracking() },
+                        modifier = Modifier
+                            .padding(56.dp)
+                            .align(Alignment.BottomCenter)
+                    )
+                } else {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                }
             }
+
         }
     }
 }

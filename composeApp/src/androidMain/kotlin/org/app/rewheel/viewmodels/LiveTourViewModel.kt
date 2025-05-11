@@ -29,7 +29,7 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
     var elapsed_seconds = mutableStateOf(0)
     var initial_latitude = mutableStateOf(19.4326)
     var initial_longitude = mutableStateOf(-99.1332)
-
+    var location_ready = mutableStateOf(false)
     init {
         checkInitialLocation()
     }
@@ -101,7 +101,7 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
         }
     }
 
-    private fun checkInitialLocation() {
+    fun checkInitialLocation() {
         val hasPermission = ContextCompat.checkSelfPermission(
             context, Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
@@ -119,11 +119,14 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
                     location?.let {
                         initial_latitude.value = it.latitude
                         initial_longitude.value = it.longitude
+                        location_ready.value = true
                     }
                 } catch (e: Exception) {
                     Log.e("LiveTourViewModel", "Error obteniendo ubicación inicial", e)
                 }
             }
+        } else {
+            Log.e("LiveTourViewModel", "No tiene permiso de ubicación")
         }
     }
 }
