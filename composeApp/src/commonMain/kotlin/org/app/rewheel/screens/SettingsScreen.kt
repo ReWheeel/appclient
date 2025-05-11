@@ -1,9 +1,12 @@
 package org.app.rewheel.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
@@ -23,7 +26,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.logo
 import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalResourceApi::class)
 @Composable
@@ -38,11 +44,13 @@ fun SettingsScreen(
     onLogoutClick: () -> Unit
 ) {
     var darkModeEnabled by remember { mutableStateOf(false) }
+    val scrollState = rememberScrollState()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
+            .verticalScroll(scrollState)
             .padding(16.dp)
     ) {
         // Top bar with back button and logo
@@ -63,17 +71,20 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Logo text "RW" with bicycle icon
+            // Logo bicycle Image
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    text = "RW",
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold
+                Image(
+                    painter = painterResource(Res.drawable.logo),
+                    contentDescription = "Logo Bicicleta",
+                    modifier = Modifier.size(150.dp)
+
                 )
-                // Aquí podrías añadir tu icono de bicicleta
             }
+
+
         }
 
         // Settings title
@@ -217,7 +228,7 @@ fun SettingsScreen(
             }
         }
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(24.dp))
 
         // Logout Button
         androidx.compose.material.Button(
