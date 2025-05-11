@@ -27,7 +27,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.help
+import appclient.composeapp.generated.resources.language
 import appclient.composeapp.generated.resources.logo
+import appclient.composeapp.generated.resources.person
+import appclient.composeapp.generated.resources.profile
+import appclient.composeapp.generated.resources.security
+import appclient.composeapp.generated.resources.terms
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
@@ -106,10 +112,9 @@ fun SettingsScreen(
         SettingsSection {
             SettingsItem(
                 icon = {
-                    Icon(
-                        imageVector = Icons.Default.Person,
-                        contentDescription = "Profile Icon",
-                        tint = Color(0xFFFF7F50),
+                    Image(
+                        painter = painterResource(Res.drawable.profile),
+                        contentDescription = "Icono Perfil",
                         modifier = Modifier.size(24.dp)
                     )
                 },
@@ -121,10 +126,9 @@ fun SettingsScreen(
 
             SettingsItem(
                 icon = {
-                    Icon(
-                        imageVector = Icons.Default.Lock,
-                        contentDescription = "Security Icon",
-                        tint = Color(0xFFFF7F50),
+                    Image(
+                        painter = painterResource(Res.drawable.security),
+                        contentDescription = "Seguridad perfil",
                         modifier = Modifier.size(24.dp)
                     )
                 },
@@ -146,10 +150,9 @@ fun SettingsScreen(
         SettingsSection {
             SettingsItem(
                 icon = {
-                    Icon(
-                        imageVector = Icons.Default.Search,
-                        contentDescription = "Help Icon",
-                        tint = Color(0xFFFF7F50),
+                    Image(
+                        painter = painterResource(Res.drawable.help),
+                        contentDescription = "Ayuda",
                         modifier = Modifier.size(24.dp)
                     )
                 },
@@ -161,10 +164,9 @@ fun SettingsScreen(
 
             SettingsItem(
                 icon = {
-                    Icon(
-                        imageVector = Icons.Default.Info,
-                        contentDescription = "Terms Icon",
-                        tint = Color(0xFFFF7F50),
+                    Image(
+                        painter = painterResource(Res.drawable.terms),
+                        contentDescription = "Terminos exclamation",
                         modifier = Modifier.size(24.dp)
                     )
                 },
@@ -186,10 +188,9 @@ fun SettingsScreen(
         SettingsSection {
             SettingsItem(
                 icon = {
-                    Icon(
-                        imageVector = Icons.Default.ArrowBack,
-                        contentDescription = "Language Icon",
-                        tint = Color(0xFFFF7F50),
+                    Image(
+                        painter = painterResource(Res.drawable.language),
+                        contentDescription = "Lenguage",
                         modifier = Modifier.size(24.dp)
                     )
                 },
