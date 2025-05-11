@@ -37,7 +37,7 @@ import org.jetbrains.compose.resources.painterResource
 fun SettingsScreen(
     onBackClicked: () -> Unit,
     onEditProfileClick: () -> Unit,
-    onSecurityClick: () -> Unit,
+    onSuscriptionClick: () -> Unit,
     onHelpSupportClick: () -> Unit,
     onTermsConditionsClick: () -> Unit,
     onLanguageClick: () -> Unit,
@@ -123,12 +123,12 @@ fun SettingsScreen(
                 icon = {
                     Image(
                         painter = painterResource(Res.drawable.security),
-                        contentDescription = "Seguridad perfil",
+                        contentDescription = "Suscripcion",
                         modifier = Modifier.size(24.dp)
                     )
                 },
-                title = "Seguridad",
-                onClick = onSecurityClick
+                title = "Suscripción",
+                onClick = onSuscriptionClick
             )
         }
 
