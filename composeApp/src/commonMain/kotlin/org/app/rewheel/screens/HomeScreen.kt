@@ -56,7 +56,7 @@ object HomeScreen : Screen {
                 Button(onClick = {}) { Text("Cerrar sesión") }
 
                 CustomButtonWithIcon(
-                    text = "Tabla de posiciones",
+                    text = "Tienda de cupones",
                     drawableResId = Res.drawable.cupon,
                     onClick = { navigator.push(CouponStoreScreen) },
                     backgroundColor = Color(0xFFFF8C42),

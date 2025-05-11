@@ -93,7 +93,6 @@ class SearchFriendsScreen(private val initialName: String) : Screen {
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(bgGradient)
-                        .padding(horizontal = 16.dp, vertical = 24.dp)
                 ) {
                     Column {
                         TopBarCustomText(text = "Buscar amigos")
@@ -101,7 +100,8 @@ class SearchFriendsScreen(private val initialName: String) : Screen {
                         CustomTextField(
                             value = searchText,
                             onValueChange = { searchText = it },
-                            label = "Nombre"
+                            label = "Nombre",
+                            modifier = Modifier.padding(horizontal = 32.dp)
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                     }

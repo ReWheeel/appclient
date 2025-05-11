@@ -52,6 +52,7 @@ fun TopBar(
     }
 }
 
+
 @Composable
 fun TopBarCustomText(
     text: String,
@@ -61,7 +62,7 @@ fun TopBarCustomText(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 32.dp, vertical = 16.dp)
+            .padding(start = 32.dp, end = 32.dp,top = 38.dp, bottom = 12.dp)
     ) {
         IconButton(
             onClick = { navigator.pop()},
