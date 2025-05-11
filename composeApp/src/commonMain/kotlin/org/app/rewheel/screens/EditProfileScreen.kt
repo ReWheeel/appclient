@@ -30,7 +30,11 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.camera
+import appclient.composeapp.generated.resources.default_profile
 import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.zIndex
 
 @Composable
 fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
@@ -90,37 +94,40 @@ fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
         ) {
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Imagen de perfil
+            // Imagen de perfil con botón flotante para cambiarla
             Box(
                 modifier = Modifier
                     .size(120.dp)
-                    .clip(CircleShape)
-                    .border(2.dp, orangeColor, CircleShape)
+                    .wrapContentSize(Alignment.Center)
             ) {
-                // Imagen por defecto
-   /*             Image(
-                    painter = painterResource(),
+                // Imagen de perfil
+                Image(
+                    painter = painterResource(Res.drawable.default_profile),
                     contentDescription = "Imagen de perfil por defecto",
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-               )*/
+                    modifier = Modifier
+                        .size(120.dp)
+                        .clip(CircleShape)
+                        .border(2.dp, orangeColor, CircleShape)
+                )
 
-                // Ícono para cambiar la imagen (simplificado como un círculo naranja)
+                // Ícono de cámara flotante
                 Box(
                     modifier = Modifier
                         .size(36.dp)
                         .align(Alignment.BottomEnd)
+                        .offset(x = 4.dp, y = 8.dp)
                         .clip(CircleShape)
-                        .background(orangeColor)
-                        .clickable(onClick = onImagePick),
+                        .background(Color.White)
+                        .clickable(onClick = onImagePick)
+                        .zIndex(1f),
                     contentAlignment = Alignment.Center
                 ) {
-                    // Foto de perfil
-                    Box(
-                        modifier = Modifier
-                            .size(20.dp)
-                            .clip(CircleShape)
-                            .background(Color.White)
+                    Image(
+                        painter = painterResource(Res.drawable.camera),
+                        contentDescription = "Ícono cámara",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
             }
@@ -163,7 +170,6 @@ fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
                 )
             }
 
-            // Espaciado al final para mejor experiencia de desplazamiento
             Spacer(modifier = Modifier.height(24.dp))
         }
     }
@@ -177,6 +183,8 @@ fun FormField(
     keyboardType: KeyboardType = KeyboardType.Text,
     isPassword: Boolean = false
 ) {
+    val orangeColor = Color(0xFFFF7F50)
+
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = label,
@@ -192,7 +200,12 @@ fun FormField(
                 .padding(bottom = 16.dp),
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-            visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None
+            visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
+            colors = androidx.compose.material.TextFieldDefaults.outlinedTextFieldColors(
+                focusedBorderColor = orangeColor,
+                unfocusedBorderColor = Color.Gray,
+                cursorColor = orangeColor
+            )
         )
     }
 }
