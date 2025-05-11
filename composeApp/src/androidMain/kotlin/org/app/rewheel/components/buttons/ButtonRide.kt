@@ -2,7 +2,6 @@ package org.app.rewheel.components.buttons
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,11 +17,11 @@ import androidx.compose.ui.unit.dp
 import org.app.rewheel.R
 
 @Composable
-actual fun ButtonRide(is_active: Boolean, onClick: () -> Unit, modifier: Modifier) {
+fun ButtonRide(is_active: Boolean, onClick: () -> Unit, modifier: Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier
-            .padding(56.dp)
+//            .padding(56.dp)
             .size(104.dp)
             .clip(CircleShape)
             .background(

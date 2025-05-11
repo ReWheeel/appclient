@@ -64,6 +64,37 @@ kotlin {
 
             implementation("com.google.android.gms:play-services-location:21.0.1")
 
+
+
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.material)
+            implementation(compose.ui)
+            implementation(compose.components.resources)
+            implementation(compose.components.uiToolingPreview)
+            implementation(libs.androidx.lifecycle.viewmodel)
+            implementation(libs.androidx.lifecycle.runtime.compose)
+
+            implementation("io.ktor:ktor-client-json:2.3.4")
+            implementation("io.ktor:ktor-client-serialization:2.3.4")
+
+            implementation("io.ktor:ktor-client-content-negotiation:2.3.4")
+
+            implementation("io.ktor:ktor-client-core:2.3.4")
+            implementation("io.ktor:ktor-client-cio:2.3.4")
+            implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.4")
+
+            implementation("com.ionspin.kotlin:bignum:0.3.8")
+
+
+            implementation("com.russhwolf:multiplatform-settings:1.1.1")
+
+
+            implementation("cafe.adriel.voyager:voyager-navigator:1.0.0-rc06")
+            implementation("cafe.adriel.voyager:voyager-koin:1.0.0-rc06")
+            implementation("cafe.adriel.voyager:voyager-transitions:1.0.0-rc06")
+
+
         }
         commonMain.dependencies {
             implementation(compose.runtime)

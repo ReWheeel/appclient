@@ -1,6 +1,7 @@
 package org.app.rewheel.components
 
 
+import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,6 +14,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Image
+import androidx.compose.ui.platform.LocalContext
 import appclient.composeapp.generated.resources.Res
 import org.jetbrains.compose.resources.painterResource
 import appclient.composeapp.generated.resources.ic_home_black
@@ -26,8 +28,11 @@ import appclient.composeapp.generated.resources.ic_people_white
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.Navigator
+import org.app.rewheel.components.buttons.ButtonRide
 import org.app.rewheel.screens.HomeScreen
+import org.app.rewheel.screens.LiveTourScreen
 import org.app.rewheel.screens.friends.FriendsScreen
+import org.app.rewheel.viewmodels.LiveTourViewModel
 import org.jetbrains.compose.resources.DrawableResource
 
 // Colores de la UI
@@ -53,7 +58,7 @@ fun CustomBottomNavBar(
         Row(
             modifier = modifier
                 .fillMaxWidth()
-                .height(60.dp)
+                .height(80.dp)
                 .padding(horizontal = 8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
@@ -80,8 +85,19 @@ fun CustomBottomNavBar(
                 navigator = navigator
             )
 
-            // Espacio central (ignorado)
-            Spacer(modifier = modifier.width(48.dp))
+
+            ButtonRide(
+                modifier = Modifier,
+                is_active = false,
+                onClick = {
+                    navigator.push(
+                        LiveTourScreen
+                    )
+                }
+            )
+
+//            // Espacio central (ignorado)
+//            Spacer(modifier = modifier.width(48.dp))
 
             // Navigation
             NavItem(
