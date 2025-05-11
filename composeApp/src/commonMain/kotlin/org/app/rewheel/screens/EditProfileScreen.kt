@@ -37,7 +37,7 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.zIndex
 
 @Composable
-fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
+fun EditProfileScreen(onBackClicked: () -> Unit, onImagePick: () -> Unit) {
 
     var nombre by remember { mutableStateOf("Oliver Mondragon Reyes") }
     var correo by remember { mutableStateOf("oliver@mail.com") }
@@ -53,7 +53,7 @@ fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
             .fillMaxSize()
             .background(Color.White)
     ) {
-        // Barra superior
+        // Top bar
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -61,7 +61,7 @@ fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(
-                onClick = onNavigateBack,
+                onClick = onBackClicked,
                 modifier = Modifier.size(40.dp)
             ) {
                 Icon(
@@ -84,7 +84,7 @@ fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
             Spacer(modifier = Modifier.size(40.dp))
         }
 
-        // Contenido
+        // Content
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -94,13 +94,13 @@ fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
         ) {
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Imagen de perfil con botón flotante para cambiarla
+            // Container
             Box(
                 modifier = Modifier
                     .size(120.dp)
                     .wrapContentSize(Alignment.Center)
             ) {
-                // Imagen de perfil
+                // Default profile pic
                 Image(
                     painter = painterResource(Res.drawable.default_profile),
                     contentDescription = "Imagen de perfil por defecto",
@@ -111,7 +111,7 @@ fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
                         .border(2.dp, orangeColor, CircleShape)
                 )
 
-                // Ícono de cámara flotante
+                // Camera Icon
                 Box(
                     modifier = Modifier
                         .size(36.dp)
@@ -150,7 +150,7 @@ fun EditProfileScreen(onNavigateBack: () -> Unit, onImagePick: () -> Unit) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Botón para guardar cambios
+            // Save Btn
             Button(
                 onClick = { /* Aquí iría la lógica para guardar cambios */ },
                 modifier = Modifier

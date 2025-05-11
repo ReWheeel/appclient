@@ -26,7 +26,7 @@ import appclient.composeapp.generated.resources.circle_arrow_right
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun MySuscriptionScreen(onBackPressed: () -> Unit) {
+fun MySuscriptionScreen(onBackClicked: () -> Unit) {
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colors.background
@@ -36,14 +36,14 @@ fun MySuscriptionScreen(onBackPressed: () -> Unit) {
                 .fillMaxSize()
                 .padding(16.dp)
         ) {
-            // Top Bar with back button
+            // Top Bar
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onBackPressed) {
+                IconButton(onClick = onBackClicked) {
                     Icon(
                         imageVector = Icons.Default.ArrowBack,
                         contentDescription = "Volver atrás"
@@ -65,7 +65,7 @@ fun MySuscriptionScreen(onBackPressed: () -> Unit) {
                 text = "¡Bienvenido a\nReWheel Pro!",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFF78C35), // Orange color
+                color = Color(0xFFF78C35),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -93,7 +93,7 @@ fun MySuscriptionScreen(onBackPressed: () -> Unit) {
             // Benefits Card
             Card(
                 shape = RoundedCornerShape(16.dp),
-                backgroundColor = Color(0xFFFDD6BD), // Light orange/peach background
+                backgroundColor = Color(0xFFFDD6BD),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(

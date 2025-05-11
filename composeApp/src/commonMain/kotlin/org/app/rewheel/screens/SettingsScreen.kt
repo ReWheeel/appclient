@@ -14,10 +14,6 @@ import androidx.compose.material.Switch
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +26,6 @@ import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.help
 import appclient.composeapp.generated.resources.language
 import appclient.composeapp.generated.resources.logo
-import appclient.composeapp.generated.resources.person
 import appclient.composeapp.generated.resources.profile
 import appclient.composeapp.generated.resources.security
 import appclient.composeapp.generated.resources.terms
@@ -40,7 +35,7 @@ import org.jetbrains.compose.resources.painterResource
 @OptIn(ExperimentalResourceApi::class)
 @Composable
 fun SettingsScreen(
-    onBackClick: () -> Unit,
+    onBackClicked: () -> Unit,
     onEditProfileClick: () -> Unit,
     onSecurityClick: () -> Unit,
     onHelpSupportClick: () -> Unit,
@@ -59,13 +54,13 @@ fun SettingsScreen(
             .verticalScroll(scrollState)
             .padding(16.dp)
     ) {
-        // Top bar with back button and logo
+        // Top bar
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(bottom = 24.dp)
         ) {
             IconButton(
-                onClick = onBackClick,
+                onClick = onBackClicked,
                 modifier = Modifier.size(40.dp)
             ) {
                 Icon(
@@ -77,7 +72,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Logo bicycle Image
+            // Logo
             Row(
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier.fillMaxWidth()
@@ -283,7 +278,7 @@ fun SettingsItem(
             .clickable { onClick() }
             .padding(horizontal = 16.dp, vertical = 16.dp)
     ) {
-        // Espacio fijo para el icono y centrado
+
         Box(
             modifier = Modifier
                 .size(40.dp),
@@ -312,7 +307,7 @@ fun SettingsItem(
     }
 }
 
-// Helper functions to replicate Material3 functionality with Material2
+//Helpers
 @Composable
 fun buttonColors(
     backgroundColor: Color,
