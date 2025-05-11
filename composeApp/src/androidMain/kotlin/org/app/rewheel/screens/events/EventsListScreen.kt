@@ -33,6 +33,7 @@ import appclient.composeapp.generated.resources.madero_background
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import org.app.rewheel.components.CustomBottomNavBar
+import org.app.rewheel.screens.HomeScreen
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
@@ -139,6 +140,7 @@ object EventListScreen : Screen {
                         onClick = {
                             // Aquí podrías navegar a una pantalla de detalles del evento
                             println("Evento seleccionado: ${event.title}")
+                            navigator.push(EventDetailScreen(event.id))
                             // Ejemplo: navigator.push(EventDetailScreen(event.id))
                         }
                     )
