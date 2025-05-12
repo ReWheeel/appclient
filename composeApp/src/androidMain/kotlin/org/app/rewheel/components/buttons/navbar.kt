@@ -32,6 +32,7 @@ import org.app.rewheel.components.buttons.ButtonRide
 import org.app.rewheel.screens.HomeScreen
 import org.app.rewheel.screens.LiveTourScreen
 import org.app.rewheel.screens.friends.FriendsScreen
+import org.app.rewheel.screens.events.EventListScreen
 import org.app.rewheel.viewmodels.LiveTourViewModel
 import org.jetbrains.compose.resources.DrawableResource
 
@@ -81,7 +82,7 @@ fun CustomBottomNavBar(
                 iconResBlack = Res.drawable.ic_calendar_black,
                 iconResWhite = Res.drawable.ic_calendar_white,
                 onItemSelected = onItemSelected,
-                screen = HomeScreen,
+                screen = EventListScreen,
                 navigator = navigator
             )
 
