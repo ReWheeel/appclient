@@ -26,10 +26,10 @@ import org.app.rewheel.components.CustomButtonWithIcon
 import org.app.rewheel.components.SearchRequestRow
 import org.app.rewheel.components.FriendsRow
 import org.app.rewheel.components.TopBar
+import org.app.rewheel.screens.couponstore.CouponStoreScreen
 
 
-
-
+import org.app.rewheel.R
 
 object FriendsScreen : Screen {
     @Composable
@@ -47,7 +47,7 @@ object FriendsScreen : Screen {
                 Spacer(modifier = Modifier.height(16.dp))
                 CustomButtonWithIcon(
                     text = "Nuevo Amigo",
-                    drawableResId = Res.drawable.add,
+                    drawableResId = R.drawable.add,
                     onClick = { navigator.push(SearchFriendsScreen("Hol"))},
                     backgroundColor = Color(0xFFFF8C42),
                     modifier = Modifier
@@ -57,8 +57,18 @@ object FriendsScreen : Screen {
                 )
                 CustomButtonWithIcon(
                     text = "Tabla de posiciones",
-                    drawableResId = Res.drawable.leaderboard,
+                    drawableResId = R.drawable.leaderboard,
                     onClick = { navigator.push(LeaderboardScreen) },
+                    backgroundColor = Color(0xFFFF8C42),
+                    modifier = Modifier
+                        .padding(horizontal = 32.dp),
+                    textColor = Color.White
+                )
+                val navigator = LocalNavigator.current!!
+                CustomButtonWithIcon(
+                    text = "Tienda de cupones",
+                    drawableResId = R.drawable.cupon,
+                    onClick = { navigator.push(CouponStoreScreen) },
                     backgroundColor = Color(0xFFFF8C42),
                     modifier = Modifier
                         .padding(horizontal = 32.dp),

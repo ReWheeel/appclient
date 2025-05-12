@@ -35,6 +35,7 @@ import appclient.composeapp.generated.resources.addfriend
 import appclient.composeapp.generated.resources.default
 import org.app.rewheel.models.User
 import org.jetbrains.compose.resources.painterResource
+import org.app.rewheel.R
 
 
 
@@ -165,7 +166,7 @@ fun SearchFriendsRow(user:User){
 
                 CustomButtonWithIcon(
                     text = "Enviar solicitud",
-                    drawableResId = Res.drawable.addfriend,
+                    drawableResId = R.drawable.add,
                     onClick = {  },
                     modifier = Modifier
                         .padding(end = 16.dp)

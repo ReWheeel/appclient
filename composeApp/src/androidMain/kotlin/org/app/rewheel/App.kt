@@ -3,7 +3,9 @@ package org.app.rewheel
 import androidx.compose.runtime.Composable
 import org.app.rewheel.screens.SplashScreen
 import cafe.adriel.voyager.navigator.Navigator
-import org.app.rewheel.screens.events.EventListScreen
+import org.app.rewheel.screens.HomeScreen
+import org.app.rewheel.screens.couponstore.CouponStoreScreen
+import org.app.rewheel.screens.friends.FriendsScreen
 
 
 //@Composable
@@ -102,5 +104,5 @@ import org.app.rewheel.screens.events.EventListScreen
 
 @Composable
 fun App() {
-    Navigator(EventListScreen)
+    Navigator(SplashScreen)
 }

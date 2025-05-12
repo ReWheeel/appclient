@@ -156,7 +156,7 @@ object LeaderboardScreen : Screen {
                 }
             }
         }
-    }
+    }//commit para que cargue la fokin rama
 
     @Composable
     fun RankingItem(user: UserRanking) {
