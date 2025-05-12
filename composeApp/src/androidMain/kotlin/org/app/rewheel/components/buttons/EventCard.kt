@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -52,7 +53,7 @@ fun EventCardComponent(
             Image(
                 painter = painterResource(imageResId),
                 contentDescription = title,
-                modifier = Modifier.Companion.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().blur(8.dp),
                 contentScale = ContentScale.Companion.Crop
             )
 

@@ -1,6 +1,7 @@
 package org.app.rewheel.screens.events
 
 import android.graphics.drawable.Icon
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -10,6 +11,7 @@ import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
+import androidx.compose.material.OutlinedButton
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -17,6 +19,7 @@ import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.DateRange
 //import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,6 +44,7 @@ data class EventDetailScreen(val eventId: String) : Screen {
     @OptIn(ExperimentalResourceApi::class)
     @Composable
     override fun Content() {
+        var isJoined by remember { mutableStateOf(false) }
         val navigator = LocalNavigator.current!!
         val orangeColor = Color(0xFFFF8D4E)
         val backgroundColor = Color.White
@@ -69,7 +73,7 @@ data class EventDetailScreen(val eventId: String) : Screen {
                     .background(Color.White)
             ) {
                 Text(
-                    text = "DetalleEvento",
+                    text = "Detalles del Evento",
                     modifier = Modifier.align(Alignment.Center),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Medium
@@ -219,8 +223,8 @@ data class EventDetailScreen(val eventId: String) : Screen {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(150.dp)
-                            .padding(top = 8.dp)
+                            .height(200.dp)
+                            .padding(top = 8.dp, bottom = 32.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(Color(0xFFE0E0E0))
                     ) {
@@ -233,38 +237,48 @@ data class EventDetailScreen(val eventId: String) : Screen {
                         )
                     }
 
-                    // Información de puntos
-                    Text(
-                        text = "Puntos:",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(top = 16.dp)
-                    )
-                    Text(
-                        text = "${event.points} pts",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
+                    Row(
+                        modifier = Modifier.Companion.fillMaxWidth().padding(horizontal = 24.dp),
+                        verticalAlignment = Alignment.Companion.CenterVertically
+                    ){
+                        Text(
+                            text = "Puntos:",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                        Text(
+                            text = "${event.points} pts",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                        Spacer(modifier= Modifier.padding(32.dp))
+                        // Botón de unirse
+                        Button(
+                            onClick = { isJoined = !isJoined },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp)
+                                .height(48.dp),
+                            shape = RoundedCornerShape(24.dp),
+                            border = if (isJoined) BorderStroke(1.dp, orangeColor) else null,
+                            colors = ButtonDefaults.buttonColors(
+                                backgroundColor = if (isJoined) Color.White else orangeColor,
+                                contentColor = if (isJoined) orangeColor else Color.White
+                            )
+                        ) {
+                            Text(
+                                text = if (isJoined) "Unido al evento" else "Unirme",
+                                fontSize = 16.sp
+                            )
+                        }
+                    }
+
                 }
             }
 
-            // Botón de unirse
-            Button(
-                onClick = { /* Acción para unirse al evento */ },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp, bottom = 24.dp)
-                    .height(48.dp),
-                shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.buttonColors(orangeColor)
-            ) {
-                Text(
-                    text = "Unirme",
-                    color = Color.White,
-                    fontSize = 16.sp
-                )
-            }
+
         }
     }
 }
