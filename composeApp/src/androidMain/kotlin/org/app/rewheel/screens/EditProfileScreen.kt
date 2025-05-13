@@ -63,7 +63,7 @@ class EditProfileScreen(onImagePick: () -> Unit) : Screen {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
-//                    onClick = onBackClicked,
+                   onClick = {},
                     modifier = Modifier.size(40.dp)
                 ) {
                     Icon(
@@ -120,7 +120,7 @@ class EditProfileScreen(onImagePick: () -> Unit) : Screen {
                             .offset(x = 4.dp, y = 8.dp)
                             .clip(CircleShape)
                             .background(Color.White)
-                            .clickable(onClick = onImagePick)
+                            .clickable(onClick = {})
                             .zIndex(1f),
                         contentAlignment = Alignment.Center
                     ) {
