@@ -8,7 +8,7 @@ import org.app.rewheel.service.EventService
 class EventUseCase(
     private val eventService: EventService
 ) {
-    suspend fun getAll(page: Int): List<Event> {
+    suspend fun getAll(page: Int = 0): List<Event> {
         return eventService.getAllEvents(page)
     }
 

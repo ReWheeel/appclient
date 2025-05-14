@@ -39,8 +39,15 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 import appclient.composeapp.generated.resources.madero_background
 import appclient.composeapp.generated.resources.person
+import com.ionspin.kotlin.bignum.integer.BigInteger
+import org.app.rewheel.models.Event
 
-data class EventDetailScreen(val eventId: String) : Screen {
+
+import org.app.rewheel.R
+import org.app.rewheel.components.common.OtherImageAsync
+import org.app.rewheel.components.events.EventCard
+
+ class EventDetailScreen(val eventId: String) : Screen {
     @Composable
     override fun Content() {
         var isJoined by remember { mutableStateOf(false) }
@@ -50,13 +57,12 @@ data class EventDetailScreen(val eventId: String) : Screen {
 
         // En una aplicación real, buscarías el evento por ID desde tu repositorio o ViewModel
         // Aquí simulamos datos estáticos para el evento seleccionado
-        val event = EventItem(
-            id = eventId,
-            title = "Carrera de bicicletas",
+        val event = Event(
+            uuid = eventId,
+            name = "Carrera de bicicletas",
             location = "Avenida Madero",
-            date = "01 de Marzo del 2025, 10:00 pm",
-            points = 19000,
-            imageResId = Res.drawable.madero_background // Usa tu imagen real
+            star_date = "01 de Marzo del 2025, 10:00 pm",
+            points = BigInteger(1900),
         )
 
         Column(
@@ -101,11 +107,8 @@ data class EventDetailScreen(val eventId: String) : Screen {
                         .fillMaxWidth()
                         .height(200.dp)
                 ) {
-                    Image(
-                        painter = painterResource(event.imageResId),
-                        contentDescription = "Imagen del evento",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
+                    OtherImageAsync(
+                        url = event?.image_url ?: ""
                     )
                 }
 
@@ -117,7 +120,7 @@ data class EventDetailScreen(val eventId: String) : Screen {
                 ) {
                     // Título del evento
                     Text(
-                        text = event.title,
+                        text = event.name,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         color = orangeColor
@@ -151,7 +154,7 @@ data class EventDetailScreen(val eventId: String) : Screen {
                             tint = orangeColor
                         )
                         Text(
-                            text = event.date,
+                            text = event.star_date,
                             fontSize = 14.sp,
                             modifier = Modifier.padding(start = 4.dp)
                         )
@@ -209,7 +212,7 @@ data class EventDetailScreen(val eventId: String) : Screen {
                         fontSize = 14.sp,
                         modifier = Modifier.padding(top = 8.dp)
                     )
-
+E
                     // Encabezado de Ubicación
                     Text(
                         text = "Ubicacion",

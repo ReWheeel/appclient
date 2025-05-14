@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,11 +34,14 @@ import org.app.rewheel.screens.couponstore.CouponStoreScreen
 
 
 import org.app.rewheel.R
+import org.app.rewheel.components.NavBar
 
-object FriendsScreen : Screen {
+class FriendsScreen(private val initialSelectedTab: Int = 3)  : Screen {
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.current!!
+        var selectedTab by remember { mutableStateOf(initialSelectedTab) }
+
         LazyColumn() {
             item {
                 Row(
@@ -59,16 +66,6 @@ object FriendsScreen : Screen {
                     text = "Tabla de posiciones",
                     drawableResId = R.drawable.leaderboard,
                     onClick = { navigator.push(LeaderboardScreen) },
-                    backgroundColor = Color(0xFFFF8C42),
-                    modifier = Modifier
-                        .padding(horizontal = 32.dp),
-                    textColor = Color.White
-                )
-                val navigator = LocalNavigator.current!!
-                CustomButtonWithIcon(
-                    text = "Tienda de cupones",
-                    drawableResId = R.drawable.cupon,
-                    onClick = { navigator.push(CouponStoreScreen) },
                     backgroundColor = Color(0xFFFF8C42),
                     modifier = Modifier
                         .padding(horizontal = 32.dp),
@@ -120,8 +117,13 @@ object FriendsScreen : Screen {
                 )
                 SearchRequestRow()
                 SearchRequestRow()
-            }
 
+                NavBar(
+                    selectedIndex = selectedTab,
+                    onItemSelected = { selectedTab = it },
+                    modifier =  Modifier
+                )
+            }
         }
     }
 }

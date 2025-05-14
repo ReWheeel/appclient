@@ -108,7 +108,7 @@ fun NavBar(
                 iconResBlack = Res.drawable.ic_people_black,
                 iconResWhite = Res.drawable.ic_people_white,
                 onItemSelected = onItemSelected,
-                screen = FriendsScreen,
+                screen = FriendsScreen(),
                 navigator = navigator
             )
         }

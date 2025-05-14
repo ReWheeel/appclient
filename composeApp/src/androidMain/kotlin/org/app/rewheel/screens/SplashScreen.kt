@@ -32,6 +32,7 @@ class SplashScreen : Screen {
     @Composable
     override fun Content() {
         val token = TokenStorage.getToken()
+//        val token = null
         val navigator = LocalNavigator.current!!
         val orangeColor = Color(0xFFFF7728)
 

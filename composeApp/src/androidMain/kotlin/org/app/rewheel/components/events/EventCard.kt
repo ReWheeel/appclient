@@ -20,6 +20,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import appclient.composeapp.generated.resources.Res
+import appclient.composeapp.generated.resources.madero_background
+import org.app.rewheel.models.Event
+import org.app.rewheel.screens.events.EventItem
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
@@ -30,14 +34,11 @@ import org.jetbrains.compose.resources.painterResource
  * Este componente puede ser utilizado de forma independiente
  * en cualquier parte de tu aplicación.
  */
+
 @OptIn(ExperimentalResourceApi::class)
 @Composable
-fun EventCardComponent(
-    title: String,
-    location: String,
-    date: String,
-    points: Int,
-    imageResId: DrawableResource,
+fun EventCard(
+    event: Event,
     onClick: () -> Unit
 ) {
     Card(
@@ -51,9 +52,9 @@ fun EventCardComponent(
         Box {
             // Imagen de fondo
             Image(
-                painter = painterResource(imageResId),
-                contentDescription = title,
-                modifier = Modifier.fillMaxSize().blur(8.dp),
+                painter = painterResource(Res.drawable.madero_background), // Usa un recurso directo
+                contentDescription = event.name,
+                modifier = Modifier.Companion.fillMaxSize(),
                 contentScale = ContentScale.Companion.Crop
             )
 
@@ -75,8 +76,8 @@ fun EventCardComponent(
             ) {
                 // Título del evento
                 Text(
-                    text = title,
-                    color = Color(0xFFFF8D4E), // Color naranja como en tu diseño
+                    text = event.name,
+                    color = Color(0xFFFF8D4E), // Color naranja como en tu RegisterScreen
                     fontWeight = FontWeight.Companion.Bold,
                     fontSize = 18.sp
                 )
@@ -99,7 +100,7 @@ fun EventCardComponent(
                                 modifier = Modifier.Companion.size(16.dp)
                             )
                             Text(
-                                text = location,
+                                text = event.location,
                                 color = Color.Companion.White,
                                 fontSize = 14.sp
                             )
@@ -118,7 +119,7 @@ fun EventCardComponent(
                                 modifier = Modifier.Companion.size(16.dp)
                             )
                             Text(
-                                text = date,
+                                text = event.star_date,
                                 color = Color.Companion.White,
                                 fontSize = 14.sp
                             )
@@ -135,7 +136,7 @@ fun EventCardComponent(
                             fontSize = 12.sp
                         )
                         Text(
-                            text = points.toString(),
+                            text = event.points.toString(),
                             color = Color(0xFFFF8D4E), // Color naranja
                             fontWeight = FontWeight.Companion.Bold,
                             fontSize = 18.sp
