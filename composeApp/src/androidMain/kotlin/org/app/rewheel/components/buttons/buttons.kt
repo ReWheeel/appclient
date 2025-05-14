@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +38,7 @@ import androidx.compose.ui.unit.sp
 fun CustomButton(
     text: String,
     onClick: () -> Unit,
-    backgroundColor: Color,
+    backgroundColor: Color = MaterialTheme.colorScheme.primary,
     enabled: Boolean = true,
     textColor: Color = Color.White,
     fontSize: Int = 16,

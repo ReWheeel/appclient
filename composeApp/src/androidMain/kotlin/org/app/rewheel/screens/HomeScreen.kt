@@ -17,9 +17,11 @@ import kotlinx.coroutines.delay
 import org.app.rewheel.components.CustomButtonWithIcon
 import org.app.rewheel.screens.couponstore.CouponStoreScreen
 import org.app.rewheel.R
+import org.app.rewheel.components.CustomButton
 import org.app.rewheel.components.TopBar
 import org.app.rewheel.components.buttons.ButtonLogout
 import org.app.rewheel.components.common.FullScreenLoader
+import org.app.rewheel.components.common.LoadScreens
 import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.viewmodels.HomeViewModel
 
@@ -28,23 +30,13 @@ class HomeScreen : Screen {
     @Composable
     override fun Content() {
         val homeViewModel = remember { HomeViewModel() }
-        var isLoading by remember { mutableStateOf(true) }
         val navigator = LocalNavigator.current!!
-        val user by remember { homeViewModel.user }
 
-        LaunchedEffect(Unit) {
-            try {
+        LoadScreens(
+            loadData = {
                 homeViewModel.fetchUser()
-            } finally {
-                delay(2000)
-                isLoading = false
-            }
-        }
-
-        Box(modifier = Modifier.fillMaxSize()) {
-            if (isLoading) {
-                FullScreenLoader()
-            } else {
+            },
+            content = { user ->
                 Column(modifier = Modifier.fillMaxSize()) {
                     TopBar(withBackButton = false)
                     ButtonLogout()
@@ -56,15 +48,10 @@ class HomeScreen : Screen {
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        // Add debug print
-                        println("Current user in UI: $user")
-
-                        if (user != null) {
-                            Text(
-                                text = "¡Bienvenido, ${user?.nickname} !👋",
-                                style = MaterialTheme.typography.h5
-                            )
-                        }
+                        Text(
+                            text = "¡Bienvenido, ${user.nickname} !👋",
+                            style = MaterialTheme.typography.h5
+                        )
 
                         Spacer(modifier = Modifier.height(24.dp))
 
@@ -79,6 +66,6 @@ class HomeScreen : Screen {
                     }
                 }
             }
-        }
+        )
     }
 }

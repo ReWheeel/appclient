@@ -20,16 +20,12 @@ class HomeViewModel : ViewModel() {
     val user = _user as State<User?>
     private val authUseCase = AuthUseCase(authService = authService)
 
-    fun fetchUser() {
-        viewModelScope.launch {
-            try {
-                val result = authUseCase.me()
-                _user.value = result
-                println("User fetched: ${_user.value?.nickname}")
-            } catch (e: Exception) {
-                println("Error fetching user: ${e.message}")
-                e.printStackTrace()
-            }
-        }
+
+
+    suspend fun fetchUser(): User {
+        val result = authUseCase.me()
+        _user.value = result
+        return result
     }
+
 }
