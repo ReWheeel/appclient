@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import appclient.composeapp.generated.resources.Res
@@ -19,6 +20,7 @@ import appclient.composeapp.generated.resources.bike
 import appclient.composeapp.generated.resources.rw
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.Navigator
 import kotlinx.coroutines.delay
 import org.app.rewheel.screens.auth.LoginScreen
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -30,6 +32,7 @@ object SplashScreen : Screen {
     override fun Content() {
         val navigator = LocalNavigator.current!!
         val orangeColor = Color(0xFFFF7728)
+
         LaunchedEffect(key1 = true) {
             delay(2000)
             navigator?.push(LoginScreen)
@@ -48,7 +51,7 @@ object SplashScreen : Screen {
             ) {
                 // Logo RW
                 Image(
-                    painter = painterResource(Res.drawable.rw),//cambiar imagen
+                    painter = painterResource(Res.drawable.rw),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.height(200.dp).width(350.dp).padding(16.dp)
@@ -79,7 +82,7 @@ object SplashScreen : Screen {
 
                 // Icono del ciclista
                 Image(
-                    painter = painterResource(Res.drawable.bike),//cambiar imagen
+                    painter = painterResource(Res.drawable.bike),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.height(150.dp).width(150.dp).padding(16.dp)

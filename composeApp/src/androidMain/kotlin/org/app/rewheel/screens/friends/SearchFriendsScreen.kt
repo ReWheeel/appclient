@@ -22,9 +22,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
-import org.app.rewheel.components.CustomTextField
 import org.app.rewheel.components.SearchFriendsRow
 import org.app.rewheel.components.TopBarCustomText
+import org.app.rewheel.components.inputs.CustomTextField
 import org.app.rewheel.models.User
 
 

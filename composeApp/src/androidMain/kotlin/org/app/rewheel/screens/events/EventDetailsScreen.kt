@@ -41,7 +41,6 @@ import appclient.composeapp.generated.resources.madero_background
 import appclient.composeapp.generated.resources.person
 
 data class EventDetailScreen(val eventId: String) : Screen {
-    @OptIn(ExperimentalResourceApi::class)
     @Composable
     override fun Content() {
         var isJoined by remember { mutableStateOf(false) }

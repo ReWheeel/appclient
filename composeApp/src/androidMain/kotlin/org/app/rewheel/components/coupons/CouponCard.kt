@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.default
+import org.app.rewheel.components.coupons.TicketShape
 import org.app.rewheel.models.Reward
 import org.jetbrains.compose.resources.painterResource
 

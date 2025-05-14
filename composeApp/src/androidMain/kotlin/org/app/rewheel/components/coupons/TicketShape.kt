@@ -1,11 +1,14 @@
-package org.app.rewheel.components
+package org.app.rewheel.components.coupons
 
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -13,12 +16,12 @@ import androidx.compose.ui.unit.LayoutDirection
 
 class TicketShape(
     private val notchRadius: Dp
-) : androidx.compose.ui.graphics.Shape {
+) : Shape {
     override fun createOutline(
-        size: androidx.compose.ui.geometry.Size,
+        size: Size,
         layoutDirection: LayoutDirection,
         density: Density
-    ): androidx.compose.ui.graphics.Outline {
+    ): Outline {
         val notchRadiusPx = with(density) { notchRadius.toPx() }
 
         // Cuerpo del ticket
@@ -60,6 +63,6 @@ class TicketShape(
             notchPath
         )
 
-        return androidx.compose.ui.graphics.Outline.Generic(finalPath)
+        return Outline.Generic(finalPath)
     }
 }

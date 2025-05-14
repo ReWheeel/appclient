@@ -31,7 +31,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import appclient.composeapp.generated.resources.Res
-import appclient.composeapp.generated.resources.addfriend
 import appclient.composeapp.generated.resources.default
 import org.app.rewheel.models.User
 import org.jetbrains.compose.resources.painterResource

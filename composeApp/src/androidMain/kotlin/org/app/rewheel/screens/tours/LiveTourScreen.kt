@@ -5,7 +5,6 @@ import android.app.Application
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.AlertDialog
 import androidx.compose.material.CircularProgressIndicator
@@ -25,7 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import cafe.adriel.voyager.core.screen.Screen
-import org.app.rewheel.components.map.MapComponent
+import org.app.rewheel.components.maps.MapComponent
 import org.app.rewheel.components.buttons.ButtonRide
 import org.app.rewheel.viewmodels.LiveTourViewModel
 

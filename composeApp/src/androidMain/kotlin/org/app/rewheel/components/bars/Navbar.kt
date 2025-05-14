@@ -1,7 +1,6 @@
 package org.app.rewheel.components
 
 
-import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -14,7 +13,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Image
-import androidx.compose.ui.platform.LocalContext
 import appclient.composeapp.generated.resources.Res
 import org.jetbrains.compose.resources.painterResource
 import appclient.composeapp.generated.resources.ic_home_black
@@ -31,10 +29,11 @@ import cafe.adriel.voyager.navigator.Navigator
 import org.app.rewheel.components.buttons.ButtonRide
 import org.app.rewheel.screens.HomeScreen
 import org.app.rewheel.screens.LiveTourScreen
+import org.app.rewheel.screens.events.EventsListScreen
 import org.app.rewheel.screens.friends.FriendsScreen
-import org.app.rewheel.screens.events.EventListScreen
-import org.app.rewheel.viewmodels.LiveTourViewModel
 import org.jetbrains.compose.resources.DrawableResource
+
+//import org.app.rewheel.screens.events.
 
 // Colores de la UI
 val OrangeColor = Color(0xFFFF7D3B)
@@ -82,7 +81,7 @@ fun CustomBottomNavBar(
                 iconResBlack = Res.drawable.ic_calendar_black,
                 iconResWhite = Res.drawable.ic_calendar_white,
                 onItemSelected = onItemSelected,
-                screen = EventListScreen,
+                screen = EventsListScreen,
                 navigator = navigator
             )
 

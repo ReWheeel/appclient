@@ -1,4 +1,4 @@
-package org.app.rewheel.screens
+package org.app.rewheel.screens.suscription
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import appclient.composeapp.generated.resources.Res
 import org.app.rewheel.R
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 

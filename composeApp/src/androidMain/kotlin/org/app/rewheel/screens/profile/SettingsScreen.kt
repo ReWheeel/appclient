@@ -1,4 +1,4 @@
-package org.app.rewheel.screens
+package org.app.rewheel.screens.profile
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Button
+import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.Switch
+import androidx.compose.material.SwitchDefaults
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -23,8 +26,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import appclient.composeapp.generated.resources.Res
-import appclient.composeapp.generated.resources.logo
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 import org.app.rewheel.R
@@ -224,7 +225,7 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         // Logout Button
-        androidx.compose.material.Button(
+        Button(
             onClick = onLogoutClick,
             modifier = Modifier
                 .fillMaxWidth()
@@ -309,7 +310,7 @@ fun SettingsItem(
 fun buttonColors(
     backgroundColor: Color,
     contentColor: Color
-) = androidx.compose.material.ButtonDefaults.buttonColors(
+) = ButtonDefaults.buttonColors(
     backgroundColor = backgroundColor,
     contentColor = contentColor
 )
@@ -318,7 +319,7 @@ fun buttonColors(
 fun switchColors(
     checkedThumbColor: Color,
     checkedTrackColor: Color
-) = androidx.compose.material.SwitchDefaults.colors(
+) = SwitchDefaults.colors(
     checkedThumbColor = checkedThumbColor,
     checkedTrackColor = checkedTrackColor
 )

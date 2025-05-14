@@ -1,4 +1,4 @@
-package org.app.rewheel.components.buttons
+package org.app.rewheel.components.events
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

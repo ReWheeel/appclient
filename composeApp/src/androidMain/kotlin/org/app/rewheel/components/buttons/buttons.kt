@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 //import org.app.rewheel.screens.SocialLoginButton
-import org.jetbrains.compose.resources.DrawableResource
 
 @Composable
 fun CustomButton(
@@ -61,6 +60,7 @@ fun CustomButton(
         )
     }
 }
+
 @Composable
 fun CustomButtonWithIcon(
     text: String,
@@ -158,54 +158,5 @@ fun FiltersRow() {
                 onClick = { selectedIndex = index }
             )
         }
-    }
-}
-@Composable
-fun SocialMediaRow(){
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceEvenly
-    ) {
-        SocialLoginButton(provider = "twitter") {}
-        SocialLoginButton(provider = "instagram") {}
-        SocialLoginButton(provider = "facebook") {}
-        SocialLoginButton(provider = "google") {}
-    }
-}
-
-@Composable
-fun SocialLoginButton(
-    provider: String,
-    onClick: () -> Unit
-) {
-    val iconText = when (provider) {
-        "twitter" -> "𝕏"
-        "instagram" -> "📸"
-        "facebook" -> "f"
-        "google" -> "G"
-        else -> "?"
-    }
-
-    Button(
-        onClick = onClick,
-        modifier = Modifier.size(48.dp),
-        shape = CircleShape,
-        colors = ButtonDefaults.buttonColors(
-            backgroundColor = when (provider) {
-                "twitter" -> Color.Black
-                "instagram" -> Color(0xFFE1306C)
-                "facebook" -> Color(0xFF1877F2)
-                "google" -> Color.White
-                else -> Color.Gray
-
-            }
-        ),
-        contentPadding = PaddingValues(0.dp)
-    ) {
-        Text(
-            text = iconText,
-            color = if (provider == "google") Color.Black else Color.White,
-            fontSize = 18.sp
-        )
     }
 }

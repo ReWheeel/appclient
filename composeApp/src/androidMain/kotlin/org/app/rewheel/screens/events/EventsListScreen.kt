@@ -49,8 +49,7 @@ data class EventItem(
     val imageResId: DrawableResource
 )
 
-object EventListScreen : Screen {
-    @OptIn(ExperimentalResourceApi::class)
+object EventsListScreen : Screen {
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.current!!

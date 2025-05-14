@@ -32,12 +32,12 @@ import appclient.composeapp.generated.resources.logo
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import org.app.rewheel.components.CustomButton
-import org.app.rewheel.components.CustomTextField
 import org.app.rewheel.components.PasswordField
-import org.app.rewheel.components.SocialMediaRow
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import org.app.rewheel.components.buttons.SocialMediaRow
+import org.app.rewheel.components.inputs.CustomTextField
 
 object RegisterScreen : Screen {
     @Composable
