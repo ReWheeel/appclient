@@ -1,6 +1,7 @@
 package org.app.rewheel.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -18,18 +19,22 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Text
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 //import org.app.rewheel.screens.SocialLoginButton
@@ -100,6 +105,48 @@ fun CustomButtonWithIcon(
         )
     }
 }
+
+@Composable
+fun TextButtonWithIcon(
+    text: String,
+    drawableResId: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    iconSize: Dp = 20.dp,
+    textColor: Color = MaterialTheme.colorScheme.primary,
+    iconTint: Color = Color.Unspecified,
+    fontSize: TextUnit = 14.sp,
+    backgroundColor: Color = Color.Transparent,
+    enabled: Boolean = true,
+) {
+    TextButton(
+        onClick = onClick,
+        modifier = modifier
+            .shadow(
+                elevation = 2.dp,
+                shape = RoundedCornerShape(8.dp),
+                spotColor = Color.Gray.copy(alpha = 0.3f)
+            )
+            .clip(RoundedCornerShape(8.dp))
+            .background(backgroundColor),
+        shape = RoundedCornerShape(8.dp),
+        enabled = enabled
+    ){
+        Icon(
+            painter = painterResource(id = drawableResId),
+            contentDescription = null,
+            modifier = Modifier.size(iconSize),
+            tint = if (iconTint == Color.Unspecified) Color.Unspecified else iconTint
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = text,
+            color = textColor,
+            fontSize = fontSize
+        )
+    }
+}
+
 
 @Composable
 fun FilterButton(

@@ -41,10 +41,10 @@ val BlackColor = Color.Black
 val WhiteColor = Color.White
 
 /**
- * Componente CustomBottomNavBar que permite iconos en lugar central con selección visual
+ * Componente NavBar que permite iconos en lugar central con selección visual
  */
 @Composable
-fun CustomBottomNavBar(
+fun NavBar(
     selectedIndex: Int,
     onItemSelected: (Int) -> Unit,
     modifier: Modifier
@@ -73,7 +73,6 @@ fun CustomBottomNavBar(
                 screen = HomeScreen(),
                 navigator = navigator
             )
-
             // Calendar
             NavItem(
                 index = 1,
@@ -81,11 +80,9 @@ fun CustomBottomNavBar(
                 iconResBlack = Res.drawable.ic_calendar_black,
                 iconResWhite = Res.drawable.ic_calendar_white,
                 onItemSelected = onItemSelected,
-                screen = EventsListScreen,
+                screen = EventsListScreen(),
                 navigator = navigator
             )
-
-
             ButtonRide(
                 modifier = Modifier,
                 is_active = false,
@@ -95,11 +92,6 @@ fun CustomBottomNavBar(
                     )
                 }
             )
-
-//            // Espacio central (ignorado)
-//            Spacer(modifier = modifier.width(48.dp))
-
-            // Navigation
             NavItem(
                 index = 2,
                 selectedIndex = selectedIndex,
@@ -110,7 +102,6 @@ fun CustomBottomNavBar(
                 navigator = navigator
             )
 
-            // People
             NavItem(
                 index = 3,
                 selectedIndex = selectedIndex,
@@ -159,12 +150,12 @@ fun NavItem(
 }
 //Para agregar la navbar se pone esto en la pantalla
 
-//import org.app.rewheel.components.CustomBottomNavBar
+//import org.app.rewheel.components.NavBar
 
 //var selectedTab by remember { mutableStateOf(0) }
 
 // Barra de navegación en la parte inferior
-//CustomBottomNavBar(
+//NavBar(
 //    selectedIndex = selectedTab,
 //    onItemSelected = { selectedTab = it }
 //)

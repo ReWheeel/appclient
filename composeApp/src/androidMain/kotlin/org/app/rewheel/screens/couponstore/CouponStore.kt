@@ -23,7 +23,7 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import com.ionspin.kotlin.bignum.integer.BigInteger
 import org.app.rewheel.components.CouponCard
-import org.app.rewheel.components.CustomBottomNavBar
+import org.app.rewheel.components.NavBar
 import org.app.rewheel.components.FiltersRow
 import org.app.rewheel.components.TopBarCustomText
 import org.app.rewheel.models.Business
@@ -127,7 +127,7 @@ object CouponStoreScreen : Screen {
             }
             item{
                 Spacer(modifier = Modifier.Companion.height(56.dp))
-                CustomBottomNavBar(
+                NavBar(
                     selectedIndex = selectedTab,
                     onItemSelected = { selectedTab = it },
                    modifier = Modifier.alpha(1f)

@@ -32,10 +32,8 @@ import appclient.composeapp.generated.resources.logo
 import appclient.composeapp.generated.resources.madero_background
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
-import org.app.rewheel.components.CustomBottomNavBar
-import org.app.rewheel.screens.HomeScreen
+import org.app.rewheel.components.NavBar
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
 
@@ -49,11 +47,11 @@ data class EventItem(
     val imageResId: DrawableResource
 )
 
-object EventsListScreen : Screen {
+class EventsListScreen (private val initialSelectedTab: Int = 1) : Screen {
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.current!!
-        var selectedTab by remember { mutableStateOf(0) }
+        var selectedTab by remember { mutableStateOf(initialSelectedTab) }
         // Color naranja similar al que usas en RegisterScreen
         val orangeColor = Color(0xFFFF8D4E)
         val backgroundColor = Color.Companion.White
@@ -148,7 +146,7 @@ object EventsListScreen : Screen {
 
             // Espacio para la navbar (que ya tienes implementada)
             Spacer(modifier = Modifier.Companion.height(56.dp))
-            CustomBottomNavBar(
+            NavBar(
                 selectedIndex = selectedTab,
                 onItemSelected = { selectedTab = it },
                 modifier = Modifier.align(Alignment.CenterHorizontally)

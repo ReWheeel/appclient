@@ -1,6 +1,7 @@
 package org.app.rewheel.components.common
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -45,10 +46,14 @@ fun <T> LoadScreens(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(16.dp),
-                    verticalArrangement = Arrangement.Center,
+                    verticalArrangement = Arrangement.Center ,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = errorMessage, color = Color.Red)
+                    Text(
+                        text = errorMessage, color = Color.Red,
+                        modifier = Modifier.padding(16.dp)
+                            .align(Alignment.CenterHorizontally)
+                    )
                     Spacer(modifier = Modifier.height(16.dp))
                     CustomButton(
                         onClick = {

@@ -95,6 +95,10 @@ kotlin {
             implementation("cafe.adriel.voyager:voyager-transitions:1.0.0-rc06")
 
 
+            implementation("io.coil-kt:coil-compose:2.5.0")
+
+
+
         }
         commonMain.dependencies {
             implementation(compose.runtime)

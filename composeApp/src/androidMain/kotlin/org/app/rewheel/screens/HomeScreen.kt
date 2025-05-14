@@ -8,30 +8,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
-import org.app.rewheel.components.CustomBottomNavBar
-import org.app.rewheel.viewmodels.AuthViewModel
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import cafe.adriel.voyager.navigator.LocalNavigator
-import kotlinx.coroutines.delay
-import org.app.rewheel.components.CustomButtonWithIcon
 import org.app.rewheel.screens.couponstore.CouponStoreScreen
 import org.app.rewheel.R
-import org.app.rewheel.components.CustomButton
+import org.app.rewheel.components.NavBar
+import org.app.rewheel.components.TextButtonWithIcon
 import org.app.rewheel.components.TopBar
-import org.app.rewheel.components.buttons.ButtonLogout
-import org.app.rewheel.components.common.FullScreenLoader
 import org.app.rewheel.components.common.LoadScreens
-import org.app.rewheel.storage.TokenStorage
+import org.app.rewheel.components.common.UserProfileImage
 import org.app.rewheel.viewmodels.HomeViewModel
 
 
-class HomeScreen : Screen {
+class HomeScreen(private val initialSelectedTab: Int = 0) : Screen {
     @Composable
     override fun Content() {
         val homeViewModel = remember { HomeViewModel() }
         val navigator = LocalNavigator.current!!
-
+        val primaryColor = androidx.compose.material3.MaterialTheme.colorScheme.primary
+        var selectedTab by remember { mutableStateOf(initialSelectedTab) }
         LoadScreens(
             loadData = {
                 homeViewModel.fetchUser()
@@ -39,31 +36,63 @@ class HomeScreen : Screen {
             content = { user ->
                 Column(modifier = Modifier.fillMaxSize()) {
                     TopBar(withBackButton = false)
-                    ButtonLogout()
 
                     Column(
                         modifier = Modifier
-                            .fillMaxSize()
                             .padding(16.dp),
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(
-                            text = "¡Bienvenido, ${user.nickname} !👋",
-                            style = MaterialTheme.typography.h5
-                        )
+                        Row{
+                            Text(
+                                text = "¡Bienvenido, ${user.nickname} !👋",
+                                style = MaterialTheme.typography.h5,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.widthIn(max = 200.dp)
+                            )
+                            Spacer(modifier = Modifier.weight(2f))
+                            UserProfileImage( user = user, size = 50)
+                        }
 
-                        Spacer(modifier = Modifier.height(24.dp))
-
-                        CustomButtonWithIcon(
-                            text = "Tienda de cupones",
-                            drawableResId = R.drawable.cupon,
-                            onClick = { navigator.push(CouponStoreScreen) },
-                            backgroundColor = Color(0xFFFF8C42),
-                            modifier = Modifier.padding(horizontal = 32.dp),
-                            textColor = Color.White
+                        Spacer(
+                            modifier = Modifier
+                                .padding(vertical = 16.dp)
                         )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            TextButtonWithIcon(
+                                text = "Recompensas",
+                                drawableResId = R.drawable.rewards,
+                                onClick = { navigator.push(CouponStoreScreen) },
+                                backgroundColor = primaryColor,
+                                modifier = Modifier.weight(1f),
+                                textColor = Color.White,
+                                iconSize =  40.dp,
+                            )
+                            TextButtonWithIcon(
+                                text = "Suscripciones",
+                                drawableResId = R.drawable.subscription,
+                                onClick = { navigator.push(CouponStoreScreen) },
+                                backgroundColor = Color.White,
+                                modifier = Modifier.weight(1f),
+                                textColor = primaryColor,
+                                iconSize =  40.dp,
+                            )
+                        }
+
+
                     }
+
+                    NavBar(
+                        selectedIndex = selectedTab,
+                        onItemSelected = { selectedTab = it },
+                        modifier =  Modifier
+                    )
                 }
             }
         )
