@@ -21,4 +21,11 @@ class AuthUseCase(
     suspend fun logout(): Boolean {
         return authService.logout()
     }
+
+    suspend fun googleOauth(): Boolean {
+        return authService.googleOauth()
+    }
+    suspend fun handleOAuthCallback(url: String): Boolean {
+        return authService.handleOAuthCallback(url)
+    }
 }

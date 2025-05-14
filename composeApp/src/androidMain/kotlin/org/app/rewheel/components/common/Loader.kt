@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -17,7 +18,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 
 @Composable
-fun FullScreenLoader(color: Color = Color(0xFFFF8D4E)) {
+fun FullScreenLoader() {
+    val primaryColor = MaterialTheme.colorScheme.primary
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -26,7 +28,7 @@ fun FullScreenLoader(color: Color = Color(0xFFFF8D4E)) {
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            CircularProgressIndicator(color = color)
+            CircularProgressIndicator(color = primaryColor)
             Spacer(modifier = Modifier.height(16.dp))
             Text("Cargando...", color = Color.White, fontSize = 16.sp)
         }

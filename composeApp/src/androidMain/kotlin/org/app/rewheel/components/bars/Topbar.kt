@@ -29,25 +29,38 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun TopBar(
-){
+    withBackButton: Boolean,
+) {
     val navigator = LocalNavigator.current!!
-    Row (modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-        .fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center
     ) {
-        IconButton(onClick = { navigator.pop() },
-            modifier = Modifier.size(42.dp)) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Volver",
-                Modifier.size(42.dp)
-            )
+        if (withBackButton) {
+            IconButton(
+                onClick = { navigator.pop() },
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .size(42.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Volver",
+                    modifier = Modifier.size(42.dp)
+                )
+            }
         }
+
         Image(
             painter = painterResource(Res.drawable.logo),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.height(100.dp).padding(42.dp, 16.dp, 0.dp, 16.dp)
+            modifier = Modifier
+                .height(100.dp)
+                .padding(top = 16.dp, bottom = 16.dp)
         )
     }
 }

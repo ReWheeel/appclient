@@ -43,8 +43,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.app.rewheel.components.TopBar
 import org.app.rewheel.components.buttons.SocialButton
 import org.app.rewheel.components.buttons.SocialMediaRow
+import org.app.rewheel.components.common.ErrorDialog
+import org.app.rewheel.components.common.FullScreenLoader
 import org.app.rewheel.components.inputs.CustomTextField
 import org.app.rewheel.screens.HomeScreen
 import org.app.rewheel.viewmodels.AuthViewModel
@@ -64,6 +67,22 @@ class  LoginScreen : Screen {
         val authViewModel = AuthViewModel()
         val navigator = LocalNavigator.current!!
         val coroutineScope = rememberCoroutineScope()
+
+
+        var isLoading by remember { mutableStateOf(false) }
+        var showErrorDialog by remember { mutableStateOf(false) }
+
+        if (showErrorDialog) {
+            ErrorDialog(message =
+                "El registro ha fallado, revise su conexion de internet e intente mas tarde" ,
+                onDismiss = {
+                    showErrorDialog = false
+                }
+            )
+        }
+        if (isLoading) {
+            FullScreenLoader()
+        }
 
         Box(
             modifier = Modifier.Companion
@@ -89,12 +108,7 @@ class  LoginScreen : Screen {
                 horizontalAlignment = Alignment.Companion.CenterHorizontally
             ) {
                 Spacer(modifier = Modifier.Companion.height(16.dp))
-                Image(
-                    painter = painterResource(Res.drawable.logo),
-                    contentDescription = null,
-                    contentScale = ContentScale.Companion.Crop,
-                    modifier = Modifier.Companion.height(100.dp).padding(16.dp)
-                )
+                TopBar(withBackButton = false)
                 Spacer(modifier = Modifier.Companion.height(16.dp))
                 Text(
                     text = "¡Bienvenido!",
@@ -135,13 +149,16 @@ class  LoginScreen : Screen {
                     text = "Iniciar Sesión",
                     onClick = {
                         coroutineScope.launch {
-
-                            val success = authViewModel.login(email, password)
-                            if (success) {
-                                delay(100)
+                            isLoading = true
+                            try {
+                                authViewModel.login(email, password)
+                                delay(4000)
+                                isLoading = false
                                 navigator.replace(HomeScreen)
-                            } else {
-                                println("Login fallido")
+                            }catch (e:Exception){
+                                isLoading = false
+                                println("Error al registrar: ${e.message}")
+                                showErrorDialog = true
                             }
                         }
                     },

@@ -1,5 +1,8 @@
 package org.app.rewheel.serviceImpl
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import org.app.rewheel.models.auth.LoginUser
 import org.app.rewheel.service.AuthService
 import io.ktor.client.*
@@ -69,7 +72,6 @@ class AuthServiceImpl(
                 HttpStatusCode.InternalServerError -> throw ServerErrorException("Server error during registration")
                 else -> throw UnknownApiException("Unexpected status: ${response.status}")
             }
-
         } catch (e: GlobalException) {
             throw e
         } catch (e: Exception) {
@@ -113,7 +115,46 @@ class AuthServiceImpl(
         }
     }
 
-    override suspend fun googleOauth(): Boolean {
-        TODO("Not yet implemented")
+
+    //* In this case, we are using Google OAuth for authentication.
+    //* The initiateGoogleOAuth function constructs the URL for Google OAuth authentication.
+    override suspend fun initiateGoogleOAuth(): String {
+        return "${ApiConfig.BASE_URL}/oauth2/authorization/google"
     }
+
+    override suspend fun handleOAuthCallback(url: String): Boolean {
+        try {
+            val response = client.get(url)
+            when (response.status) {
+                HttpStatusCode.OK -> {
+                    val loginJwt = response.body<LoginJWT>()
+                    tokenStorage.saveToken(loginJwt.token)
+                    return true
+                }
+                else -> throw UnauthorizedException("OAuth authentication failed")
+            }
+        } catch (e: Exception) {
+            throw NetworkException("OAuth error: ${e.message}")
+        }
+    }
+
+    override suspend fun googleOauth(): Boolean {
+        try {
+            val authUrl = initiateGoogleOAuth()
+            openBrowser(authUrl)
+            return true
+        } catch (e: Exception) {
+            throw NetworkException("Google OAuth failed: ${e.message}")
+        }
+    }
+
+    private fun openBrowser(url: String) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        AndroidContext.applicationContext.startActivity(intent)
+    }
+}
+
+object AndroidContext {
+    lateinit var applicationContext: Context
 }

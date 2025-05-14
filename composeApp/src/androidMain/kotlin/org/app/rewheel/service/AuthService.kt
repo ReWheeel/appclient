@@ -14,5 +14,7 @@ interface AuthService {
     suspend fun logout(): Boolean
 
     suspend fun googleOauth(): Boolean
+    suspend fun handleOAuthCallback(url: String): Boolean
+    suspend fun initiateGoogleOAuth(): String
 
 }

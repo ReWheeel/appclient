@@ -12,6 +12,7 @@ import androidx.compose.material.Checkbox
 import androidx.compose.material.CheckboxDefaults
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,9 +51,12 @@ class RegisterScreen : Screen {
         var password by remember { mutableStateOf("") }
         var confirmPassword by remember { mutableStateOf("") }
         var termsAccepted by remember { mutableStateOf(false) }
-        var isLoading by remember { mutableStateOf(false) }
 
+        var isLoading by remember { mutableStateOf(false) }
         var showErrorDialog by remember { mutableStateOf(false) }
+        val primaryColor = MaterialTheme.colorScheme.primary
+
+
 
         if (showErrorDialog) {
             ErrorDialog(message =
@@ -62,22 +66,21 @@ class RegisterScreen : Screen {
                 }
             )
         }
+        if (isLoading) {
+            FullScreenLoader()
+        }
 
         val coroutineScope = rememberCoroutineScope()
 
-        val orangeButton = Color(0xFFFF8D4E)
         val backgroundColor = Color.White
 
-        if (isLoading) {
-            FullScreenLoader(color = orangeButton)
-        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .background(backgroundColor)
                 .padding(16.dp)
         ) {
-            TopBar()
+            TopBar(withBackButton = true)
 
             Text("Registro", fontSize = 24.sp, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(8.dp))
@@ -90,14 +93,14 @@ class RegisterScreen : Screen {
             CustomTextField(value = email, onValueChange = { email = it }, label = "Correo Electrónico")
             Spacer(modifier = Modifier.height(16.dp))
 
-            PasswordField(value = password, onValueChange = { password = it }, focusedBorderColor = orangeButton)
+            PasswordField(value = password, onValueChange = { password = it }, focusedBorderColor = primaryColor)
             Spacer(modifier = Modifier.height(16.dp))
 
             Text("Repita la contraseña", fontSize = 16.sp)
             PasswordField(
                 value = confirmPassword,
                 onValueChange = { confirmPassword = it },
-                focusedBorderColor = orangeButton
+                focusedBorderColor = primaryColor
             )
 
             Row(
@@ -107,7 +110,7 @@ class RegisterScreen : Screen {
                 Checkbox(
                     checked = termsAccepted,
                     onCheckedChange = { termsAccepted = it },
-                    colors = CheckboxDefaults.colors(checkedColor = orangeButton)
+                    colors = CheckboxDefaults.colors(checkedColor = primaryColor)
                 )
                 Text(
                     text = "He leído los Términos y Condiciones y las Políticas de Privacidad.",
@@ -127,14 +130,10 @@ class RegisterScreen : Screen {
                                 email = email,
                                 password = password
                             )
-                            val success = authViewModel.register(user)
+                            authViewModel.register(user)
                             delay(4000)
                             isLoading = false
-                            if (success) {
-                                navigator.replace(LoginScreen())
-                            } else {
-                                println("Registro fallido")
-                            }
+                            navigator.replace(LoginScreen())
                         } catch (e: Exception) {
                             isLoading = false
                             println("Error al registrar: ${e.message}")
@@ -142,7 +141,7 @@ class RegisterScreen : Screen {
                         }
                     }
                 },
-                backgroundColor = orangeButton,
+                backgroundColor = primaryColor,
                 enabled = name.isNotBlank() && email.isNotBlank() &&
                         password.isNotBlank() && confirmPassword.isNotBlank() &&
                         password == confirmPassword && termsAccepted

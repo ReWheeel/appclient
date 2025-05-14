@@ -42,7 +42,7 @@ object FriendsScreen : Screen {
                         .fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TopBar()
+                    TopBar(withBackButton = true)
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 CustomButtonWithIcon(

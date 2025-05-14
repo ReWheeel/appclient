@@ -3,9 +3,12 @@ package org.app.rewheel.viewmodels
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import org.app.rewheel.config.HttpClientProvider
+import org.app.rewheel.models.User
 import org.app.rewheel.models.auth.RegisterUser
 import org.app.rewheel.serviceImpl.AuthServiceImpl
 import org.app.rewheel.storage.TokenStorage
@@ -34,6 +37,27 @@ class AuthViewModel : ViewModel() {
 
     suspend fun register(registerUser: RegisterUser): Boolean {
         return authUseCase.register(registerUser)
+    }
+
+    suspend fun me(): User {
+        return authUseCase.me()
+    }
+
+    suspend fun googleOauth(): Boolean {
+        return authUseCase.googleOauth()
+    }
+
+    fun handleOAuthCallback(url: String) {
+        viewModelScope.launch{
+            try {
+                val success = authUseCase.handleOAuthCallback(url)
+                if (success) {
+                    // Handle successful OAuth login
+                }
+            } catch (e: Exception) {
+                // Handle error
+            }
+        }
     }
 }
 
