@@ -103,6 +103,6 @@ import cafe.adriel.voyager.navigator.Navigator
 
 @Composable
 fun App() {
-    Navigator(SplashScreen)
+    Navigator(SplashScreen())
 }
 

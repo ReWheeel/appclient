@@ -12,9 +12,8 @@ class AuthUseCase(
         val request = LoginUser(email, password)
         return authService.login(request)
     }
-    suspend fun register(name:String, email: String, password: String): Boolean {
-        val request = RegisterUser(name, email, password)
-        return authService.register(request)
+    suspend fun register(registerUser: RegisterUser): Boolean {
+        return authService.register(registerUser)
     }
     suspend fun me(): User {
         return authService.me()

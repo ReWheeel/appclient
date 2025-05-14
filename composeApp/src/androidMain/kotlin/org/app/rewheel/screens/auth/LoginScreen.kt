@@ -50,23 +50,19 @@ import org.app.rewheel.screens.HomeScreen
 import org.app.rewheel.viewmodels.AuthViewModel
 
 
-object ViewModelProvider {
-    val authViewModel = AuthViewModel()
-}
 
-object LoginScreen : Screen {
+
+class  LoginScreen : Screen {
     @Composable
     override fun Content() {
         var email by remember { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
 
         val primaryColor =    MaterialTheme.colorScheme.primary
-        val secondaryColor =  MaterialTheme.colorScheme.secondary
-        val tertiaryColor = MaterialTheme.colorScheme.tertiary
-        val backgroundColor =  MaterialTheme.colorScheme.background
 
+
+        val authViewModel = AuthViewModel()
         val navigator = LocalNavigator.current!!
-        val authViewModel = ViewModelProvider.authViewModel
         val coroutineScope = rememberCoroutineScope()
 
         Box(
@@ -160,7 +156,7 @@ object LoginScreen : Screen {
                     verticalAlignment = Alignment.Companion.CenterVertically
                 ) {
                     Text("¿No tienes cuenta?")
-                    TextButton(onClick = { navigator.push(RegisterScreen) }) {
+                    TextButton(onClick = { navigator.push(RegisterScreen()) }) {
                         Text(
                             text = "¡Regístrate gratis ahora!",
                             color = primaryColor,

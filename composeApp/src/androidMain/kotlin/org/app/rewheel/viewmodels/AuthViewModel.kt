@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.app.rewheel.config.HttpClientProvider
+import org.app.rewheel.models.auth.RegisterUser
 import org.app.rewheel.serviceImpl.AuthServiceImpl
 import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.usescase.AuthUseCase
@@ -31,8 +32,8 @@ class AuthViewModel : ViewModel() {
         return success
     }
 
-    suspend fun register(name: String, email: String, password: String): Boolean {
-        return authUseCase.register(name, email, password)
+    suspend fun register(registerUser: RegisterUser): Boolean {
+        return authUseCase.register(registerUser)
     }
 }
 

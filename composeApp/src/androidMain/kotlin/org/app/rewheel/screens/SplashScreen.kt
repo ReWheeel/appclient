@@ -27,7 +27,7 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalResourceApi::class)
-object SplashScreen : Screen {
+class SplashScreen : Screen {
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.current!!
@@ -35,7 +35,7 @@ object SplashScreen : Screen {
 
         LaunchedEffect(key1 = true) {
             delay(2000)
-            navigator?.push(LoginScreen)
+            navigator?.push(LoginScreen())
         }
 
         Box(
