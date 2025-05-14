@@ -70,7 +70,7 @@ fun CustomBottomNavBar(
                 iconResBlack = Res.drawable.ic_home_black,
                 iconResWhite = Res.drawable.ic_home_white,
                 onItemSelected = onItemSelected,
-                screen = HomeScreen,
+                screen = HomeScreen(),
                 navigator = navigator
             )
 
@@ -106,7 +106,7 @@ fun CustomBottomNavBar(
                 iconResBlack = Res.drawable.ic_navigation_black,
                 iconResWhite = Res.drawable.ic_navigation_white,
                 onItemSelected = onItemSelected,
-                screen = HomeScreen,
+                screen = HomeScreen(),
                 navigator = navigator
             )
 

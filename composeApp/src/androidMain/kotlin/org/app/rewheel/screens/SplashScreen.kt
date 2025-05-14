@@ -23,6 +23,7 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.Navigator
 import kotlinx.coroutines.delay
 import org.app.rewheel.screens.auth.LoginScreen
+import org.app.rewheel.storage.TokenStorage
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
@@ -30,12 +31,17 @@ import org.jetbrains.compose.resources.painterResource
 class SplashScreen : Screen {
     @Composable
     override fun Content() {
+        val token = TokenStorage.getToken()
         val navigator = LocalNavigator.current!!
         val orangeColor = Color(0xFFFF7728)
 
         LaunchedEffect(key1 = true) {
             delay(2000)
-            navigator?.push(LoginScreen())
+            if(token != null) {
+                navigator.replace(HomeScreen())
+            } else {
+                navigator.replace(LoginScreen())
+            }
         }
 
         Box(

@@ -17,57 +17,68 @@ import kotlinx.coroutines.delay
 import org.app.rewheel.components.CustomButtonWithIcon
 import org.app.rewheel.screens.couponstore.CouponStoreScreen
 import org.app.rewheel.R
+import org.app.rewheel.components.TopBar
+import org.app.rewheel.components.buttons.ButtonLogout
+import org.app.rewheel.components.common.FullScreenLoader
+import org.app.rewheel.storage.TokenStorage
+import org.app.rewheel.viewmodels.HomeViewModel
 
-object ViewModelProvider {
-    val authViewModel = AuthViewModel()
-}
 
-
-object HomeScreen : Screen {
+class HomeScreen : Screen {
     @Composable
     override fun Content() {
-        val authViewModel = ViewModelProvider.authViewModel
-        val email by authViewModel.email.collectAsState()
-        LaunchedEffect(Unit) {
-            delay(500)
-            println("HomeScreen - email actualizado: $email")
-        }
-        var selectedTab by remember { mutableStateOf(0) }
-        println("email: $email")
+        val homeViewModel = remember { HomeViewModel() }
+        var isLoading by remember { mutableStateOf(true) }
         val navigator = LocalNavigator.current!!
-        Box(
-            modifier = Modifier.fillMaxSize()
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(text = "Hola, ${email}👋", style = MaterialTheme.typography.h5)
+        val user by remember { homeViewModel.user }
 
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Button(onClick = {}) { Text("Cerrar sesión") }
-
-                CustomButtonWithIcon(
-                    text = "Tienda de cupones",
-                    drawableResId = R.drawable.cupon,
-                    onClick = { navigator.push(CouponStoreScreen) },
-                    backgroundColor = Color(0xFFFF8C42),
-                    modifier = Modifier
-                        .padding(horizontal = 32.dp),
-                    textColor = Color.White
-                )
-
+        LaunchedEffect(Unit) {
+            try {
+                homeViewModel.fetchUser()
+            } finally {
+                delay(2000)
+                isLoading = false
             }
+        }
 
-            CustomBottomNavBar(
-                selectedIndex = selectedTab,
-                onItemSelected = { selectedTab = it },
-                modifier = Modifier.align(Alignment.BottomCenter)
-            )
+        Box(modifier = Modifier.fillMaxSize()) {
+            if (isLoading) {
+                FullScreenLoader()
+            } else {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    TopBar(withBackButton = false)
+                    ButtonLogout()
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        // Add debug print
+                        println("Current user in UI: $user")
+
+                        if (user != null) {
+                            Text(
+                                text = "¡Bienvenido, ${user?.nickname} !👋",
+                                style = MaterialTheme.typography.h5
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                        CustomButtonWithIcon(
+                            text = "Tienda de cupones",
+                            drawableResId = R.drawable.cupon,
+                            onClick = { navigator.push(CouponStoreScreen) },
+                            backgroundColor = Color(0xFFFF8C42),
+                            modifier = Modifier.padding(horizontal = 32.dp),
+                            textColor = Color.White
+                        )
+                    }
+                }
+            }
         }
     }
 }

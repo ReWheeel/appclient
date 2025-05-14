@@ -74,7 +74,7 @@ class  LoginScreen : Screen {
 
         if (showErrorDialog) {
             ErrorDialog(message =
-                "El registro ha fallado, revise su conexion de internet e intente mas tarde" ,
+                "El inicio de sesion ha fallado, revise su conexion de internet e intente mas tarde" ,
                 onDismiss = {
                     showErrorDialog = false
                 }
@@ -154,10 +154,10 @@ class  LoginScreen : Screen {
                                 authViewModel.login(email, password)
                                 delay(4000)
                                 isLoading = false
-                                navigator.replace(HomeScreen)
+                                navigator.replace(HomeScreen())
                             }catch (e:Exception){
                                 isLoading = false
-                                println("Error al registrar: ${e.message}")
+                                println("Error al iniciar sesion: ${e.message}")
                                 showErrorDialog = true
                             }
                         }

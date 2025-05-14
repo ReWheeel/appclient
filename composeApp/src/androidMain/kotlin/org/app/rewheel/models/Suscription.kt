@@ -11,8 +11,8 @@ data class Suscription(
     val plan: TypePlan,
     val description: String,
     val payment: PaymentMethod,
-    val price: Double,
+    val price: String,
 
-    val start_Date: String,
-    val end_Date: String
+    val start_date: String,
+    val end_date: String
 )

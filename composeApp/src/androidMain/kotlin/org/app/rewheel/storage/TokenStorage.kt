@@ -1,6 +1,7 @@
 package org.app.rewheel.storage
 
 import com.russhwolf.settings.Settings
+import org.app.rewheel.models.User
 
 object TokenStorage {
     private lateinit var settings: Settings
@@ -10,7 +11,7 @@ object TokenStorage {
     }
 
     private const val TOKEN_KEY = "auth_token"
-    private const val EMAIL_KEY = "user_email"
+    private const val USER_KEY = "user_key"
 
     fun saveToken(token: String) {
         settings.putString(TOKEN_KEY, token)
@@ -24,11 +25,4 @@ object TokenStorage {
         settings.remove(TOKEN_KEY)
     }
 
-    fun saveEmail(email: String) {
-        settings.putString(EMAIL_KEY, email)
-    }
-
-    fun getEmail(): String? {
-        return settings.getStringOrNull(EMAIL_KEY)
-    }
 }
