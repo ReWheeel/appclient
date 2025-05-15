@@ -4,12 +4,17 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.Icon
 import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,20 +34,32 @@ import org.jetbrains.compose.resources.painterResource
 fun RowParticipants(participants: List<User>, totalParticipants: Int) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(top = 8.dp)
+        modifier = Modifier
     ) {
-        Row {
-            for(paticipant in participants) {
+        Icon(
+            imageVector = Icons.Default.Person,
+            contentDescription = "Participantes",
+            tint = Color(0xFFFF8D4E),
+            modifier = Modifier.size(20.dp)
+        )
+
+        Spacer(modifier = Modifier.width(2.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            participants.take(5).forEach { participant ->
                 UserProfileImage(
-                    paticipant,
-                    size = 32)
+                    participant,
+                    size = 32
+                )
+                Spacer(modifier = Modifier.width(4.dp))
             }
         }
+        Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = "$totalParticipants participantes",
             fontSize = 14.sp,
-            modifier = Modifier.padding(start = 8.dp)
+            color = Color.DarkGray
         )
     }
-
 }
