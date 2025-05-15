@@ -2,6 +2,7 @@ package org.app.rewheel.serviceImpl
 
 import com.ionspin.kotlin.bignum.integer.BigInteger
 import io.ktor.client.HttpClient
+import io.ktor.client.call.body
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -17,6 +18,8 @@ import org.app.rewheel.service.EventService
 import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.config.ApiConfig
 import org.app.rewheel.errors.*
+import org.app.rewheel.models.PageResponse
+import org.app.rewheel.models.User
 import org.app.rewheel.utils.*
 
 class EventServiceImpl(
@@ -243,11 +246,35 @@ class EventServiceImpl(
                 throw UnauthorizedException("Token not found. User is not logged in.")
             }
             val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/all?page=$page") {
-                contentType(ContentType.Application.Json) 
+                contentType(ContentType.Application.Json)
+                   header("Authorization", "Bearer $token")
+            }
+
+            val pageResponse = response.body<PageResponse<Event>>()
+            val content = pageResponse.content
+
+            handleResponseUtil(response)
+//            parseListResponseUtil(content, Event.serializer())
+            return content
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
+
+    override suspend fun getUserByEvent(uuid: String): List<User> {
+        return try{
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response: HttpResponse = client.get("${ApiConfig.BASE_URL}/events/$uuid/participants") {
+                contentType(ContentType.Application.Json)
                    header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
-            parseListResponseUtil(response, Event.serializer())
+            parseListResponseUtil(response, User.serializer())
         } catch (e: GlobalException) {
             throw e
         } catch (e: Exception) {

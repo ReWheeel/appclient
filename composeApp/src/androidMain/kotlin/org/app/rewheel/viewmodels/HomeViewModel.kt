@@ -4,6 +4,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cafe.adriel.voyager.navigator.LocalNavigator
 import kotlinx.coroutines.launch
 import org.app.rewheel.config.HttpClientProvider
 import org.app.rewheel.models.User
@@ -23,6 +24,7 @@ class HomeViewModel : ViewModel() {
 
 
     suspend fun fetchUser(): User {
+        var token = TokenStorage.getToken()
         val result = authUseCase.me()
         _user.value = result
         return result

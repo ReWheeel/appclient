@@ -154,7 +154,7 @@ fun SearchFriendsRow(user:User){
         Spacer(modifier = Modifier.width(16.dp))
         Column {
             Text(
-                text =  user.name,
+                text =  user?.name ?: "No tiene nombre",
                 style = MaterialTheme.typography.h6,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

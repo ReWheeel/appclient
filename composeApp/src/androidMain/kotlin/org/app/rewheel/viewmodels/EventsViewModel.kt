@@ -6,6 +6,8 @@ import androidx.lifecycle.ViewModel
 import com.ionspin.kotlin.bignum.integer.BigInteger
 import org.app.rewheel.config.HttpClientProvider
 import org.app.rewheel.models.Event
+import org.app.rewheel.models.EventWithUsers
+import org.app.rewheel.models.User
 import org.app.rewheel.serviceImpl.EventServiceImpl
 import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.usescase.AuthUseCase
@@ -21,9 +23,19 @@ class EventsViewModel : ViewModel() {
     private val _events = mutableStateOf<List<Event>?>(null)
     val events = _events as State<List<Event>?>
 
+    private val _users = mutableStateOf<List<User>?>(null)
+    val users = _users as State<List<User>?>
+    val totalUsers = _users.value?.size ?: 0
+
     suspend fun fetchEvents(page: Int = 0): List<Event> {
         val result = eventUseCase.getAll(page)
         _events.value = result
+        return result
+    }
+
+    suspend fun fetchUserForEvents(uuid: String): List<User>{
+        val result = eventUseCase.getUserByEvent(uuid)
+        _users.value = result
         return result
     }
 
@@ -31,8 +43,11 @@ class EventsViewModel : ViewModel() {
         return eventUseCase.create(event)
     }
 
-    suspend fun getEventByUUID(uuid: String): Event? {
-        return eventUseCase.getByUUID(uuid)
+    suspend fun getEventByUUID(uuid: String): EventWithUsers? {
+       val eventData = eventUseCase.getByUUID(uuid)
+        val userData = eventUseCase.getUserByEvent(uuid)
+        val eventWithUsers = EventWithUsers(eventData, userData)
+        return eventWithUsers
     }
 
     suspend fun updateEvent(event: Event, uuid: String): Event {
@@ -70,4 +85,5 @@ class EventsViewModel : ViewModel() {
     suspend fun searchEvents(search: String): List<Event> {
         return eventUseCase.searchEvent(search)
     }
+
 }

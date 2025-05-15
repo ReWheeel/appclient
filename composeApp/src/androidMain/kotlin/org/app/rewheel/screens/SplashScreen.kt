@@ -31,18 +31,24 @@ import org.jetbrains.compose.resources.painterResource
 class SplashScreen : Screen {
     @Composable
     override fun Content() {
-        val token = TokenStorage.getToken()
-//        val token = null
+        var token: String? = null
         val navigator = LocalNavigator.current!!
         val orangeColor = Color(0xFFFF7728)
 
         LaunchedEffect(key1 = true) {
+            try {
+                token = TokenStorage.isTokenValid()
+            } catch (e: Exception) {
+                println("Error: ${e.message}")
+            }
             delay(2000)
-            if(token != null) {
+            if (token != null) {
                 navigator.replace(HomeScreen())
-            } else {
+            }else{
                 navigator.replace(LoginScreen())
             }
+
+
         }
 
         Box(

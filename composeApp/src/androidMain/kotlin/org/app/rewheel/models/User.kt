@@ -4,21 +4,23 @@ import com.ionspin.kotlin.bignum.integer.BigInteger
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
 import org.app.rewheel.enums.UserRole
+import org.app.rewheel.utils.BigIntegerSerializer
 
 @Serializable
 data class User(
     val uuid: String,
     val nickname: String? = null,
-    val name: String,
+    val name: String? = null,
     val email: String,
     val phone: String? = null,
-    @Contextual
+
+    @Serializable(with = BigIntegerSerializer::class)
     val points: BigInteger?,
     val photo: String? = null,
     val role: UserRole? = null,
     val suscription: Suscription? = null,
-    val routes: List<Route> = emptyList(),
-    val friendships: List<Friendship> = emptyList(),
+    val routes: List<Route>? = emptyList(),
+    val friendships: List<Friendship>? = emptyList(),
     val  userEvents: String? = null,
-    val events: List<Event> = emptyList()
+    val events: List<Event>? = emptyList()
 )

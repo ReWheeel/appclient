@@ -1,10 +1,21 @@
 package org.app.rewheel.storage
 
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import com.russhwolf.settings.Settings
+import org.app.rewheel.config.HttpClientProvider
 import org.app.rewheel.models.User
+import org.app.rewheel.serviceImpl.AuthServiceImpl
+import org.app.rewheel.usescase.AuthUseCase
 
 object TokenStorage {
     private lateinit var settings: Settings
+
+    private val authService = AuthServiceImpl(
+        client = HttpClientProvider.client,
+        tokenStorage = TokenStorage
+    )
+    private val authUseCase = AuthUseCase(authService = authService)
 
     fun init(settingsFactory: SettingsFactory) {
         settings = settingsFactory.createSettings()
@@ -25,4 +36,12 @@ object TokenStorage {
         settings.remove(TOKEN_KEY)
     }
 
+    suspend fun isTokenValid(): String? {
+        return try {
+            authUseCase.me()
+            getToken()
+        } catch (e: Exception) {
+            null
+        }
+    }
 }

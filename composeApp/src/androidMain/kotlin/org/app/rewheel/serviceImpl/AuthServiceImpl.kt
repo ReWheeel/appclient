@@ -93,7 +93,10 @@ class AuthServiceImpl(
         return when (response.status) {
             HttpStatusCode.OK -> response.body()
             HttpStatusCode.NotFound -> throw ResourceNotFoundException("User not found")
-            HttpStatusCode.Unauthorized -> throw UnauthorizedException("Invalid or expired token")
+            HttpStatusCode.Unauthorized -> {
+                tokenStorage.clearToken()
+                throw UnauthorizedException("Invalid or expired token")
+            }
             else -> throw GlobalException(response.status.value, "Unexpected error: ${response.status.description}")
         }
     }

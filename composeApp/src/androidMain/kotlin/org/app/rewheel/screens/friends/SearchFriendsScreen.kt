@@ -65,7 +65,7 @@ class SearchFriendsScreen(private val initialName: String) : Screen {
                 allUsers
             } else {
                 allUsers.filter { user ->
-                    user.name.contains(searchText, ignoreCase = true) ||
+                    user.name?.contains(searchText, ignoreCase = true) == true ||
                             user.nickname?.contains(searchText, ignoreCase = true) == true
                 }
             }

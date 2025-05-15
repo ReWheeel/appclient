@@ -2,6 +2,7 @@ package org.app.rewheel.service
 
 import com.ionspin.kotlin.bignum.integer.BigInteger
 import org.app.rewheel.models.Event
+import org.app.rewheel.models.User
 
 interface EventService {
     suspend fun getEventByUUID(uuid: String): Event?
@@ -16,4 +17,6 @@ interface EventService {
     suspend fun getEventBySubscriptionUUID(uuid: String): List<Event>
     suspend fun searchEvent(search: String): List<Event>
     suspend fun getAllEvents(page: Int): List<Event>
+
+    suspend fun getUserByEvent(uuid: String): List<User>
 }
