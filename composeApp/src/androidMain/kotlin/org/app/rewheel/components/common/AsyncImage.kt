@@ -1,6 +1,7 @@
 package org.app.rewheel.components.common
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -16,7 +17,7 @@ import org.app.rewheel.R
 import org.app.rewheel.models.User
 
 @Composable
-fun UserProfileImage(user: User, size: Int) {
+fun UserProfileImage(user: User, size: Int, onClick: () -> Unit) {
     AsyncImage(
         model = ImageRequest.Builder(LocalContext.current)
             .data(user.photo)
@@ -28,6 +29,7 @@ fun UserProfileImage(user: User, size: Int) {
         modifier = Modifier
             .size(size.dp)
             .clip(CircleShape)
+            .clickable(onClick = onClick)
     )
 }
 

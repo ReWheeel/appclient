@@ -26,300 +26,159 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafe.adriel.voyager.core.screen.Screen
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 import org.app.rewheel.R
+import org.app.rewheel.components.TopBar
+import org.app.rewheel.components.buttons.ButtonLogout
+import org.app.rewheel.components.settings.SettingsItem
+import org.app.rewheel.components.settings.SettingsSection
+import org.app.rewheel.components.settings.buttonColors
+import org.app.rewheel.components.settings.switchColors
 
-@OptIn(ExperimentalResourceApi::class)
-@Composable
-fun SettingsScreen(
-    onBackClicked: () -> Unit,
-    onEditProfileClick: () -> Unit,
-    onSuscriptionClick: () -> Unit,
-    onHelpSupportClick: () -> Unit,
-    onTermsConditionsClick: () -> Unit,
-    onLanguageClick: () -> Unit,
-    onDarkModeToggle: (Boolean) -> Unit,
-    onLogoutClick: () -> Unit
-) {
-    var darkModeEnabled by remember { mutableStateOf(false) }
-    val scrollState = rememberScrollState()
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.White)
-            .verticalScroll(scrollState)
-            .padding(16.dp)
-    ) {
-        // Top bar
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(bottom = 24.dp)
-        ) {
-            IconButton(
-                onClick = onBackClicked,
-                modifier = Modifier.size(40.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.ArrowBack,
-                    contentDescription = "Back",
-                    tint = Color.Black
-                )
-            }
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            // Logo
-            Row(
-                horizontalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.logo),
-                    contentDescription = "Logo Bicicleta",
-                    modifier = Modifier.size(150.dp)
-
-                )
-            }
-
-
-        }
-
-        // Settings title
-        Text(
-            text = "Ajustes",
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 24.dp)
-        )
-
-        // Account Section
-        Text(
-            text = "Cuenta",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        SettingsSection {
-            SettingsItem(
-                icon = {
-                    Image(
-                        painter = painterResource(id = R.drawable.profile),
-                        contentDescription = "Icono Perfil",
-                        modifier = Modifier.size(24.dp)
-                    )
-                },
-                title = "Editar perfil",
-                onClick = onEditProfileClick
-            )
-
-            Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
-
-            SettingsItem(
-                icon = {
-                    Image(
-                        painter = painterResource(id = R.drawable.security),
-                        contentDescription = "Suscripcion",
-                        modifier = Modifier.size(24.dp)
-                    )
-                },
-                title = "Suscripción",
-                onClick = onSuscriptionClick
-            )
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // Support Section
-        Text(
-            text = "Soporte",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        SettingsSection {
-            SettingsItem(
-                icon = {
-                    Image(
-                        painter = painterResource(id = R.drawable.help),
-                        contentDescription = "Ayuda",
-                        modifier = Modifier.size(24.dp)
-                    )
-                },
-                title = "Ayuda y soporte técnico",
-                onClick = onHelpSupportClick
-            )
-
-            Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
-
-            SettingsItem(
-                icon = {
-                    Image(
-                        painter = painterResource(id = R.drawable.terms),
-                        contentDescription = "Terminos exclamation",
-                        modifier = Modifier.size(24.dp)
-                    )
-                },
-                title = "Términos y condiciones",
-                onClick = onTermsConditionsClick
-            )
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // System Section
-        Text(
-            text = "Sistema",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        SettingsSection {
-            SettingsItem(
-                icon = {
-                    Image(
-                        painter = painterResource(id = R.drawable.language),
-                        contentDescription = "Lenguage",
-                        modifier = Modifier.size(24.dp)
-                    )
-                },
-                title = "Idioma",
-                onClick = onLanguageClick
-            )
-
-            Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 16.dp)
-            ) {
-                Switch(
-                    checked = darkModeEnabled,
-                    onCheckedChange = {
-                        darkModeEnabled = it
-                        onDarkModeToggle(it)
-                    },
-                    modifier = Modifier.padding(start = 3.dp),
-                    colors = switchColors(
-                        checkedThumbColor = Color(0xFFFF7F50),
-                        checkedTrackColor = Color(0xFFFFC0A6)
-                    )
-                )
-                Text(
-                    text = "Modo Oscuro",
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 16.dp),
-                    fontSize = 16.sp
-                )
-
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // Logout Button
-        Button(
-            onClick = onLogoutClick,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp),
-            colors = buttonColors(
-                backgroundColor = Color(0xFFFF7F50),
-                contentColor = Color.White
-            ),
-            shape = RoundedCornerShape(8.dp)
-        ) {
-            Text(
-                text = "Cerrar sesión",
-                color = Color.White,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium
-            )
-        }
-    }
-}
-
-@Composable
-fun SettingsSection(
-    content: @Composable () -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFFFEDED4))
-    ) {
-        Column {
-            content()
-        }
-    }
-}
-
-@Composable
-fun SettingsItem(
-    icon: @Composable () -> Unit,
-    title: String,
-    subtitle: String? = null,
-    onClick: () -> Unit
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() }
-            .padding(horizontal = 16.dp, vertical = 16.dp)
-    ) {
+class SettingsScreen : Screen {
+    @OptIn(ExperimentalResourceApi::class)
+    @Composable
+    override fun Content() {
+        var darkModeEnabled by remember { mutableStateOf(false) }
+        val scrollState = rememberScrollState()
 
         Box(
-            modifier = Modifier
-                .size(40.dp),
-            contentAlignment = Alignment.Center
+            modifier = Modifier.fillMaxSize()
         ) {
-            icon()
-        }
-
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 32.dp)
-        ) {
-            Text(
-                text = title,
-                fontSize = 16.sp
-            )
-            if (subtitle != null) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.White)
+                    .verticalScroll(scrollState)
+                    .padding(16.dp)
+                    .padding(bottom = 80.dp) // Add padding at bottom for button
+            ) {
+                TopBar(withBackButton = true)
                 Text(
-                    text = subtitle,
-                    fontSize = 12.sp,
-                    color = Color.Gray
+                    text = "Ajustes",
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(bottom = 24.dp)
                 )
+                Text(
+                    text = "Cuenta",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                SettingsSection {
+                    SettingsItem(
+                        icon = {
+                            Image(
+                                painter = painterResource(id = R.drawable.profile),
+                                contentDescription = "Icono Perfil",
+                                modifier = Modifier.size(24.dp)
+                            )
+                        },
+                        title = "Editar perfil",
+                        onClick = {  }
+                    )
+                    Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
+                    SettingsItem(
+                        icon = {
+                            Image(
+                                painter = painterResource(id = R.drawable.security),
+                                contentDescription = "Suscripcion",
+                                modifier = Modifier.size(24.dp)
+                            )
+                        },
+                        title = "Suscripción",
+                        onClick = {  }
+                    )
+                }
+                Spacer(modifier = Modifier.height(24.dp))
+                Text(
+                    text = "Soporte",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                SettingsSection {
+                    SettingsItem(
+                        icon = {
+                            Image(
+                                painter = painterResource(id = R.drawable.help),
+                                contentDescription = "Ayuda",
+                                modifier = Modifier.size(24.dp)
+                            )
+                        },
+                        title = "Ayuda y soporte técnico",
+                        onClick = {  }
+                    )
+                    Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
+                    SettingsItem(
+                        icon = {
+                            Image(
+                                painter = painterResource(id = R.drawable.terms),
+                                contentDescription = "Terminos exclamation",
+                                modifier = Modifier.size(24.dp)
+                            )
+                        },
+                        title = "Términos y condiciones",
+                        onClick = {  }
+                    )
+                }
+                Spacer(modifier = Modifier.height(24.dp))
+                Text(
+                    text = "Sistema",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                SettingsSection {
+                    SettingsItem (
+                        icon = {
+                            Image(
+                                painter = painterResource(id = R.drawable.language),
+                                contentDescription = "Lenguage",
+                                modifier = Modifier.size(24.dp)
+                            )
+                        },
+                        title = "Idioma",
+                        onClick = { }
+                    )
+                    Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 16.dp)
+                    ) {
+                        Switch(
+                            checked = darkModeEnabled,
+                            onCheckedChange = {
+                                darkModeEnabled = it
+                            },
+                            modifier = Modifier.padding(start = 3.dp),
+                            colors = switchColors(
+                                checkedThumbColor = Color(0xFFFF7F50),
+                                checkedTrackColor = Color(0xFFFFC0A6)
+                            )
+                        )
+                        Text(
+                            text = "Modo Oscuro",
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(start = 16.dp),
+                            fontSize = 16.sp
+                        )
+                    }
+                }
             }
+
+            // Button positioned at bottom
+            ButtonLogout(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(16.dp)
+            )
         }
     }
 }
-
-//Helpers
-@Composable
-fun buttonColors(
-    backgroundColor: Color,
-    contentColor: Color
-) = ButtonDefaults.buttonColors(
-    backgroundColor = backgroundColor,
-    contentColor = contentColor
-)
-
-@Composable
-fun switchColors(
-    checkedThumbColor: Color,
-    checkedTrackColor: Color
-) = SwitchDefaults.colors(
-    checkedThumbColor = checkedThumbColor,
-    checkedTrackColor = checkedTrackColor
-)

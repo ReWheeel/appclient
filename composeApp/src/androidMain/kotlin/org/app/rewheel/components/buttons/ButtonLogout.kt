@@ -19,7 +19,7 @@ import org.app.rewheel.screens.auth.LoginScreen
 import org.app.rewheel.viewmodels.AuthViewModel
 
 @Composable
-fun ButtonLogout() {
+fun ButtonLogout(modifier: Modifier) {
 
     val authViewModel = AuthViewModel()
     val navigator = LocalNavigator.current!!
@@ -59,7 +59,7 @@ fun ButtonLogout() {
             }
         },
         backgroundColor = primaryColor,
-        modifier = Modifier.Companion
+        modifier = modifier,
     )
 
 }

@@ -19,6 +19,7 @@ import org.app.rewheel.components.TextButtonWithIcon
 import org.app.rewheel.components.TopBar
 import org.app.rewheel.components.common.LoadScreens
 import org.app.rewheel.components.common.UserProfileImage
+import org.app.rewheel.screens.profile.SettingsScreen
 import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.viewmodels.HomeViewModel
 
@@ -53,7 +54,9 @@ class HomeScreen(private val initialSelectedTab: Int = 0) : Screen {
                                 modifier = Modifier.widthIn(max = 200.dp)
                             )
                             Spacer(modifier = Modifier.weight(2f))
-                            UserProfileImage( user = user, size = 50)
+                            UserProfileImage( user = user, size = 50, onClick = {
+                                navigator.push(SettingsScreen())
+                            })
                         }
 
                         Spacer(

@@ -8,10 +8,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.AlertDialog
 import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.LocalNavigator
 import org.app.rewheel.components.maps.MapComponent
 import org.app.rewheel.components.buttons.ButtonRide
 import org.app.rewheel.viewmodels.LiveTourViewModel
@@ -40,6 +45,7 @@ object LiveTourScreen : Screen {
         val initial_latitude by viewModel.initial_latitude
         val initial_longitude by viewModel.initial_longitude
         val location_ready by viewModel.location_ready
+        val navigator = LocalNavigator.current!!
 
         val minutes = elapsed_seconds / 60
         val seconds = elapsed_seconds % 60
@@ -112,20 +118,39 @@ object LiveTourScreen : Screen {
                         .padding(32.dp)
                         .fillMaxWidth()
                 ) {
-                    Column(
-                        modifier = Modifier.padding(end = 16.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier
                     ) {
-                        Text(
-                            text = "Mi recorrido",
-                            color = Color.Black,
-                            style = MaterialTheme.typography.h6
-                                .copy(fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                        )
-                        Text(
-                            text = "$date_time",
-                            color = Color(0xFF3700B3),
-                            style = MaterialTheme.typography.body1
-                        )
+                        IconButton(
+                            onClick = { navigator.pop() },
+                            modifier = Modifier.size(36.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Volver",
+                                tint = Color.Black,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+
+                        Column {
+                            Text(
+                                text = "Mi recorrido",
+                                color = Color.Black,
+                                style = MaterialTheme.typography.h6.copy(
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            )
+
+                            Text(
+                                text = date_time,
+                                color = Color(0xFF3700B3),
+                                style = MaterialTheme.typography.body1
+                            )
+                        }
                     }
 
                     Box {
@@ -159,6 +184,7 @@ object LiveTourScreen : Screen {
                     }
                 }
             }
+
 
             Box(
                 modifier = Modifier

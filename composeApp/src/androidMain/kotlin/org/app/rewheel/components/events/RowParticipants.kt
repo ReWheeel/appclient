@@ -50,12 +50,13 @@ fun RowParticipants(participants: List<User>, totalParticipants: Int) {
             participants.take(5).forEach { participant ->
                 UserProfileImage(
                     participant,
-                    size = 32
+                    size = 32,
+                    onClick = {}
                 )
                 Spacer(modifier = Modifier.width(4.dp))
             }
         }
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(1.dp))
         Text(
             text = "$totalParticipants participantes",
             fontSize = 14.sp,
