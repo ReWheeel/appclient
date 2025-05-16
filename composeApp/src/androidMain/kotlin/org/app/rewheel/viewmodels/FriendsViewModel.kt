@@ -1,0 +1,85 @@
+package org.app.rewheel.viewmodels
+
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.ViewModel
+import org.app.rewheel.config.HttpClientProvider
+import org.app.rewheel.models.Friendship
+import org.app.rewheel.models.User
+import org.app.rewheel.serviceImpl.AuthServiceImpl
+import org.app.rewheel.serviceImpl.FriendshipServiceImpl
+import org.app.rewheel.serviceImpl.UserServiceImpl
+import org.app.rewheel.storage.TokenStorage
+import org.app.rewheel.usescase.AuthUseCase
+import org.app.rewheel.usescase.FriendshipUseCase
+import org.app.rewheel.usescase.UserUseCase
+
+class FriendsViewModel : ViewModel() {
+    private val authService = AuthServiceImpl(
+        client = HttpClientProvider.client,
+        tokenStorage = TokenStorage
+    )
+    private val friendshipService = FriendshipServiceImpl(
+        client = HttpClientProvider.client,
+        tokenStorage = TokenStorage
+    )
+    private val userUseService = UserServiceImpl(
+        client = HttpClientProvider.client,
+        tokenStorage = TokenStorage
+    )
+
+    private val _user = mutableStateOf<User?>(null)
+    val user = _user as State<User?>
+    
+    private val _friends = mutableStateOf<List<Friendship>>(emptyList())
+    val friends = _friends as State<List<Friendship>>
+    
+    private val _pendingFriends = mutableStateOf<List<Friendship>>(emptyList())
+    val pendingFriends = _pendingFriends as State<List<Friendship>>
+
+    private val _leaderboardUsers = mutableStateOf<List<User>>(emptyList())
+    val leaderboardUsers: State<List<User>> = _leaderboardUsers
+
+    private val authUseCase = AuthUseCase(authService = authService)
+    private val userUseCase = UserUseCase(userService = userUseService)
+    private val friendshipUseCase = FriendshipUseCase(friendshipService = friendshipService, authUseCase = authUseCase)
+
+
+
+
+    suspend fun fetchUser(): User {
+        val result = authUseCase.me()
+        _user.value = result
+        loadFriends()
+        return result
+    }
+
+    private suspend fun loadFriends() {
+        _friends.value = friendshipUseCase.getAllMyFriendships()
+        _pendingFriends.value = friendshipUseCase.getMyPendingFriendships()
+    }
+
+    suspend fun acceptFriend(friendUUID: String) {
+        friendshipUseCase.friendshipRequest(friendUUID, "ACCEPTED")
+        loadFriends()
+    }
+    suspend fun addFriend(friendUUID: String) {
+        friendshipUseCase.friendshipRequest(friendUUID, "PENDING")
+        loadFriends()
+    }
+
+
+    suspend fun rejectFriend(friendUUID: String) {
+        friendshipUseCase.friendshipRequest(friendUUID, "REJECTED")
+        loadFriends()
+    }
+
+    suspend fun leaderboardFriendship(): List<User> {
+        return friendshipUseCase.leaderboardFriendship()
+    }
+
+    suspend fun getUserForSearch(): List<User> {
+        return friendshipUseCase.getUnknownUsers()
+   }
+
+}
