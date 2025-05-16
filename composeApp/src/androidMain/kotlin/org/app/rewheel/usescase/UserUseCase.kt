@@ -31,4 +31,7 @@ class UserUseCase(
     suspend fun getUserByEmail(email: String): User {
         return userService.getUserByEmail(email)
     }
+    suspend fun getUserForSearch(): List<User> {
+        return userService.getUserForSearch()
+    }
 }

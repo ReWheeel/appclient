@@ -18,4 +18,8 @@ interface FriendshipService {
     suspend fun leaderboardFriendship(
         uuid: String,
     ): List<User>
+
+    suspend fun  getUnknownUsers(
+        uuid: String,
+    ): List<User>
 }

@@ -116,4 +116,22 @@ class FriendshipServiceImpl(
             throw NetworkException("Network error: ${e.message}")
         }
     }
+    override suspend fun getUnknownUsers(uuid: String): List<User> {
+        return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response = client.get("${ApiConfig.BASE_URL}/friendships/getAllUserUnknown/$uuid") {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+            parseListResponseUtil(response, User.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
 }

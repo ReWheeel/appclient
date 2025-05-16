@@ -10,4 +10,6 @@ interface UserService {
     suspend fun deleteUser(uuid: String): Boolean
     suspend fun pointsUpdate(uuid: String, points: BigInteger): Boolean
     suspend fun getUserByEmail(email: String): User
+
+    suspend fun getUserForSearch(): List<User>
 }

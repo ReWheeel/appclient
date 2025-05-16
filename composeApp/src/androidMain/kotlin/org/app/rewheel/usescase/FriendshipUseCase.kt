@@ -30,4 +30,9 @@ class FriendshipUseCase(
         val user: User = authUseCase.me()
         return friendshipService.leaderboardFriendship(user.uuid)
     }
+    suspend fun getUnknownUsers(): List<User> {
+        val user: User = authUseCase.me()
+        return friendshipService.getUnknownUsers(user.uuid)
+    }
+
 }

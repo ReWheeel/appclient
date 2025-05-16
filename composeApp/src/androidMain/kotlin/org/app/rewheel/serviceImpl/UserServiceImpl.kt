@@ -110,4 +110,19 @@ class UserServiceImpl(
             throw NetworkException("Network error: ${e.message}")
         }
     }
+
+    override suspend fun getUserForSearch(): List<User> {
+        return try {
+            val token = tokenStorage.getToken() ?: throw UnauthorizedException("Token not found. User is not logged in.")
+            val response = client.get("${ApiConfig.BASE_URL}/users/allForSearch") {
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+            parseListResponseUtil(response, User.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
 }
