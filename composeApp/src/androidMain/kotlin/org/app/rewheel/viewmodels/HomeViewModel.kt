@@ -42,8 +42,9 @@ class HomeViewModel : ViewModel() {
     }
 
      suspend fun saveUser(userUpdate: User) {
-        println("Usuario guardado: $user")
-         val updatedUser = userUpdate.copy(photo = user.value?.photo)
+         val updatedUser = userUpdate.copy(
+                 photo = userUpdate.photo ?: user.value?.photo
+                 )
          val result = userUseCase.updateUser(updatedUser)
         if (result) {
             println("Usuario actualizado correctamente")

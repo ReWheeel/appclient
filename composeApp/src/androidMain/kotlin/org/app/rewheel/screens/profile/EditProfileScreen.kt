@@ -213,7 +213,12 @@ class EditProfileScreen : Screen {
                                 onClick = {
                                     isLoading = true
                                     CoroutineScope(Dispatchers.Main).launch {
-                                        homeViewModel.saveUser(editableUser)
+                                     try {
+                                         println("Usuario a guardar: $editableUser")
+                                         homeViewModel.saveUser(editableUser)
+                                     } catch (e: Exception) {
+                                            println("Error al guardar el usuario: ${e.message}")
+                                        }
                                         delay(2000)
                                         isLoading = false
                                     }
