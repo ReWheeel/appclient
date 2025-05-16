@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Card
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.Surface
@@ -38,6 +39,10 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import org.jetbrains.compose.resources.painterResource
 import appclient.composeapp.generated.resources.person
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.app.rewheel.components.common.LoadScreens
 import org.app.rewheel.components.common.OtherImageAsync
 import org.app.rewheel.components.events.RowParticipants
@@ -49,15 +54,17 @@ import org.app.rewheel.utils.JsonGeoPointsUtil
 class EventDetailScreen(val eventId: String) : Screen {
     @Composable
     override fun Content() {
-        var isJoined by remember { mutableStateOf(false) }
         val navigator = LocalNavigator.current!!
         val orangeColor = Color(0xFFFF8D4E)
         val backgroundColor = Color.White
         val surfaceColor = Color(0xFFFAFAFA)
         val eventViewModel = remember { EventsViewModel() }
+        var isJoined by remember { mutableStateOf(eventViewModel.isUserInEvent) }
+
         val convertDateUtil = ConvertDateUtil()
         val jsonGeoPointsUtil = JsonGeoPointsUtil()
-        
+        var isLoading by remember { mutableStateOf(false) }
+
         LoadScreens(
             loadData = { eventViewModel.getEventByUUID(eventId) },
             content = { eventWithUser ->
@@ -231,23 +238,38 @@ class EventDetailScreen(val eventId: String) : Screen {
                                     color = orangeColor
                                 )
                             }
-                            
+
+
                             Button(
-                                onClick = { isJoined = !isJoined },
+                                onClick = {
+                                    isLoading = true
+                                    CoroutineScope(Dispatchers.Main).launch {
+                                        eventViewModel.joinOrLeaveEvent()
+                                        delay(2000)
+                                        isLoading = false
+                                    }
+                                },
                                 modifier = Modifier
                                     .width(140.dp)
                                     .height(44.dp),
                                 shape = RoundedCornerShape(22.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    backgroundColor = if (isJoined) Color.White else orangeColor
+                                    backgroundColor = if (isJoined.value) Color.White else orangeColor
                                 ),
-                                border = if (isJoined) BorderStroke(1.dp, orangeColor) else null
+                                border = if (isJoined.value) BorderStroke(1.dp, orangeColor) else null
                             ) {
-                                Text(
-                                    text = if (isJoined) "Unido" else "Unirme",
-                                    color = if (isJoined) orangeColor else Color.White,
-                                    fontWeight = FontWeight.Medium
-                                )
+                                if (isLoading) {
+                                    CircularProgressIndicator(
+                                        color = if (isJoined.value) orangeColor else Color.White,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                } else {
+                                    Text(
+                                        text = if (isJoined.value) "Unido" else "Unirme",
+                                        color = if (isJoined.value) orangeColor else Color.White,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                }
                             }
                         }
                         

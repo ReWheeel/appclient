@@ -36,6 +36,7 @@ class AuthServiceImpl(
                     val token = response.body<LoginJWT>().token
                     if (!token.isNullOrEmpty()) {
                         tokenStorage.saveToken(token)
+                        tokenStorage.saveUser(user.email)
                         return true
                     } else {
                         throw UnauthorizedException("Token is empty")

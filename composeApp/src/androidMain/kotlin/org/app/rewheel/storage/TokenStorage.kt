@@ -32,8 +32,16 @@ object TokenStorage {
         return settings.getStringOrNull(TOKEN_KEY)
     }
 
+    fun saveUser(email: String) {
+        return settings.putString(USER_KEY, email)
+    }
+    fun getUser(): String? {
+        return settings.getStringOrNull(USER_KEY)
+    }
+
     fun clearToken() {
         settings.remove(TOKEN_KEY)
+        settings.remove(USER_KEY)
     }
 
     suspend fun isTokenValid(): String? {

@@ -50,8 +50,10 @@ import cafe.adriel.voyager.core.screen.Screen
 import org.app.rewheel.R
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import org.app.rewheel.components.TopBar
+import org.app.rewheel.components.TopBarCustomText
 
-class EditProfileScreen(onImagePick: () -> Unit) : Screen {
+class EditProfileScreen() : Screen {
     @Composable
     override fun Content() {
 
@@ -69,37 +71,7 @@ class EditProfileScreen(onImagePick: () -> Unit) : Screen {
                 .fillMaxSize()
                 .background(Color.Companion.White)
         ) {
-            // Top bar
-            Row(
-                modifier = Modifier.Companion
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
-                verticalAlignment = Alignment.Companion.CenterVertically
-            ) {
-                IconButton(
-                    onClick = {},
-                    modifier = Modifier.Companion.size(40.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.ArrowBack,
-                        contentDescription = "Regresar",
-                        tint = Color.Companion.Black
-                    )
-                }
-
-                Spacer(modifier = Modifier.Companion.weight(1f))
-
-                Text(
-                    text = "Editar perfil",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Companion.Medium
-                )
-
-                Spacer(modifier = Modifier.Companion.weight(1f))
-
-                Spacer(modifier = Modifier.Companion.size(40.dp))
-            }
-
+            TopBarCustomText("Editar perfil")
             // Content
             Column(
                 modifier = Modifier.Companion
@@ -194,38 +166,6 @@ class EditProfileScreen(onImagePick: () -> Unit) : Screen {
         }
     }
 
-    @Composable
-    fun FormField(
-        label: String,
-        value: String,
-        onValueChange: (String) -> Unit,
-        keyboardType: KeyboardType = KeyboardType.Companion.Text,
-        isPassword: Boolean = false
-    ) {
-        val orangeColor = Color(0xFFFF7F50)
 
-        Column(modifier = Modifier.Companion.fillMaxWidth()) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.body1,
-                modifier = Modifier.Companion.padding(bottom = 4.dp)
-            )
-
-            OutlinedTextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = Modifier.Companion
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-                visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.Companion.None,
-                colors = TextFieldDefaults.outlinedTextFieldColors(
-                    focusedBorderColor = orangeColor,
-                    unfocusedBorderColor = Color.Companion.Gray,
-                    cursorColor = orangeColor
-                )
-            )
-        }
-    }
+    v
 }

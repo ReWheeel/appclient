@@ -3,11 +3,15 @@ package org.app.rewheel.usescase
 import com.ionspin.kotlin.bignum.integer.BigInteger
 
 import org.app.rewheel.models.Event
+import org.app.rewheel.models.EventWithUsers
 import org.app.rewheel.models.User
+import org.app.rewheel.models.UserEvent
 import org.app.rewheel.service.EventService
+import org.app.rewheel.service.UserEventService
 
 class EventUseCase(
-    private val eventService: EventService
+    private val eventService: EventService,
+     private val userEventService: UserEventService
 ) {
     suspend fun getAll(page: Int = 0): List<Event> {
         return eventService.getAllEvents(page)
@@ -58,5 +62,13 @@ class EventUseCase(
     }
     suspend fun getUserByEvent(uuid: String): List<User> {
         return eventService.getUserByEvent(uuid)
+    }
+
+    suspend fun joinEvent(eventUser: UserEvent): Boolean {
+        return userEventService.joinEvent(eventUser)
+    }
+
+    suspend fun leaveEvent(eventUser: UserEvent): Boolean {
+        return userEventService.leaveEvent(eventUser)
     }
 }

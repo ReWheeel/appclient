@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.LocalNavigator
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 import org.app.rewheel.R
@@ -43,6 +44,7 @@ class SettingsScreen : Screen {
     override fun Content() {
         var darkModeEnabled by remember { mutableStateOf(false) }
         val scrollState = rememberScrollState()
+        val navigator = LocalNavigator.current!!
 
         Box(
             modifier = Modifier.fillMaxSize()
@@ -53,7 +55,7 @@ class SettingsScreen : Screen {
                     .background(Color.White)
                     .verticalScroll(scrollState)
                     .padding(16.dp)
-                    .padding(bottom = 80.dp) // Add padding at bottom for button
+                    .padding(bottom = 80.dp)
             ) {
                 TopBar(withBackButton = true)
                 Text(
@@ -78,7 +80,7 @@ class SettingsScreen : Screen {
                             )
                         },
                         title = "Editar perfil",
-                        onClick = {  }
+                        onClick = { navigator.push(EditProfileScreen())  }
                     )
                     Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
                     SettingsItem(

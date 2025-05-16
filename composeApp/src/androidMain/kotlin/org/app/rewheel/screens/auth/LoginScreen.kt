@@ -140,7 +140,7 @@ class  LoginScreen : Screen {
                     ) {
                         Text(
                             text = "¿Olvidaste tu contraseña?",
-                            color = primaryColor // Orange color similar to the button
+                            color = primaryColor
                         )
                     }
                 }
