@@ -31,4 +31,11 @@ class TransactionUseCase(
     suspend fun deleteTransaction(uuid: String): Boolean {
         return transactionService.deleteTransaction(uuid)
     }
+
+    suspend fun getTransactionByUserUUID(uuid: String): Transaction {
+        return transactionService.getTransactionByUserUUID(uuid)
+    }
+    suspend fun getTransactionByRewardUUID(uuid: String): Transaction {
+        return transactionService.getTransactionByRewardUUID(uuid)
+    }
 }

@@ -11,5 +11,6 @@ data class Business (
     val location: String,
     val phone: String,
     val website: String,
-    val boolean: Boolean,
-    val rewards: List<String>)
+    val status: Boolean,
+    val rewards: List<Reward>? = emptyList(),
+)

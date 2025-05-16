@@ -9,10 +9,11 @@ import org.app.rewheel.utils.BigIntegerSerializer
 data class Reward(
     val uuid: String,
     val title: String,
-    val descrition: String,
+    val description: String,
     val status: Boolean,
     @Serializable(with = BigIntegerSerializer::class)
     val points: BigInteger,
     val image_url: String,
-    val business: Business,
+    val business_uuid: String,
+    val business: Business? = null,
 )

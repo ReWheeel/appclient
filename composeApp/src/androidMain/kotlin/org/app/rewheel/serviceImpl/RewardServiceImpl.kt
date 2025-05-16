@@ -2,6 +2,7 @@ package org.app.rewheel.serviceImpl
 
 import com.ionspin.kotlin.bignum.integer.BigInteger
 import io.ktor.client.HttpClient
+import io.ktor.client.call.body
 import org.app.rewheel.config.ApiConfig
 import org.app.rewheel.errors.GlobalException
 import org.app.rewheel.errors.NetworkException
@@ -11,6 +12,8 @@ import io.ktor.client.request.*
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import org.app.rewheel.errors.*
+import org.app.rewheel.models.Event
+import org.app.rewheel.models.PageResponse
 import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.utils.*
 
@@ -29,8 +32,12 @@ class RewardServiceImpl(
                 contentType(ContentType.Application.Json)
                 header("Authorization", "Bearer $token")
             }
+            val pageResponse = response.body<PageResponse<Reward>>()
+            val content = pageResponse.content
+
             handleResponseUtil(response)
-            parseListResponseUtil(response, Reward.serializer())
+            return content
+//            parseListResponseUtil(response, Reward.serializer())
         } catch (e: GlobalException) {
             throw e
         } catch (e: Exception) {

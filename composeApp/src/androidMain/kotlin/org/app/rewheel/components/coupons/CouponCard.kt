@@ -98,7 +98,7 @@ fun CouponCard(
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = reward.business.name,
+                    text = reward.business?.name ?: "Nombre del negocio",
                     style = MaterialTheme.typography.subtitle1.copy(fontWeight = FontWeight.Bold)
                 )
                 Text(

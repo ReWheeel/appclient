@@ -80,7 +80,7 @@ class HomeScreen(private val initialSelectedTab: Int = 0) : Screen {
                                     TextButtonWithIcon(
                                         text = "Recompensas",
                                         drawableResId = R.drawable.rewards,
-                                        onClick = { navigator.push(CouponStoreScreen) },
+                                        onClick = { navigator.push(CouponStoreScreen()) },
                                         backgroundColor = primaryColor,
                                         modifier = Modifier.weight(1f),
                                         textColor = Color.White,
@@ -89,7 +89,7 @@ class HomeScreen(private val initialSelectedTab: Int = 0) : Screen {
                                     TextButtonWithIcon(
                                         text = "Suscripciones",
                                         drawableResId = R.drawable.subscription,
-                                        onClick = { navigator.push(CouponStoreScreen) },
+                                        onClick = { navigator.push(CouponStoreScreen()) },
                                         backgroundColor = Color.White,
                                         modifier = Modifier.weight(1f),
                                         textColor = primaryColor,
