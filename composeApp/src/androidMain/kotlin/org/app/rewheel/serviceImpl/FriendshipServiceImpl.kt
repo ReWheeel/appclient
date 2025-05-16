@@ -9,6 +9,7 @@ import kotlinx.serialization.builtins.serializer
 import org.app.rewheel.config.ApiConfig
 import org.app.rewheel.errors.*
 import org.app.rewheel.models.Friendship
+import org.app.rewheel.models.User
 import org.app.rewheel.service.FriendshipService
 import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.utils.*
@@ -90,6 +91,25 @@ class FriendshipServiceImpl(
             }
             handleResponseUtil(response)
             parseObjectResponseUtil(response, Friendship.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
+
+    override suspend fun leaderboardFriendship(uuid: String): List<User> {
+        return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response = client.get("${ApiConfig.BASE_URL}/friendships/leaderBoard/$uuid") {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+            parseListResponseUtil(response, User.serializer())
         } catch (e: GlobalException) {
             throw e
         } catch (e: Exception) {

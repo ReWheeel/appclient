@@ -26,4 +26,8 @@ class FriendshipUseCase(
         val user: User = authUseCase.me()
         return friendshipService.friendshipRequest(user.uuid, friendUUID, status)
     }
+    suspend fun leaderboardFriendship(): List<User> {
+        val user: User = authUseCase.me()
+        return friendshipService.leaderboardFriendship(user.uuid)
+    }
 }

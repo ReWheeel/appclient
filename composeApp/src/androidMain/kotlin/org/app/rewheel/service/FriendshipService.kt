@@ -1,6 +1,7 @@
 package org.app.rewheel.service
 
 import org.app.rewheel.models.Friendship
+import org.app.rewheel.models.User
 
 interface FriendshipService {
 
@@ -13,4 +14,8 @@ interface FriendshipService {
         friendUUID: String,
         status: String
     ): Friendship
+
+    suspend fun leaderboardFriendship(
+        uuid: String,
+    ): List<User>
 }

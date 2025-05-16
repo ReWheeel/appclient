@@ -37,6 +37,9 @@ class AuthServiceImpl(
                     if (!token.isNullOrEmpty()) {
                         tokenStorage.saveToken(token)
                         tokenStorage.saveUser(user.email)
+
+                        println("token: ${token}")
+
                         return true
                     } else {
                         throw UnauthorizedException("Token is empty")
@@ -90,7 +93,6 @@ class AuthServiceImpl(
             contentType(ContentType.Application.Json)
             header("Authorization", "Bearer $token")
         }
-
         return when (response.status) {
             HttpStatusCode.OK -> response.body()
             HttpStatusCode.NotFound -> throw ResourceNotFoundException("User not found")

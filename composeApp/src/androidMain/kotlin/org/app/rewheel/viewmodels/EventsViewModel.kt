@@ -10,7 +10,7 @@ import org.app.rewheel.models.Event
 import org.app.rewheel.models.EventWithUsers
 import org.app.rewheel.models.User
 import org.app.rewheel.models.UserEvent
-import org.app.rewheel.serviceI.UserEventServiceImpl
+import org.app.rewheel.serviceImpl.UserEventServiceImpl
 import org.app.rewheel.serviceImpl.EventServiceImpl
 import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.usescase.EventUseCase
