@@ -1,171 +1,256 @@
 package org.app.rewheel.screens.profile
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
-import androidx.compose.material.TextFieldDefaults
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import cafe.adriel.voyager.core.screen.Screen
-import org.app.rewheel.R
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import org.app.rewheel.components.TopBar
+import coil.compose.rememberAsyncImagePainter
+import com.ionspin.kotlin.bignum.integer.BigInteger
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.app.rewheel.components.TopBarCustomText
+import org.app.rewheel.components.PasswordField
+import org.app.rewheel.components.common.LoadScreens
+import org.app.rewheel.components.inputs.CustomTextField
+import org.app.rewheel.components.common.UserProfileImage
+import org.app.rewheel.models.User
+import org.app.rewheel.viewmodels.HomeViewModel
 
-class EditProfileScreen() : Screen {
+class EditProfileScreen : Screen {
     @Composable
     override fun Content() {
-
         var nombre by remember { mutableStateOf("Oliver Mondragon Reyes") }
         var correo by remember { mutableStateOf("oliver@mail.com") }
         var sobrenombre by remember { mutableStateOf("ItsDragon99") }
         var telefono by remember { mutableStateOf("+ 52 1234567890") }
         var contrasena by remember { mutableStateOf("***********") }
+        val homeViewModel = remember { HomeViewModel() }
+        var isLoading by remember { mutableStateOf(false) }
 
         val orangeColor = Color(0xFFFF7F50)
         val scrollState = rememberScrollState()
+        LoadScreens(
+            loadData = {
+                homeViewModel.fetchUser()
+            },
+            content = { user ->
 
-        Column(
-            modifier = Modifier.Companion
-                .fillMaxSize()
-                .background(Color.Companion.White)
-        ) {
-            TopBarCustomText("Editar perfil")
-            // Content
-            Column(
-                modifier = Modifier.Companion
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-                    .padding(horizontal = 16.dp),
-                horizontalAlignment = Alignment.Companion.CenterHorizontally
-            ) {
-                Spacer(modifier = Modifier.Companion.height(16.dp))
+                val context = LocalContext.current
+                val scrollState = rememberScrollState()
+                val orangeColor = Color(0xFFFF7F50)
 
-                // Container
-                Box(
-                    modifier = Modifier.Companion
-                        .size(120.dp)
-                        .wrapContentSize(Alignment.Companion.Center)
-                ) {
-                    // Default profile pic
-                    Image(
-                        painter = painterResource(id = R.drawable.default_user),
-                        contentDescription = "Ícono cámara",
-                        modifier = Modifier.Companion
-                            .size(120.dp)
-                            .clip(CircleShape)
-                            .border(2.dp, orangeColor, CircleShape)
-                    )
+                var editableUser by remember { mutableStateOf(user ?: User(
+                    uuid = "",
+                    email = "",
+                    photo = null,
+                    name = null,
+                    nickname = null,
+                    phone = null,
+                    points = BigInteger.ZERO
+                )) }
 
-                    // Camera Icon
-                    Box(
-                        modifier = Modifier.Companion
-                            .size(36.dp)
-                            .align(Alignment.Companion.BottomEnd)
-                            .offset(x = 4.dp, y = 8.dp)
-                            .clip(CircleShape)
-                            .background(Color.Companion.White)
-                            .clickable(onClick = {})
-                            .zIndex(1f),
-                        contentAlignment = Alignment.Companion.Center
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.camera),
-                            contentDescription = "Ícono cámara",
-                            contentScale = ContentScale.Companion.Crop,
-                            modifier = Modifier.Companion.fillMaxSize()
-                        )
+                var selectedImageUri by remember { mutableStateOf<Uri?>(null) }
+                val launcher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+                    uri?.let {
+                        selectedImageUri = it
+                        editableUser = editableUser.copy(photo = it.toString())
                     }
                 }
 
-                Spacer(modifier = Modifier.Companion.height(24.dp))
-
-                // Inputs
-                FormField(label = "Nombre", value = nombre, onValueChange = { nombre = it })
-                FormField(
-                    label = "Correo eletronico", value = correo, onValueChange = { correo = it },
-                    keyboardType = KeyboardType.Companion.Email
-                )
-                FormField(label = "Sobrenombre", value = sobrenombre, onValueChange = { sobrenombre = it })
-                FormField(
-                    label = "Teléfono", value = telefono, onValueChange = { telefono = it },
-                    keyboardType = KeyboardType.Companion.Phone
-                )
-                FormField(
-                    label = "Contraseña",
-                    value = contrasena,
-                    onValueChange = { contrasena = it },
-                    isPassword = true
-                )
-
-                Spacer(modifier = Modifier.Companion.height(24.dp))
-
-                // Save Btn
-                Button(
-                    onClick = { /* Aquí iría la lógica para guardar cambios */ },
-                    modifier = Modifier.Companion
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        backgroundColor = orangeColor,
-                        contentColor = Color.Companion.White
-                    ),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
+                Box(modifier = Modifier.fillMaxSize()) {
                     Text(
-                        text = "Guardar cambios",
-                        color = Color.Companion.White,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Companion.Medium
+                        text = "Puntos: ${editableUser.points ?: BigInteger.ZERO}",
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(16.dp),
+                        color = orangeColor,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp
                     )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color.White)
+                    ) {
+                        TopBarCustomText("Editar perfil")
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(scrollState)
+                                .padding(horizontal = 16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            Box(
+                                modifier = Modifier
+                                    .size(120.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.LightGray),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (selectedImageUri != null) {
+                                    Image(
+                                        painter = rememberAsyncImagePainter(selectedImageUri),
+                                        contentDescription = "Foto de perfil",
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentScale = ContentScale.Crop
+                                    )
+                                } else if (!editableUser.photo.isNullOrEmpty()) {
+                                    UserProfileImage(
+                                        user = editableUser,
+                                        size = 120,
+                                        onClick = {}
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Default.Person,
+                                        contentDescription = "Sin foto",
+                                        tint = Color.Gray,
+                                        modifier = Modifier.size(64.dp)
+                                    )
+                                }
+
+                                Icon(
+                                    imageVector = Icons.Default.Person,
+                                    contentDescription = "Cambiar foto",
+                                    tint = Color.White,
+                                    modifier = Modifier
+                                        .size(32.dp)
+                                        .align(Alignment.BottomEnd)
+                                        .background(
+                                            color = Color.Black.copy(alpha = 0.6f),
+                                            shape = CircleShape
+                                        )
+                                        .clickable {
+                                            launcher.launch("image/*")
+                                        }
+                                        .padding(4.dp)
+                                )
+                            }
+
+
+                            Spacer(modifier = Modifier.height(24.dp))
+
+
+                            CustomTextField(
+                                value = editableUser.name ?: "",
+                                onValueChange = { nuevoNombre ->
+                                    editableUser = editableUser.copy(name = nuevoNombre)
+                                },
+                                label = "Nombre"
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            CustomTextField(
+                                value = editableUser.email,
+                                onValueChange = { nuevoCorreo ->
+                                    editableUser = editableUser.copy(email = nuevoCorreo)
+                                },
+                                label = "Correo electrónico"
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            CustomTextField(
+                                value = editableUser.nickname ?: "",
+                                onValueChange = { nuevoNick ->
+                                    editableUser = editableUser.copy(nickname = nuevoNick)
+                                },
+                                label = "Sobrenombre"
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            CustomTextField(
+                                value = editableUser.phone ?: "",
+                                onValueChange = { nuevoTelefono ->
+                                    editableUser = editableUser.copy(phone = nuevoTelefono)
+                                },
+                                label = "Teléfono"
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            PasswordField(
+                                value = editableUser.password ?: "*********",
+                                onValueChange = { newPassword ->
+                                    editableUser = editableUser.copy(password = newPassword)
+                                },
+                                label = "Contraseña",
+                                focusedBorderColor = orangeColor
+                            )
+
+                            Spacer(modifier = Modifier.height(24.dp))
+
+                            Button(
+                                onClick = {
+                                    isLoading = true
+                                    CoroutineScope(Dispatchers.Main).launch {
+                                        homeViewModel.saveUser(editableUser)
+                                        delay(2000)
+                                        isLoading = false
+                                    }
+                                },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(52.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    backgroundColor = orangeColor,
+                                    contentColor = Color.White
+                                ),
+                                shape = RoundedCornerShape(8.dp)
+                            ) {
+                                if (isLoading) {
+                                    CircularProgressIndicator(
+                                        color = Color.White,
+                                        modifier = Modifier.size(20.dp),
+                                        strokeWidth = 2.dp
+                                    )
+                                } else {
+                                    Text(
+                                        text = "Guardar cambios",
+                                        color = Color.White,
+                                        fontSize = 16.sp,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(24.dp))
+                        }
+                    }
                 }
-
-                Spacer(modifier = Modifier.Companion.height(24.dp))
             }
-        }
+
+        )
+
+
     }
-
-
-    v
 }

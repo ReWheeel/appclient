@@ -3,6 +3,8 @@ package org.app.rewheel.serviceImpl
 import com.ionspin.kotlin.bignum.integer.BigInteger
 import io.ktor.client.HttpClient
 import io.ktor.client.request.*
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import org.app.rewheel.config.ApiConfig
 import org.app.rewheel.errors.*
 import org.app.rewheel.models.User
@@ -50,6 +52,7 @@ class UserServiceImpl(
             val token = tokenStorage.getToken() ?: throw UnauthorizedException("Token not found. User is not logged in.")
             val response = client.put("${ApiConfig.BASE_URL}/users/${user.uuid}") {
                 header("Authorization", "Bearer $token")
+                contentType(ContentType.Application.Json)
                 setBody(user)
             }
             handleResponseUtil(response)

@@ -14,8 +14,10 @@ data class User(
     val email: String,
     val phone: String? = null,
 
+    val password: String? = null,
+
     @Serializable(with = BigIntegerSerializer::class)
-    val points: BigInteger?,
+    val points: BigInteger? = null,
     val photo: String? = null,
     val role: UserRole? = null,
     val suscription: Suscription? = null,
