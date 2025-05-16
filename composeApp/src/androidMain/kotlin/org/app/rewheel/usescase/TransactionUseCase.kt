@@ -5,7 +5,8 @@ import org.app.rewheel.models.Transaction
 import org.app.rewheel.service.TransactionService
 
 class TransactionUseCase(
-    private val transactionService: TransactionService
+    private val transactionService: TransactionService,
+    private val authUseCase: AuthUseCase
 ) {
 
     suspend fun getTransactionByUUID(uuid: String): Transaction {
@@ -32,8 +33,9 @@ class TransactionUseCase(
         return transactionService.deleteTransaction(uuid)
     }
 
-    suspend fun getTransactionByUserUUID(uuid: String): Transaction {
-        return transactionService.getTransactionByUserUUID(uuid)
+    suspend fun getTransactionByUserUUID(): Transaction {
+        val user = authUseCase.me()
+        return transactionService.getTransactionByUserUUID(user.uuid)
     }
     suspend fun getTransactionByRewardUUID(uuid: String): Transaction {
         return transactionService.getTransactionByRewardUUID(uuid)

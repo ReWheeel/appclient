@@ -20,4 +20,5 @@ class RewardUseCase(
     suspend fun updateReward(uuid: String, reward: Reward) = rewardService.updateReward(uuid, reward)
 
     suspend fun deleteReward(uuid: String) = rewardService.deleteReward(uuid)
+
 }

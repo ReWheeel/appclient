@@ -102,6 +102,9 @@ class RewardServiceImpl(
         }
     }
 
+    override suspend fun getAllMyRewards(uuid: String): Reward {
+        TODO("Not yet implemented")
+    }
     override suspend fun createReward(reward: Reward): Boolean {
         return try {
             val token = tokenStorage.getToken()

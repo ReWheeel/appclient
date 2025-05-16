@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import appclient.composeapp.generated.resources.Res
 import appclient.composeapp.generated.resources.default
+import org.app.rewheel.components.common.OtherImageAsync
 import org.app.rewheel.components.coupons.TicketShape
 import org.app.rewheel.models.Reward
 import org.jetbrains.compose.resources.painterResource
@@ -62,16 +63,14 @@ fun CouponCard(
                     .fillMaxHeight(),
                 contentAlignment = Alignment.Center
             ) {
-                Image(
-                    painter = painterResource(Res.drawable.default), // reemplaza con AsyncImage si es dinámica
-                    contentDescription = null,
+                OtherImageAsync(
+                    reward.image_url,
                     modifier = Modifier
-                        .size(60.dp)
-//                        .clip(CircleShape)
-//                        .border(2.dp, Color.LightGray, CircleShape)
+                        .fillMaxHeight()
+                        .fillMaxWidth()
+                        .padding(8.dp)
                 )
             }
-
             Canvas(
                 modifier = Modifier
                     .fillMaxHeight()
@@ -114,7 +113,7 @@ fun CouponCard(
                     )
                 )
                 Text(
-                    text = "Válido hasta 30 Ago 2025", // Aquí puedes usar la fecha del reward si la tienes
+                    text = "Válido hasta 30 Ago 2025",
                     style = MaterialTheme.typography.caption.copy(color = Color.Gray)
                 )
             }

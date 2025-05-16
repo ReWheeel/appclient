@@ -40,8 +40,10 @@ import org.app.rewheel.components.CustomButton
 import org.app.rewheel.components.InfoRow
 import org.app.rewheel.components.TopBarCustomText
 import org.app.rewheel.components.common.LoadScreens
+import org.app.rewheel.components.common.OtherImageAsync
 import org.app.rewheel.models.Business
 import org.app.rewheel.models.Reward
+import org.app.rewheel.theme.PrimaryColor
 import org.app.rewheel.viewmodels.CouponViewModel
 import org.jetbrains.compose.resources.painterResource
 
@@ -56,6 +58,8 @@ class CouponDetailScreen(private val rewardUuid: String) : Screen {
             start = Offset.Zero,
             end = Offset.Infinite,
         )
+        val primaryColor = androidx.compose.material3.MaterialTheme.colorScheme.primary
+
         val couponViewModel = CouponViewModel()
 
         LoadScreens(
@@ -81,10 +85,10 @@ class CouponDetailScreen(private val rewardUuid: String) : Screen {
                             contentAlignment = Alignment.Center
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Image(
-                                    painter = painterResource(Res.drawable.default),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(140.dp)
+                                OtherImageAsync(
+                                    reward?.image_url ?: "",
+                                    modifier = Modifier.fillMaxSize()
+                                        .padding(16.dp)
                                 )
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Text(
@@ -126,8 +130,8 @@ class CouponDetailScreen(private val rewardUuid: String) : Screen {
                                 InfoRow(
                                     label = "Puntos necesarios",
                                     value = "${reward.points}",
-                                    labelColor = Color.Blue,
-                                    valueColor = Color.Blue
+                                    labelColor = PrimaryColor,
+                                    valueColor = PrimaryColor
                                 )
                                 reward?.business?.let { business ->
                                     InfoRow(label = "Ubicación", value = business.location ?: "")

@@ -37,6 +37,7 @@ import org.app.rewheel.components.settings.SettingsItem
 import org.app.rewheel.components.settings.SettingsSection
 import org.app.rewheel.components.settings.buttonColors
 import org.app.rewheel.components.settings.switchColors
+import org.app.rewheel.screens.couponstore.MyRewards
 
 class SettingsScreen : Screen {
     @OptIn(ExperimentalResourceApi::class)
@@ -81,6 +82,18 @@ class SettingsScreen : Screen {
                         },
                         title = "Editar perfil",
                         onClick = { navigator.push(EditProfileScreen())  }
+                    )
+                    Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
+                    SettingsItem(
+                        icon = {
+                            Image(
+                                painter = painterResource(id = R.drawable.subscription),
+                                contentDescription = "Icono de cupones",
+                                modifier = Modifier.size(24.dp)
+                            )
+                        },
+                        title = "Mis cupones",
+                        onClick = { navigator.push(MyRewards())  }
                     )
                     Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
                     SettingsItem(

@@ -10,7 +10,6 @@ data class Transaction(
     val description: String,
     @Contextual
     val points: BigInteger,
-
     val user: User,
     val reward: Reward
 )
