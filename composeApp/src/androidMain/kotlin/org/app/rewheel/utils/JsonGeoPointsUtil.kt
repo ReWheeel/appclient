@@ -1,5 +1,6 @@
 package org.app.rewheel.utils
 
+import com.ionspin.kotlin.bignum.integer.BigInteger
 import org.json.JSONArray
 import org.json.JSONException
 import org.osmdroid.util.GeoPoint
@@ -21,4 +22,23 @@ class JsonGeoPointsUtil {
           return listOf()
       }
     }
+    fun geoPointsToString(geoPoints: List<GeoPoint>): String {
+        return geoPoints.joinToString(prefix = "[", postfix = "]", separator = ",") { point ->
+            "{\"lat\":${point.latitude},\"lng\":${point.longitude}}"
+        }
+    }
+
+    fun calculateTotalDistance(geoPoints: List<GeoPoint>): Double {
+        var totalDistance = 0.0
+        for (i in 0 until geoPoints.size - 1) {
+            totalDistance += geoPoints[i].distanceToAsDouble(geoPoints[i + 1])
+        }
+        return totalDistance / 1000.0
+    }
+
+    fun calculatePoints(distanceKm: Double, minutes: Int): BigInteger {
+        val points: BigInteger = BigInteger.fromInt(((distanceKm * 10).toInt()) + (minutes * 2))
+        return points
+    }
+
 }

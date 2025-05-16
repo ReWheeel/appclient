@@ -12,6 +12,8 @@ import org.app.rewheel.storage.TokenStorage
 import org.app.rewheel.utils.*
 
 import io.ktor.client.request.*
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 
 class RouteServiceImpl(
     private val client: HttpClient,
@@ -138,9 +140,11 @@ class RouteServiceImpl(
         return try{
         val token = tokenStorage.getToken() ?: throw UnauthorizedException("Token not found. User is not logged in.")
         val response = client.post("${ApiConfig.BASE_URL}/routes/user/$uuid_user") {
+            contentType(ContentType.Application.Json)
             header("Authorization", "Bearer $token")
             setBody(route)
         }
+            print(response)
         handleResponseUtil(response)
          true
         } catch (e: GlobalException) {

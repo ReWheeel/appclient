@@ -29,12 +29,14 @@ import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
+import kotlinx.coroutines.launch
 import org.app.rewheel.components.maps.MapComponent
 import org.app.rewheel.components.buttons.ButtonRide
+import org.app.rewheel.screens.tours.SuccessRouteScreen
 import org.app.rewheel.viewmodels.LiveTourViewModel
 
 
-object LiveTourScreen : Screen {
+class LiveTourScreen() : Screen {
     @Composable
     override fun Content() {
         val context = LocalContext.current.applicationContext as Application
@@ -47,6 +49,11 @@ object LiveTourScreen : Screen {
         val location_ready by viewModel.location_ready
         val navigator = LocalNavigator.current!!
 
+        val isLoading by viewModel.isLoading
+        val routeCreated by viewModel.routeCreated
+        val coroutineScope = rememberCoroutineScope()
+
+
         val minutes = elapsed_seconds / 60
         val seconds = elapsed_seconds % 60
         val date_formated = String.format("%02d:%02d", minutes, seconds)
@@ -58,6 +65,8 @@ object LiveTourScreen : Screen {
                 ).format(System.currentTimeMillis())
             )
         }
+        val orange = Color(0xFFF5853F)
+
 
         var showPermissionDialog by remember { mutableStateOf(false) }
         val permissionLauncher = rememberLauncherForActivityResult (
@@ -70,6 +79,23 @@ object LiveTourScreen : Screen {
                 }
             }
         )
+
+        if (isLoading) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = orange)
+            }
+            return
+        }
+
+        if (routeCreated) {
+            LaunchedEffect(Unit) {
+                navigator.push(SuccessRouteScreen())
+                viewModel.routeCreated.value = false
+            }
+            return
+        }
+
+
         LaunchedEffect(Unit) {
             val permission = Manifest.permission.ACCESS_FINE_LOCATION
             val granted = ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
@@ -100,7 +126,6 @@ object LiveTourScreen : Screen {
             )
         }
 
-        val orange = Color(0xFFF5853F)
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
@@ -199,7 +224,15 @@ object LiveTourScreen : Screen {
                     )
                     ButtonRide(
                         is_tracking,
-                        onClick = { viewModel.toggleTracking() },
+                        onClick = {
+                            coroutineScope.launch {
+                                try {
+                                    viewModel.toggleTracking()
+                                }catch (e:Exception){
+                                    println("Error al iniciar el recorrido: ${e.message}")
+                                }
+                            }
+                        },
                         modifier = Modifier
                             .padding(56.dp)
                             .align(Alignment.BottomCenter)

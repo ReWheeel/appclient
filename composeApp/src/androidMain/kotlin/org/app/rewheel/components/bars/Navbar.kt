@@ -88,7 +88,7 @@ fun NavBar(
                 is_active = false,
                 onClick = {
                     navigator.push(
-                        LiveTourScreen
+                        LiveTourScreen()
                     )
                 }
             )

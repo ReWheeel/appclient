@@ -8,6 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.DrawableCompat
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -65,13 +67,12 @@ fun MapComponent(
     )
 }
 fun markPoint(geoPoint: GeoPoint, color: Int, mapView: MapView, overlays: MutableList<Overlay>) {
+    val drawable = ContextCompat.getDrawable(mapView.context, org.app.rewheel.R.drawable.location)
+    val wrappedDrawable = DrawableCompat.wrap(drawable!!)
+    DrawableCompat.setTint(wrappedDrawable, color)
     val marker = Marker(mapView).apply {
         position = geoPoint
-        icon = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(color)
-            setSize(50, 50)
-        }
+        icon = wrappedDrawable
         setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
     }
     overlays.add(marker)

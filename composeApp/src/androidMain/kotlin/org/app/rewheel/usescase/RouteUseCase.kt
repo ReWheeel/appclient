@@ -2,9 +2,13 @@ package org.app.rewheel.usescase
 
 import com.ionspin.kotlin.bignum.integer.BigInteger
 import org.app.rewheel.models.Route
+import org.app.rewheel.models.User
 import org.app.rewheel.service.RouteService
 
-class RouteUseCase(private val routeService: RouteService) {
+class RouteUseCase(
+    private val routeService: RouteService,
+    private val authUseCase: AuthUseCase
+) {
 
     suspend fun getAllRoutes(): List<Route> {
         return routeService.getAllRoutes()
@@ -38,8 +42,9 @@ class RouteUseCase(private val routeService: RouteService) {
         return routeService.getRouteByUserName(uuidUser)
     }
 
-    suspend fun createRoute(uuidUser: String, route: Route): Boolean {
-        return routeService.createRoute(uuidUser, route)
+    suspend fun createRoute(route: Route): Boolean {
+        val user: User = authUseCase.me()
+        return routeService.createRoute(user.uuid, route)
     }
 
     suspend fun updateRoute(uuidUser: String): Boolean {

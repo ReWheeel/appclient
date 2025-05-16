@@ -6,8 +6,11 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
 import android.util.Log
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.core.content.ContextCompat
@@ -19,9 +22,31 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.app.rewheel.config.HttpClientProvider
+import org.app.rewheel.models.Route
+import org.app.rewheel.service.RouteService
+import org.app.rewheel.serviceImpl.AuthServiceImpl
+import org.app.rewheel.serviceImpl.RouteServiceImpl
+import org.app.rewheel.storage.TokenStorage
+import org.app.rewheel.usescase.AuthUseCase
+import org.app.rewheel.usescase.RouteUseCase
+import org.app.rewheel.utils.JsonGeoPointsUtil
 import org.osmdroid.util.GeoPoint
 
 class LiveTourViewModel(private val context: Context) : ViewModel() {
+    private val routeService = RouteServiceImpl(
+        client = HttpClientProvider.client,
+        tokenStorage = TokenStorage
+    )
+    private val authUseCase = AuthUseCase(
+        authService = AuthServiceImpl(
+            client = HttpClientProvider.client,
+            tokenStorage = TokenStorage
+        )
+    )
+    private val routeUseCase = RouteUseCase(routeService = routeService, authUseCase = authUseCase)
+
+    private val jsonGeoPointsUtil = JsonGeoPointsUtil()
     val route = mutableStateListOf<GeoPoint>()
     var last_location = mutableStateOf<Location?>(null)
     var total_distance = mutableStateOf(0f)
@@ -30,18 +55,48 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
     var initial_latitude = mutableStateOf(19.4326)
     var initial_longitude = mutableStateOf(-99.1332)
     var location_ready = mutableStateOf(false)
+
+    var isLoading = mutableStateOf(false)
+    var routeCreated = mutableStateOf(false)
+
     init {
         checkInitialLocation()
     }
 
-    fun toggleTracking() {
+    suspend fun toggleTracking() {
         is_tracking.value = !is_tracking.value
         if (is_tracking.value) {
             startTracking()
         } else {
-            resetTracking()
+            isLoading.value = true
+            val geoPointsString = jsonGeoPointsUtil.geoPointsToString(route)
+            val distance = jsonGeoPointsUtil.calculateTotalDistance(route)
+
+            val date_time = java.text.SimpleDateFormat(
+                "dd 'de' MMMM 'del' yyyy",
+                java.util.Locale("es", "ES")
+            ).format(System.currentTimeMillis())
+
+            val routeObj = Route(
+                name = "Recorrido $date_time",
+                distance_kilometers = distance,
+                duration_minutes = elapsed_seconds.value / 60.0,
+                geo_points = geoPointsString,
+                points = jsonGeoPointsUtil.calculatePoints(distance, elapsed_seconds.value)
+            )
+
+            try {
+                routeUseCase.createRoute(routeObj)
+                routeCreated.value = true
+            } catch (e: Exception) {
+                Log.e("LiveTourViewModel", "Error al crear la ruta", e)
+            } finally {
+                resetTracking()
+                isLoading.value = false
+            }
         }
     }
+
 
     private fun startTracking() {
         viewModelScope.launch {
@@ -53,7 +108,7 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
 
         viewModelScope.launch {
             while (is_tracking.value) {
-                delay(10_000)
+                delay(5_000)
                 updateLocation()
             }
         }
