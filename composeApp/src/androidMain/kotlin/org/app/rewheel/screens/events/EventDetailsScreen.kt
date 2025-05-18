@@ -211,6 +211,9 @@ class EventDetailScreen(val eventId: String) : Screen {
                                         .clip(RoundedCornerShape(8.dp))
                                 ) {
                                     MapComponent(
+                                        latitude = jsonGeoPointsUtil.parseGeoPoints(eventWithUser?.event?.location ?: "").firstOrNull()?.latitude ?: 0.0,
+                                        longitude = jsonGeoPointsUtil.parseGeoPoints(eventWithUser?.event?.location ?: "").firstOrNull()?.longitude ?: 0.0,
+                                        zoom_level = 16.6,
                                         route_points = jsonGeoPointsUtil.parseGeoPoints(eventWithUser?.event?.location ?: ""),
                                         modifier = Modifier.fillMaxSize()
                                     )

@@ -9,7 +9,8 @@ data class Route(
     val name: String,
     val distance_kilometers: Double,
     val duration_minutes: Double,
-    val geo_points: String,
+//    val geo_points: String,
+    val geo_points: List<GeoPoint> = emptyList(),
     @Serializable(with = BigIntegerSerializer::class)
     val points: BigInteger,
 
