@@ -67,15 +67,28 @@ class FriendsViewModel : ViewModel() {
     }
     suspend fun acceptFriend(userId: String)  {
         friendshipUseCase.friendshipAccept(userId)
-        loadFriends()
+        val friend_accepted = _pendingFriends.value.find( { it.friend.uuid == userId })
+        if (friend_accepted != null) {
+            _pendingFriends.value = _pendingFriends.value - friend_accepted
+            _friends.value = _friends.value + friend_accepted
+        }
+    //        loadFriends()
     }
     suspend fun rejectFriend(userId: String) {
          friendshipUseCase.friendshipReject(userId)
-        loadFriends()
+        val friend_rejected = _pendingFriends.value.find( { it.friend.uuid == userId })
+        if (friend_rejected != null) {
+            _pendingFriends.value = _pendingFriends.value - friend_rejected
+        }
+//        loadFriends()
     }
     suspend fun deleteFriend(userId: String) {
         friendshipUseCase.friendshipDelete(userId)
-        loadFriends()
+        val friend_rejected = _friends.value.find( { it.friend.uuid == userId })
+        if (friend_rejected != null) {
+            _friends.value = _friends.value - friend_rejected
+        }
+//        loadFriends()
     }
 
 

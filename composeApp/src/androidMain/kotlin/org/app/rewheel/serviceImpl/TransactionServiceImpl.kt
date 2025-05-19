@@ -97,7 +97,8 @@ class TransactionServiceImpl(
     override suspend fun createTransaction(transaction: Transaction): Boolean {
         return try {
             val token = tokenStorage.getToken() ?: throw UnauthorizedException("Token not found. User is not logged in.")
-            val response = client.post("${ApiConfig.BASE_URL}/transactions") {
+            val response = client.post("${ApiConfig.BASE_URL}/transactions/${transaction.user.uuid}/${transaction.reward.uuid}") {
+                contentType(ContentType.Application.Json)
                 header("Authorization", "Bearer $token")
                 setBody(transaction)
             }

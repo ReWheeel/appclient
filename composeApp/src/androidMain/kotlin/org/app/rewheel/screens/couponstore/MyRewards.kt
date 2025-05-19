@@ -12,7 +12,7 @@ class MyRewards(): Screen {
         val primaryColor = androidx.compose.material3.MaterialTheme.colorScheme.primary
         LoadScreens(
             loadData = {
-                couponViewModel.getMyTransactionByUUID()
+//                couponViewModel.getMyTransactionByUUID()
             },
             content = { rewards ->
 

@@ -103,7 +103,22 @@ class RewardServiceImpl(
     }
 
     override suspend fun getAllMyRewards(uuid: String): Reward {
-        TODO("Not yet implemented")
+        return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response = client.get("${ApiConfig.BASE_URL}/rewards/user/$uuid") {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+            parseObjectResponseUtil(response, Reward.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
     }
     override suspend fun createReward(reward: Reward): Boolean {
         return try {
