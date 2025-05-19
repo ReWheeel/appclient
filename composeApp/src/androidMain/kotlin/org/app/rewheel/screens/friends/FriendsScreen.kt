@@ -146,7 +146,7 @@ class FriendsScreen(private val initialSelectedTab: Int = 3)  : Screen {
                         LazyColumn(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(max = 180.dp)
+                                .heightIn(max = 580.dp)
                                 .padding(horizontal = 16.dp)
                         ) {
                             items(friendsViewModel.pendingFriends.value) { friendship ->

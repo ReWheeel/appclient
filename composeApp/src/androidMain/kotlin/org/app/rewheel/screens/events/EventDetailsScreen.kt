@@ -110,8 +110,11 @@ class EventDetailScreen(val eventId: String) : Screen {
                             .height(240.dp)
                             .padding(16.dp)
                             .clip(RoundedCornerShape(16.dp))
+                            .background(Color.LightGray)
                     ) {
-                        OtherImageAsync(url = eventWithUser?.event?.image_url ?: "")
+                        OtherImageAsync(
+                            url = eventWithUser?.event?.image_url ?: "",
+                        )
                     }
 
                     Column(
