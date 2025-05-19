@@ -115,7 +115,7 @@ class FriendsScreen(private val initialSelectedTab: Int = 3)  : Screen {
                                     onAccept = null,
                                     onDelete = {
                                         scope.launch {
-                                            friendsViewModel.rejectFriend(friendship.friend.uuid)
+                                            friendsViewModel.deleteFriend(friendship.friend.uuid)
                                         }
                                     }
                                 )

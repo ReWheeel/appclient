@@ -45,7 +45,7 @@ class FriendsViewModel : ViewModel() {
     private val friendshipUseCase = FriendshipUseCase(friendshipService = friendshipService, authUseCase = authUseCase)
 
 
-
+    private val _loading = mutableStateOf(false)
 
     suspend fun fetchUser(): User {
         val result = authUseCase.me()
@@ -59,20 +59,26 @@ class FriendsViewModel : ViewModel() {
         _pendingFriends.value = friendshipUseCase.getMyPendingFriendships()
     }
 
-    suspend fun acceptFriend(friendUUID: String) {
-        friendshipUseCase.friendshipRequest(friendUUID, "ACCEPTED")
+
+
+    suspend fun addFriend(userId: String) {
+        friendshipUseCase.sendFriendshipRequest(userId)
         loadFriends()
     }
-    suspend fun addFriend(friendUUID: String) {
-        friendshipUseCase.friendshipRequest(friendUUID, "PENDING")
+    suspend fun acceptFriend(userId: String)  {
+        friendshipUseCase.friendshipAccept(userId)
+        loadFriends()
+    }
+    suspend fun rejectFriend(userId: String) {
+         friendshipUseCase.friendshipReject(userId)
+        loadFriends()
+    }
+    suspend fun deleteFriend(userId: String) {
+        friendshipUseCase.friendshipDelete(userId)
         loadFriends()
     }
 
 
-    suspend fun rejectFriend(friendUUID: String) {
-        friendshipUseCase.friendshipRequest(friendUUID, "REJECTED")
-        loadFriends()
-    }
 
     suspend fun leaderboardFriendship(): List<User> {
         return friendshipUseCase.leaderboardFriendship()

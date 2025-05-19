@@ -55,7 +55,7 @@ class HomeScreen(private val initialSelectedTab: Int = 0) : Screen {
                             ) {
                                 Row {
                                     Text(
-                                        text = "¡Bienvenido, ${user.nickname} !👋",
+                                        text = "¡Bienvenido, ${user.nickname ?: user.name}  !👋",
                                         style = MaterialTheme.typography.h5,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis,

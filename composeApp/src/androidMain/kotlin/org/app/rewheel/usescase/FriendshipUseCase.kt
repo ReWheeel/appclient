@@ -26,6 +26,24 @@ class FriendshipUseCase(
         val user: User = authUseCase.me()
         return friendshipService.friendshipRequest(user.uuid, friendUUID, status)
     }
+
+    suspend fun sendFriendshipRequest(friendUUID: String): Friendship {
+        val user: User = authUseCase.me()
+        return friendshipService.sendFriendshipRequest(user.uuid, friendUUID)
+    }
+    suspend fun friendshipAccept(friendUUID: String): Friendship {
+        val user: User = authUseCase.me()
+        return friendshipService.acceptFriendshipRequest(user.uuid, friendUUID)
+    }
+    suspend fun friendshipReject(friendUUID: String): Boolean {
+        val user: User = authUseCase.me()
+        return friendshipService.rejectFriendshipRequest(user.uuid, friendUUID)
+    }
+    suspend fun friendshipDelete(friendUUID: String): Boolean{
+        val user: User = authUseCase.me()
+        return friendshipService.deleteFriendship(user.uuid, friendUUID)
+    }
+
     suspend fun leaderboardFriendship(): List<User> {
         val user: User = authUseCase.me()
         return friendshipService.leaderboardFriendship(user.uuid)
