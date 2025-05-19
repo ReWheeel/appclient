@@ -46,8 +46,8 @@ class CouponViewModel: ViewModel() {
     val _currentUser = mutableStateOf<User?>(null)
     
     private val businessUseCase = BusinessUseCase(businessService)
-    private val rewardUseCase = RewardUseCase(rewardService)
     private val authUseCase = AuthUseCase(authService)
+    private val rewardUseCase = RewardUseCase(rewardService, authUseCase)
     private val transactionUseCase = TransactionUseCase(transactionService, authUseCase)
 
     suspend fun getAllBusiness(): List<Business> {
@@ -56,6 +56,9 @@ class CouponViewModel: ViewModel() {
     suspend fun getAllRewards(): List<Reward> {
         return rewardUseCase.getAllRewards()
     }
+    suspend fun getFilterRewardsForUser(): List<Reward> {
+        return rewardUseCase.filterTransactionsByUser()
+    }
     suspend fun getRewardByUUID(uuid: String): Reward {
         val reward = rewardUseCase.getRewardByUUID(uuid)
         _rewardSelected.value = reward        
@@ -63,8 +66,10 @@ class CouponViewModel: ViewModel() {
         
         return reward
     }
-    suspend fun getMyRewards(): Transaction {
-        return transactionUseCase.getTransactionByUserUUID()
+    suspend fun getMyRewards(): List<Reward> {
+        val transactions: List<Transaction> = transactionUseCase.getTransactionByUserUUID()
+        val rewards: List<Reward> = transactions.map { it.reward }
+        return rewards
     }
     suspend fun createTransaction(): Boolean {
         val reward = _rewardSelected.value ?: return false

@@ -21,6 +21,7 @@ class TransactionServiceImpl(
         return try {
             val token = tokenStorage.getToken() ?: throw UnauthorizedException("Token not found. User is not logged in.")
             val response = client.get("${ApiConfig.BASE_URL}/transactions/$uuid") {
+                contentType(ContentType.Application.Json)
                 header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
@@ -31,15 +32,16 @@ class TransactionServiceImpl(
             throw NetworkException("Network error: ${e.message}")
         }
     }
-    override suspend fun getTransactionByUserUUID(uuid: String): Transaction {
+    override suspend fun getTransactionByUserUUID(userUuid: String): List<Transaction> {
         return try {
             val token = tokenStorage.getToken() ?: throw UnauthorizedException("Token not found. User is not logged in.")
-            val response = client.get("${ApiConfig.BASE_URL}/user/$uuid") {
+            val response = client.get("${ApiConfig.BASE_URL}/transactions/user/$userUuid") {
                 contentType( ContentType.Application.Json)
                 header("Authorization", "Bearer $token")
             }
             handleResponseUtil(response)
-            parseObjectResponseUtil(response, Transaction.serializer())
+//            parseObjectResponseUtil(response, Transaction.serializer())
+            parseListResponseUtil(response, Transaction.serializer())
         } catch (e: GlobalException) {
             throw e
         } catch (e: Exception) {

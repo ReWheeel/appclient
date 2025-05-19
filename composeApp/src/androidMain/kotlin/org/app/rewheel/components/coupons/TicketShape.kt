@@ -24,7 +24,6 @@ class TicketShape(
     ): Outline {
         val notchRadiusPx = with(density) { notchRadius.toPx() }
 
-        // Cuerpo del ticket
         val rectPath = Path().apply {
             addRoundRect(
                 RoundRect(
@@ -34,7 +33,6 @@ class TicketShape(
             )
         }
 
-        // Círculos recortados en los lados
         val notchPath = Path().apply {
             // Izquierda
             addOval(
@@ -45,7 +43,6 @@ class TicketShape(
                     bottom = size.height / 2 + notchRadiusPx
                 )
             )
-            // Derecha
             addOval(
                 Rect(
                     left = size.width - notchRadiusPx,
@@ -56,7 +53,6 @@ class TicketShape(
             )
         }
 
-        // Resta los circulos al rectángulo
         val finalPath = Path.combine(
             PathOperation.Difference,
             rectPath,

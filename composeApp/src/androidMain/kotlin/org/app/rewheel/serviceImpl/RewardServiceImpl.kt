@@ -45,6 +45,25 @@ class RewardServiceImpl(
         }
     }
 
+    override suspend fun filterTransactionsByUser(uuid: String): List<Reward> {
+        return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response = client.get("${ApiConfig.BASE_URL}/rewards/user/${uuid}") {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+            parseListResponseUtil(response, Reward.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
+
     override suspend fun getAllRewardsByStatus(status: Boolean): List<Reward> {
         return try {
             val token = tokenStorage.getToken()

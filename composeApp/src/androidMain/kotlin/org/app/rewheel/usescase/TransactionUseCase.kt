@@ -40,7 +40,7 @@ class TransactionUseCase(
         return transactionService.deleteTransaction(uuid)
     }
 
-    suspend fun getTransactionByUserUUID(): Transaction {
+    suspend fun getTransactionByUserUUID(): List<Transaction> {
         val user = authUseCase.me()
         return transactionService.getTransactionByUserUUID(user.uuid)
     }

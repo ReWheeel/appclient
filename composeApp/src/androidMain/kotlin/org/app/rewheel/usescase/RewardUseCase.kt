@@ -6,8 +6,14 @@ import org.app.rewheel.service.RewardService
 
 class RewardUseCase(
     private val rewardService: RewardService,
+    private val authUseCase: AuthUseCase
 ) {
     suspend fun getAllRewards() = rewardService.getAllRewards()
+
+    suspend fun filterTransactionsByUser(): List<Reward> {
+        val user = authUseCase.me()
+       return rewardService.filterTransactionsByUser(user.uuid)
+    }
 
     suspend fun getAllRewardsByStatus(status: Boolean) = rewardService.getAllRewardsByStatus(status)
 

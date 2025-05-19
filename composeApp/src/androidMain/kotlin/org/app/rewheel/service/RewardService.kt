@@ -7,6 +7,8 @@ import java.util.UUID
 interface RewardService {
     suspend fun getAllRewards(): List<Reward>
 
+    suspend fun filterTransactionsByUser(uuid: String): List<Reward>
+
     suspend fun getAllRewardsByStatus(status: Boolean): List<Reward>
 
     suspend fun getAllRewardsByPoints(points: BigInteger): List<Reward>

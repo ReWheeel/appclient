@@ -54,7 +54,7 @@ class CouponStoreScreen() : Screen {
 
         LoadScreens(
             loadData = {
-                couponViewModel.getAllRewards()
+                couponViewModel.getFilterRewardsForUser()
             },
             content = { rewards ->
                 var selectedCategory by remember { mutableStateOf("Todos") }
