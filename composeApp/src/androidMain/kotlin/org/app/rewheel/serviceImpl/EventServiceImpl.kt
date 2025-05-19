@@ -250,12 +250,13 @@ class EventServiceImpl(
                    header("Authorization", "Bearer $token")
             }
 
-            val pageResponse = response.body<PageResponse<Event>>()
-            val content = pageResponse.content
+//            val pageResponse = response.body<PageResponse<Event>>()
+//            val content = pageResponse.content
 
             handleResponseUtil(response)
-//            parseListResponseUtil(content, Event.serializer())
-            return content
+//            val rawResponse = response.bodyAsText()
+//            println("Raw Response: $rawResponse")
+            parseListResponseUtil(response, Event.serializer())
         } catch (e: GlobalException) {
             throw e
         } catch (e: Exception) {

@@ -2,6 +2,7 @@ package org.app.rewheel.components.common
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -42,10 +43,12 @@ fun OtherImageAsync(
         model = ImageRequest.Builder(LocalContext.current)
             .data(url)
             .crossfade(true)
-            .build(),
+            .build()
+        ,
         contentDescription = "Otra imagen",
         contentScale = ContentScale.Crop,
         modifier = modifier
             .background(Color.Gray)
+            .fillMaxSize()
     )
 }

@@ -1,10 +1,13 @@
 package org.app.rewheel.viewmodels
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
+import com.ionspin.kotlin.bignum.integer.BigInteger
 import org.app.rewheel.config.HttpClientProvider
 import org.app.rewheel.models.Business
 import org.app.rewheel.models.Reward
 import org.app.rewheel.models.Transaction
+import org.app.rewheel.models.User
 import org.app.rewheel.serviceImpl.AuthServiceImpl
 import org.app.rewheel.serviceImpl.BusinessServiceImpl
 import org.app.rewheel.serviceImpl.RewardServiceImpl
@@ -39,9 +42,13 @@ class CouponViewModel: ViewModel() {
         tokenStorage = TokenStorage
     )
 
+    val _rewardSelected = mutableStateOf<Reward?>(null)
+    val _currentUser = mutableStateOf<User?>(null)
+    
     private val businessUseCase = BusinessUseCase(businessService)
-    private val rewardUseCase = RewardUseCase(rewardService)
-    private val transactionUseCase = TransactionUseCase(transactionService, AuthUseCase(authService))
+    private val authUseCase = AuthUseCase(authService)
+    private val rewardUseCase = RewardUseCase(rewardService, authUseCase)
+    private val transactionUseCase = TransactionUseCase(transactionService, authUseCase)
 
     suspend fun getAllBusiness(): List<Business> {
         return businessUseCase.getAll()
@@ -49,11 +56,55 @@ class CouponViewModel: ViewModel() {
     suspend fun getAllRewards(): List<Reward> {
         return rewardUseCase.getAllRewards()
     }
+    suspend fun getFilterRewardsForUser(): List<Reward> {
+        return rewardUseCase.filterTransactionsByUser()
+    }
     suspend fun getRewardByUUID(uuid: String): Reward {
-        return rewardUseCase.getRewardByUUID(uuid)
+        val reward = rewardUseCase.getRewardByUUID(uuid)
+        _rewardSelected.value = reward        
+        _currentUser.value = getCurrentUser()
+        
+        return reward
     }
-    suspend fun getMyTransactionByUUID(): Transaction {
-        return transactionUseCase.getTransactionByUserUUID()
+    suspend fun getMyRewards(): List<Reward> {
+        val transactions: List<Transaction> = transactionUseCase.getTransactionByUserUUID()
+        val rewards: List<Reward> = transactions.map { it.reward }
+        return rewards
     }
+    suspend fun createTransaction(): Boolean {
+        val reward = _rewardSelected.value ?: return false
+        return transactionUseCase.createTransaction(reward)
+    }
+    suspend fun getCurrentUser(): User? {
+        return try {
+            authUseCase.me()
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+
+
+    fun hasEnoughPoints(): Boolean {
+        val user = _currentUser.value ?: return false
+        val reward = _rewardSelected.value ?: return false
+
+        return user.points != null && reward.points != null &&
+                user.points!!.compareTo(reward.points!!) >= 0
+    }
+
+    fun getPointsDifference(): Long {
+        val user = _currentUser.value ?: return 0L
+        val reward = _rewardSelected.value ?: return 0L
+
+        val userPoints = user.points ?: BigInteger.ZERO
+        val rewardPoints = reward.points ?: BigInteger.ZERO
+
+        val difference = rewardPoints - userPoints
+
+        return difference.longValue()
+    }
+
+
 
 }

@@ -5,7 +5,6 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.osmdroid.util.GeoPoint
 
-
 class JsonGeoPointsUtil {
     fun parseGeoPoints(jsonString: String): List<GeoPoint> {
       try {
@@ -41,4 +40,14 @@ class JsonGeoPointsUtil {
         return points
     }
 
+    fun convertGeoPointsToModel(geoPoints: List<GeoPoint>): List<org.app.rewheel.models.GeoPoint> {
+        return geoPoints.map { point ->
+            org.app.rewheel.models.GeoPoint(latitude = point.latitude, longitude =  point.longitude)
+        }
+    }
+    fun convertModelToGeoPoints(geoPoints: List<org.app.rewheel.models.GeoPoint>): List<GeoPoint> {
+        return geoPoints.map { point ->
+            GeoPoint(point.latitude, point.longitude)
+        }
+    }
 }

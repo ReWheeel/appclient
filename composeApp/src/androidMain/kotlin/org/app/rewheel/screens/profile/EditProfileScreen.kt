@@ -47,16 +47,9 @@ import org.app.rewheel.viewmodels.HomeViewModel
 class EditProfileScreen : Screen {
     @Composable
     override fun Content() {
-        var nombre by remember { mutableStateOf("Oliver Mondragon Reyes") }
-        var correo by remember { mutableStateOf("oliver@mail.com") }
-        var sobrenombre by remember { mutableStateOf("ItsDragon99") }
-        var telefono by remember { mutableStateOf("+ 52 1234567890") }
-        var contrasena by remember { mutableStateOf("***********") }
         val homeViewModel = remember { HomeViewModel() }
         var isLoading by remember { mutableStateOf(false) }
-
-        val orangeColor = Color(0xFFFF7F50)
-        val scrollState = rememberScrollState()
+        val context = LocalContext.current
         LoadScreens(
             loadData = {
                 homeViewModel.fetchUser()
@@ -78,9 +71,11 @@ class EditProfileScreen : Screen {
                 )) }
 
                 var selectedImageUri by remember { mutableStateOf<Uri?>(null) }
+                var selectImageUriHomeViewModel = homeViewModel._uriImage
                 val launcher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
                     uri?.let {
                         selectedImageUri = it
+                        selectImageUriHomeViewModel.value = it
                         editableUser = editableUser.copy(photo = it.toString())
                     }
                 }
@@ -212,10 +207,12 @@ class EditProfileScreen : Screen {
                             Button(
                                 onClick = {
                                     isLoading = true
+
                                     CoroutineScope(Dispatchers.Main).launch {
-                                     try {
+
+                                        try {
                                          println("Usuario a guardar: $editableUser")
-                                         homeViewModel.saveUser(editableUser)
+                                         homeViewModel.saveUser(editableUser, context)
                                      } catch (e: Exception) {
                                             println("Error al guardar el usuario: ${e.message}")
                                         }

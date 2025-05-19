@@ -7,6 +7,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -54,7 +55,16 @@ class SplashScreen : Screen {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(orangeColor),
+                .background(
+                    brush = Brush.linearGradient(
+                        colorStops = arrayOf(
+                            0f to Color(0xFFF5853F),
+                            0.57f to Color(0xFFF97527),
+                            0.69f to Color(0xFFFF6D18),
+                            1f to Color(0xFFFF5C02)
+                        )
+                    )
+                ),
             contentAlignment = Alignment.Center
         ) {
             Column(

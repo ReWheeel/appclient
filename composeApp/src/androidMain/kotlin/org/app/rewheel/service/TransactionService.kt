@@ -12,7 +12,7 @@ interface TransactionService {
     suspend fun updateTransaction(transaction: Transaction): Boolean
     suspend fun deleteTransaction(uuid: String): Boolean
 
-    suspend fun getTransactionByUserUUID(uuid: String): Transaction
+    suspend fun getTransactionByUserUUID(uuid: String): List<Transaction>
     suspend fun getTransactionByRewardUUID(uuid: String): Transaction
 
 

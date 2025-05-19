@@ -69,7 +69,7 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
             startTracking()
         } else {
             isLoading.value = true
-            val geoPointsString = jsonGeoPointsUtil.geoPointsToString(route)
+            val geoPointsModel = jsonGeoPointsUtil.convertGeoPointsToModel(route)
             val distance = jsonGeoPointsUtil.calculateTotalDistance(route)
 
             val date_time = java.text.SimpleDateFormat(
@@ -81,10 +81,9 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
                 name = "Recorrido $date_time",
                 distance_kilometers = distance,
                 duration_minutes = elapsed_seconds.value / 60.0,
-                geo_points = geoPointsString,
+                geo_points = geoPointsModel,
                 points = jsonGeoPointsUtil.calculatePoints(distance, elapsed_seconds.value)
             )
-
             try {
                 routeUseCase.createRoute(routeObj)
                 routeCreated.value = true

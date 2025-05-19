@@ -54,7 +54,7 @@ class CouponStoreScreen() : Screen {
 
         LoadScreens(
             loadData = {
-                couponViewModel.getAllRewards()
+                couponViewModel.getFilterRewardsForUser()
             },
             content = { rewards ->
                 var selectedCategory by remember { mutableStateOf("Todos") }
@@ -91,6 +91,7 @@ class CouponStoreScreen() : Screen {
 
                                 Button (
                                     onClick = { selectedCategory = category },
+
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = if (isSelected) primaryColor else Color.LightGray,
                                         contentColor = if (isSelected) Color.White else Color.Black
@@ -99,7 +100,7 @@ class CouponStoreScreen() : Screen {
                                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp),
                                     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp)
                                 ) {
-                                    Text(text = category, fontSize = 14.sp)
+                                    Text(text = category, fontSize = 14.sp, color = Color.White)
                                 }
                             }
                         }

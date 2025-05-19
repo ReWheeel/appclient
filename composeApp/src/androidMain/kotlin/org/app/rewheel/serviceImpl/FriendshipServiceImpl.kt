@@ -98,6 +98,97 @@ class FriendshipServiceImpl(
         }
     }
 
+    override suspend fun sendFriendshipRequest(
+        uuid: String,
+        friendUUID: String
+    ): Friendship {
+        return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response = client.post("${ApiConfig.BASE_URL}/friendships/sendFriendshipRequest/$uuid/$friendUUID") {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+            parseObjectResponseUtil(response, Friendship.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
+
+    override suspend fun acceptFriendshipRequest(
+        uuid: String,
+        friendUUID: String
+    ): Friendship {
+        return try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response = client.post("${ApiConfig.BASE_URL}/friendships/acceptFriendshipRequest/$uuid/$friendUUID") {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+            parseObjectResponseUtil(response, Friendship.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
+
+    override suspend fun rejectFriendshipRequest(
+        uuid: String,
+        friendUUID: String
+    ): Boolean {
+    return  try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response = client.post("${ApiConfig.BASE_URL}/friendships/rejectFriendshipRequest/$uuid/$friendUUID") {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+//            parseObjectResponseUtil(response, Friendship.serializer())
+        return true
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
+
+
+    override suspend fun deleteFriendship(
+        uuid: String,
+        friendUUID: String
+    ): Boolean {
+        return  try {
+            val token = tokenStorage.getToken()
+            if (token == null) {
+                throw UnauthorizedException("Token not found. User is not logged in.")
+            }
+            val response = client.delete("${ApiConfig.BASE_URL}/friendships/deleteFriendshipRequest/$uuid/$friendUUID") {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $token")
+            }
+            handleResponseUtil(response)
+            return true
+//            parseObjectResponseUtil(response, Friendship.serializer())
+        } catch (e: GlobalException) {
+            throw e
+        } catch (e: Exception) {
+            throw NetworkException("Network error: ${e.message}")
+        }
+    }
+
     override suspend fun leaderboardFriendship(uuid: String): List<User> {
         return try {
             val token = tokenStorage.getToken()

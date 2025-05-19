@@ -45,7 +45,7 @@ class FriendsViewModel : ViewModel() {
     private val friendshipUseCase = FriendshipUseCase(friendshipService = friendshipService, authUseCase = authUseCase)
 
 
-
+    private val _loading = mutableStateOf(false)
 
     suspend fun fetchUser(): User {
         val result = authUseCase.me()
@@ -59,20 +59,39 @@ class FriendsViewModel : ViewModel() {
         _pendingFriends.value = friendshipUseCase.getMyPendingFriendships()
     }
 
-    suspend fun acceptFriend(friendUUID: String) {
-        friendshipUseCase.friendshipRequest(friendUUID, "ACCEPTED")
+
+
+    suspend fun addFriend(userId: String) {
+        friendshipUseCase.sendFriendshipRequest(userId)
         loadFriends()
     }
-    suspend fun addFriend(friendUUID: String) {
-        friendshipUseCase.friendshipRequest(friendUUID, "PENDING")
-        loadFriends()
+    suspend fun acceptFriend(userId: String)  {
+        friendshipUseCase.friendshipAccept(userId)
+        val friend_accepted = _pendingFriends.value.find( { it.friend.uuid == userId })
+        if (friend_accepted != null) {
+            _pendingFriends.value = _pendingFriends.value - friend_accepted
+            _friends.value = _friends.value + friend_accepted
+        }
+    //        loadFriends()
+    }
+    suspend fun rejectFriend(userId: String) {
+         friendshipUseCase.friendshipReject(userId)
+        val friend_rejected = _pendingFriends.value.find( { it.friend.uuid == userId })
+        if (friend_rejected != null) {
+            _pendingFriends.value = _pendingFriends.value - friend_rejected
+        }
+//        loadFriends()
+    }
+    suspend fun deleteFriend(userId: String) {
+        friendshipUseCase.friendshipDelete(userId)
+        val friend_rejected = _friends.value.find( { it.friend.uuid == userId })
+        if (friend_rejected != null) {
+            _friends.value = _friends.value - friend_rejected
+        }
+//        loadFriends()
     }
 
 
-    suspend fun rejectFriend(friendUUID: String) {
-        friendshipUseCase.friendshipRequest(friendUUID, "REJECTED")
-        loadFriends()
-    }
 
     suspend fun leaderboardFriendship(): List<User> {
         return friendshipUseCase.leaderboardFriendship()
