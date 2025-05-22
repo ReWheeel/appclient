@@ -6,11 +6,9 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
 import android.util.Log
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.core.content.ContextCompat
@@ -21,10 +19,8 @@ import com.google.android.gms.tasks.Tasks
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.app.rewheel.config.HttpClientProvider
 import org.app.rewheel.models.Route
-import org.app.rewheel.service.RouteService
 import org.app.rewheel.serviceImpl.AuthServiceImpl
 import org.app.rewheel.serviceImpl.RouteServiceImpl
 import org.app.rewheel.storage.TokenStorage
@@ -58,6 +54,13 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
 
     var isLoading = mutableStateOf(false)
     var routeCreated = mutableStateOf(false)
+
+
+    private val _routes = mutableStateOf<List<Route>>(emptyList())
+    val routes = _routes as State<List<Route>>
+
+    private val _routeFetch = mutableStateOf<Route?>(null)
+    val routeFetch: State<Route?> get() = _routeFetch
 
     init {
         checkInitialLocation()
@@ -181,6 +184,27 @@ class LiveTourViewModel(private val context: Context) : ViewModel() {
             }
         } else {
             Log.e("LiveTourViewModel", "No tiene permiso de ubicación")
+        }
+    }
+
+    suspend fun fetchMyRoutes(): List<Route>? {
+        return try {
+            val result = routeUseCase.getRoutesByUser()
+            _routes.value = result
+            result
+        } catch (e: Exception) {
+            Log.e("LiveTourViewModel", "Error al obtener rutas", e)
+            null
+        }
+    }
+    suspend fun fetchRouteByUUID(routeId: String): Route? {
+        return try {
+            val result = routeUseCase.getRouteByUUID(routeId)
+            _routeFetch.value = result
+            result
+        } catch (e: Exception) {
+            Log.e("LiveTourViewModel", "Error al obtener ruta por ID", e)
+            null
         }
     }
 }

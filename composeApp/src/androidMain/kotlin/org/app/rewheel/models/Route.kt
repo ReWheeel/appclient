@@ -6,6 +6,7 @@ import org.app.rewheel.utils.BigIntegerSerializer
 
 @Serializable
 data class Route(
+    val uuid: String? = null,
     val name: String,
     val distance_kilometers: Double,
     val duration_minutes: Double,
@@ -15,4 +16,6 @@ data class Route(
     val points: BigInteger,
 
     val user: User? = null,
+
+    val user_uuid: String? = null,
 )

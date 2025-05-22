@@ -59,7 +59,7 @@ class CouponStoreScreen() : Screen {
             content = { rewards ->
                 var selectedCategory by remember { mutableStateOf("Todos") }
                 val categories = listOf("Todos", "Alimentos", "Tecnología", "Hogar", "Salud")
-
+                val user = couponViewModel._currentUser.value
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -69,9 +69,23 @@ class CouponStoreScreen() : Screen {
                             .fillMaxWidth()
                             .padding(top = 16.dp)
                     ) {
-                        TopBar( withBackButton = true)
+                        TopBar(withBackButton = true)
                         Spacer(modifier = Modifier.height(32.dp))
-                        Text(text = "Tienda de cupones", fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 16.dp))
+                        Text(
+                            text = "Tienda de cupones",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = "Mis puntos para canjear: ${user?.points ?: 0}",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = primaryColor,
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        )
                         Spacer(modifier = Modifier.height(32.dp))
 
                         Text(
