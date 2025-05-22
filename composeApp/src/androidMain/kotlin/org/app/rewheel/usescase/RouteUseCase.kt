@@ -18,8 +18,9 @@ class RouteUseCase(
         return routeService.getRouteByUUID(uuid)
     }
 
-    suspend fun getRoutesByUser(uuidUser: String): List<Route> {
-        return routeService.getRoutesByUser(uuidUser)
+    suspend fun getRoutesByUser(): List<Route> {
+        val user: User = authUseCase.me()
+        return routeService.getRoutesByUser(user.uuid)
     }
 
     suspend fun getRouteByUserPoints(uuidUser: String, points: BigInteger): Route? {

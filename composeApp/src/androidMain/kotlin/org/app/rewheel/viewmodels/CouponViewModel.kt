@@ -69,6 +69,7 @@ class CouponViewModel: ViewModel() {
     suspend fun getMyRewards(): List<Reward> {
         val transactions: List<Transaction> = transactionUseCase.getTransactionByUserUUID()
         val rewards: List<Reward> = transactions.map { it.reward }
+        _currentUser.value = getCurrentUser()
         return rewards
     }
     suspend fun createTransaction(): Boolean {

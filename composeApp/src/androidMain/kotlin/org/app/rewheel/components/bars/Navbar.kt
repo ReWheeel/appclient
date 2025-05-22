@@ -31,6 +31,7 @@ import org.app.rewheel.screens.HomeScreen
 import org.app.rewheel.screens.LiveTourScreen
 import org.app.rewheel.screens.events.EventsListScreen
 import org.app.rewheel.screens.friends.FriendsScreen
+import org.app.rewheel.screens.tours.MyTours
 import org.jetbrains.compose.resources.DrawableResource
 
 //import org.app.rewheel.screens.events.
@@ -98,7 +99,7 @@ fun NavBar(
                 iconResBlack = Res.drawable.ic_navigation_black,
                 iconResWhite = Res.drawable.ic_navigation_white,
                 onItemSelected = onItemSelected,
-                screen = HomeScreen(),
+                screen = MyTours(),
                 navigator = navigator
             )
 
