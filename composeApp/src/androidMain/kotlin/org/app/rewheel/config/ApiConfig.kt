@@ -1,6 +1,8 @@
 package org.app.rewheel.config
 
+import org.app.rewheel.BuildConfig
+
 object ApiConfig {
-    const val BASE_URL = "http://10.0.2.2:8080/api/v1"
+    val BASE_URL = BuildConfig.API_URL.trimEnd('/')
     const val TIMEOUT = 30
 }
