@@ -1,12 +1,9 @@
 package org.app.rewheel.models
 
 import kotlinx.serialization.Serializable
-import org.app.rewheel.enums.FriendshipStatus
 
+/** The API always returns the other person as "friend". */
 @Serializable
 data class Friendship(
-    val status: FriendshipStatus,
-    val statusDetail: String? = null,
-    val user: User,
-    val friend: User
+    val friend: User,
 )
