@@ -1,116 +1,60 @@
-package org.app.rewheel.components
+package org.app.rewheel.components.bars
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import appclient.composeapp.generated.resources.Res
-import appclient.composeapp.generated.resources.logo
 import cafe.adriel.voyager.navigator.LocalNavigator
-import org.jetbrains.compose.resources.painterResource
+import cafe.adriel.voyager.navigator.currentOrThrow
+import org.app.rewheel.R
 
-
+/** Shows the logo, or [title] when it is given. */
 @Composable
-fun TopBar(
-    withBackButton: Boolean,
-) {
-    val navigator = LocalNavigator.current!!
-
+fun TopBar(modifier: Modifier = Modifier, title: String? = null, withBackButton: Boolean = true) {
+    val navigator = LocalNavigator.currentOrThrow
     Box(
-        modifier = Modifier
+        modifier = modifier
+            .statusBarsPadding()
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        contentAlignment = Alignment.Center
+            .height(64.dp)
+            .padding(horizontal = 8.dp),
     ) {
         if (withBackButton) {
-            IconButton(
-                onClick = { navigator.pop() },
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .size(42.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Volver",
-                    modifier = Modifier.size(42.dp)
-                )
+            IconButton(onClick = { navigator.pop() }, modifier = Modifier.align(Alignment.CenterStart)) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
             }
         }
-
-        Image(
-            painter = painterResource(Res.drawable.logo),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .height(100.dp)
-                .padding(top = 16.dp, bottom = 16.dp)
-        )
-    }
-}
-
-
-@Composable
-fun TopBarCustomText(
-    text: String,
-    modifier: Modifier = Modifier
-) {
-    val navigator = LocalNavigator.current!!
-
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        elevation = 4.dp
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-        ) {
-            IconButton(
-                onClick = { navigator.pop() },
+        if (title == null) {
+            Image(
+                painter = painterResource(R.drawable.logo),
+                contentDescription = "ReWheel",
                 modifier = Modifier
-                    .size(42.dp)
-                    .align(Alignment.CenterStart)
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Volver",
-                    modifier = Modifier.size(28.dp),
-                )
-            }
-
+                    .height(44.dp)
+                    .align(Alignment.Center),
+            )
+        } else {
             Text(
-                text = text,
-                modifier = Modifier.align(Alignment.Center),
-                style = MaterialTheme.typography.h6.copy(
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(horizontal = 48.dp),
             )
         }
     }

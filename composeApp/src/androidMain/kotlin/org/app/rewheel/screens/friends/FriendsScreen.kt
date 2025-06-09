@@ -1,182 +1,128 @@
 package org.app.rewheel.screens.friends
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Colors
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import appclient.composeapp.generated.resources.Res
-import appclient.composeapp.generated.resources.leaderboard
-import appclient.composeapp.generated.resources.add
+import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
-import org.app.rewheel.components.CustomButtonWithIcon
-import org.app.rewheel.components.TopBar
-import org.app.rewheel.screens.couponstore.CouponStoreScreen
+import cafe.adriel.voyager.navigator.currentOrThrow
 import org.app.rewheel.R
-import org.app.rewheel.components.FriendRow
-import org.app.rewheel.components.NavBar
-import org.app.rewheel.components.common.LoadScreens
-import org.app.rewheel.viewmodels.FriendsViewModel
-import androidx.compose.runtime.*
-import kotlinx.coroutines.launch
+import org.app.rewheel.components.bars.NavBar
+import org.app.rewheel.components.bars.NavTab
+import org.app.rewheel.components.bars.TopBar
+import org.app.rewheel.components.buttons.CustomButton
+import org.app.rewheel.components.common.ConfirmDialog
+import org.app.rewheel.components.common.MessageDialog
+import org.app.rewheel.components.common.StateContent
+import org.app.rewheel.components.friends.FriendRow
+import org.app.rewheel.data.AppContainer
+import org.app.rewheel.models.User
+import org.app.rewheel.state.LoadScreenModel
 
-class FriendsScreen(private val initialSelectedTab: Int = 3)  : Screen {
+data class FriendsData(val me: User, val friends: List<User>, val requests: List<User>)
+
+class FriendsScreenModel : LoadScreenModel<FriendsData>() {
+
+    override suspend fun fetch(): FriendsData {
+        val me = AppContainer.users.me()
+        return FriendsData(me, AppContainer.friends.getFriends(me.uuid), AppContainer.friends.getRequests(me.uuid))
+    }
+
+    fun accept(data: FriendsData, friend: User) = launchAction {
+        AppContainer.friends.accept(data.me.uuid, friend.uuid)
+        updateData { it.copy(friends = it.friends + friend, requests = it.requests - friend) }
+    }
+
+    fun reject(data: FriendsData, friend: User) = launchAction {
+        AppContainer.friends.reject(data.me.uuid, friend.uuid)
+        updateData { it.copy(requests = it.requests - friend) }
+    }
+
+    fun remove(data: FriendsData, friend: User) = launchAction {
+        AppContainer.friends.remove(data.me.uuid, friend.uuid)
+        updateData { it.copy(friends = it.friends - friend) }
+    }
+}
+
+class FriendsScreen : Screen {
     @Composable
     override fun Content() {
-        val scope = rememberCoroutineScope()
-        val navigator = LocalNavigator.current!!
-        var selectedTab by remember { mutableStateOf(initialSelectedTab) }
-        var friendsViewModel = remember { FriendsViewModel() }
+        val navigator = LocalNavigator.currentOrThrow
+        val model = rememberScreenModel { FriendsScreenModel() }
+        val message by model.message.collectAsState()
+        var toRemove by remember { mutableStateOf<User?>(null) }
+        message?.let { MessageDialog("Algo salió mal", it, onDismiss = model::clearMessage) }
 
-        LoadScreens(
-            loadData = {
-                friendsViewModel.fetchUser()
-            },
-            content = { user ->
-                Box(modifier = Modifier.fillMaxSize()) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(bottom = 72.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                                .fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            TopBar(withBackButton = true)
-                        }
-                        Spacer(modifier = Modifier.height(8.dp))
-                        CustomButtonWithIcon(
-                            text = "Nuevo Amigo",
-                            drawableResId = R.drawable.add,
-                            onClick = { navigator.push(SearchFriendsScreen("Hol")) },
-                            backgroundColor = Color(0xFFFF8C42),
-                            modifier = Modifier
-                                .padding(horizontal = 32.dp)
-                                .height(48.dp),
-                            textColor = Color.White
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        CustomButtonWithIcon(
-                            text = "Tabla de posiciones",
-                            drawableResId = R.drawable.leaderboard,
-                            onClick = { navigator.push(LeaderboardScreen()) },
-                            backgroundColor = Color(0xFFFF8C42),
-                            modifier = Modifier
-                                .padding(horizontal = 32.dp)
-                                .height(48.dp),
-                            textColor = Color.White
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Text(
-                            text = "Lista de Amigos",
-                            style = TextStyle(
-                                color = Color.Black,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                            fontSize = 21.sp,
-                            modifier = Modifier.padding(horizontal = 32.dp)
-                        )
-                        Text(
-                            text = "Tus amigos actuales",
-                            style = TextStyle(
-                                color = Color.Gray,
-                                fontWeight = FontWeight.Light,
-                            ),
-                            fontSize = 16.sp,
-                            modifier = Modifier.padding(horizontal = 32.dp, vertical = 4.dp)
-                        )
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(max = 180.dp)
-                                .padding(horizontal = 16.dp)
-                        ) {
-                            items(friendsViewModel.friends.value) { friendship ->
-                                FriendRow(
-                                    friendship = friendship,
-                                    currentUserUuid = user.uuid,
-                                    onAccept = null,
-                                    onDelete = {
-                                        scope.launch {
-                                            friendsViewModel.deleteFriend(friendship.friend.uuid)
-                                        }
-                                    }
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Text(
-                            text = "Solicitudes de Amistad",
-                            style = TextStyle(
-                                color = Color.Black,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                            fontSize = 21.sp,
-                            modifier = Modifier.padding(horizontal = 32.dp)
-                        )
-                        Text(
-                            text = "Personas que quieren ser tus amigos",
-                            style = TextStyle(
-                                color = Color.Gray,
-                                fontWeight = FontWeight.Light,
-                            ),
-                            fontSize = 16.sp,
-                            modifier = Modifier.padding(horizontal = 32.dp, vertical = 4.dp)
-                        )
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(max = 580.dp)
-                                .padding(horizontal = 16.dp)
-                        ) {
-                            items(friendsViewModel.pendingFriends.value) { friendship ->
-                                FriendRow(
-                                    friendship = friendship,
-                                    currentUserUuid = user.uuid,
-                                    onAccept = {
-                                        scope.launch {
-                                            friendsViewModel.acceptFriend(friendship.friend.uuid)
-                                        }
-                                    },
-                                    onReject = {
-                                        scope.launch {
-                                            friendsViewModel.rejectFriend(friendship.friend.uuid)
-                                        }
-                                    }
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                            }
-                        }
-                    }
-                    NavBar(
-                        selectedIndex = selectedTab,
-                        onItemSelected = { selectedTab = it },
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopBar()
+            StateContent(model, modifier = Modifier.weight(1f)) { data ->
+                toRemove?.let { friend ->
+                    ConfirmDialog(
+                        title = "Eliminar amigo",
+                        message = "¿Quieres eliminar a ${friend.displayName} de tus amigos?",
+                        confirmText = "Eliminar",
+                        onConfirm = {
+                            toRemove = null
+                            model.remove(data, friend)
+                        },
+                        onDismiss = { toRemove = null },
                     )
                 }
+                LazyColumn(contentPadding = PaddingValues(horizontal = 24.dp, vertical = 8.dp)) {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            CustomButton("Nuevo amigo", { navigator.push(SearchFriendsScreen()) }, icon = R.drawable.add)
+                            CustomButton(
+                                "Tabla de posiciones",
+                                { navigator.push(LeaderboardScreen()) },
+                                icon = R.drawable.leaderboard,
+                            )
+                        }
+                    }
+                    item { ListTitle("Lista de amigos", if (data.friends.isEmpty()) "Aún no tienes amigos agregados" else "Tus amigos actuales") }
+                    items(data.friends, key = { it.uuid }) { friend ->
+                        FriendRow(friend, removeLabel = "Eliminar amigo", onRemove = { toRemove = friend })
+                    }
+                    item {
+                        ListTitle(
+                            "Solicitudes de amistad",
+                            if (data.requests.isEmpty()) "No tienes solicitudes pendientes" else "Personas que quieren ser tus amigos",
+                        )
+                    }
+                    items(data.requests, key = { "request-${it.uuid}" }) { friend ->
+                        FriendRow(
+                            friend,
+                            removeLabel = "Rechazar solicitud",
+                            onRemove = { model.reject(data, friend) },
+                            onAccept = { model.accept(data, friend) },
+                        )
+                    }
+                }
             }
-        )
+            NavBar(NavTab.FRIENDS)
+        }
+    }
+}
+
+@Composable
+private fun ListTitle(title: String, subtitle: String) {
+    Column(modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleLarge)
+        Text(subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

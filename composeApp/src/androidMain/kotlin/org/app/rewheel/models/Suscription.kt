@@ -7,5 +7,8 @@ import org.app.rewheel.enums.TypePlan
 data class Suscription(
     val uuid: String,
     val plan: TypePlan,
+    val name: String,
+    val period: String,
+    val benefits: List<String>,
     val price: String,
 )

@@ -1,199 +1,82 @@
 package org.app.rewheel.screens.profile
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Divider
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.Switch
-import androidx.compose.material.SwitchDefaults
-import androidx.compose.material.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.material3.Switch
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-
+import cafe.adriel.voyager.navigator.currentOrThrow
 import org.app.rewheel.R
-import org.app.rewheel.components.TopBar
-import org.app.rewheel.components.buttons.ButtonLogout
+import org.app.rewheel.components.bars.TopBar
+import org.app.rewheel.components.buttons.CustomButton
+import org.app.rewheel.components.common.MessageDialog
 import org.app.rewheel.components.settings.SettingsItem
 import org.app.rewheel.components.settings.SettingsSection
-import org.app.rewheel.components.settings.buttonColors
-import org.app.rewheel.components.settings.switchColors
+import org.app.rewheel.data.AppContainer
 import org.app.rewheel.screens.couponstore.MyRewards
+import org.app.rewheel.screens.suscription.SuscriptionScreen
+
+private data class Info(val title: String, val text: String)
+
+private val help = Info(
+    "Ayuda y soporte técnico",
+    "Si el mapa no te ubica, revisa que el GPS esté activo y que ReWheel tenga permiso de ubicación.",
+)
+private val terms = Info(
+    "Términos y condiciones",
+    "ReWheel es un proyecto escolar de demostración. Los negocios, cupones y suscripciones no son reales. " +
+        "Tu ubicación solo se registra mientras haces un recorrido.",
+)
 
 class SettingsScreen : Screen {
-    @OptIn(ExperimentalResourceApi::class)
     @Composable
     override fun Content() {
-        var darkModeEnabled by remember { mutableStateOf(false) }
-        val scrollState = rememberScrollState()
-        val navigator = LocalNavigator.current!!
+        val navigator = LocalNavigator.currentOrThrow
+        val darkMode by AppContainer.session.darkMode.collectAsState()
+        val isDark = darkMode ?: isSystemInDarkTheme()
+        var info by remember { mutableStateOf<Info?>(null) }
+        info?.let { MessageDialog(it.title, it.text, onDismiss = { info = null }) }
 
-        Box(
-            modifier = Modifier.fillMaxSize()
-        ) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopBar(title = "Ajustes")
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.White)
-                    .verticalScroll(scrollState)
-                    .padding(16.dp)
-                    .padding(bottom = 80.dp)
+                    .verticalScroll(rememberScrollState())
+                    .navigationBarsPadding()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {
-                TopBar(withBackButton = true)
-                Text(
-                    text = "Ajustes",
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(bottom = 24.dp)
-                )
-                Text(
-                    text = "Cuenta",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                SettingsSection {
-                    SettingsItem(
-                        icon = {
-                            Image(
-                                painter = painterResource(id = R.drawable.profile),
-                                contentDescription = "Icono Perfil",
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        title = "Editar perfil",
-                        onClick = { navigator.push(EditProfileScreen())  }
-                    )
-                    Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
-                    SettingsItem(
-                        icon = {
-                            Image(
-                                painter = painterResource(id = R.drawable.subscription),
-                                contentDescription = "Icono de cupones",
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        title = "Mis cupones",
-                        onClick = { navigator.push(MyRewards())  }
-                    )
-                    Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
-                    SettingsItem(
-                        icon = {
-                            Image(
-                                painter = painterResource(id = R.drawable.security),
-                                contentDescription = "Suscripcion",
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        title = "Suscripción",
-                        onClick = {  }
-                    )
+                SettingsSection("Cuenta") {
+                    SettingsItem(R.drawable.profile, "Editar perfil", onClick = { navigator.push(EditProfileScreen()) })
+                    SettingsItem(R.drawable.coupons, "Mis cupones", onClick = { navigator.push(MyRewards()) })
+                    SettingsItem(R.drawable.subscription, "Suscripción", onClick = { navigator.push(SuscriptionScreen()) })
                 }
-                Spacer(modifier = Modifier.height(24.dp))
-                Text(
-                    text = "Soporte",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                SettingsSection {
-                    SettingsItem(
-                        icon = {
-                            Image(
-                                painter = painterResource(id = R.drawable.help),
-                                contentDescription = "Ayuda",
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        title = "Ayuda y soporte técnico",
-                        onClick = {  }
-                    )
-                    Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
-                    SettingsItem(
-                        icon = {
-                            Image(
-                                painter = painterResource(id = R.drawable.terms),
-                                contentDescription = "Terminos exclamation",
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        title = "Términos y condiciones",
-                        onClick = {  }
-                    )
+                SettingsSection("Soporte") {
+                    SettingsItem(R.drawable.help, help.title, onClick = { info = help })
+                    SettingsItem(R.drawable.terms, terms.title, onClick = { info = terms })
                 }
-                Spacer(modifier = Modifier.height(24.dp))
-                Text(
-                    text = "Sistema",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                SettingsSection {
-                    SettingsItem (
-                        icon = {
-                            Image(
-                                painter = painterResource(id = R.drawable.language),
-                                contentDescription = "Lenguage",
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        title = "Idioma",
-                        onClick = { }
-                    )
-                    Divider(color = Color.LightGray.copy(alpha = 0.3f), thickness = 1.dp)
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 16.dp)
-                    ) {
-                        Switch(
-                            checked = darkModeEnabled,
-                            onCheckedChange = {
-                                darkModeEnabled = it
-                            },
-                            modifier = Modifier.padding(start = 3.dp),
-                            colors = switchColors(
-                                checkedThumbColor = Color(0xFFFF7F50),
-                                checkedTrackColor = Color(0xFFFFC0A6)
-                            )
-                        )
-                        Text(
-                            text = "Modo Oscuro",
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(start = 16.dp),
-                            fontSize = 16.sp
-                        )
+                SettingsSection("Sistema") {
+                    SettingsItem(R.drawable.language, "Idioma", subtitle = "Español")
+                    SettingsItem(R.drawable.security, "Modo oscuro") {
+                        Switch(checked = isDark, onCheckedChange = AppContainer.session::setDarkMode)
                     }
                 }
+                CustomButton("Cerrar sesión", onClick = AppContainer.auth::logout)
             }
-
-            // Button positioned at bottom
-            ButtonLogout(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp)
-            )
         }
     }
 }

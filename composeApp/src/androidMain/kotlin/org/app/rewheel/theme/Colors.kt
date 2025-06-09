@@ -1,11 +1,12 @@
 package org.app.rewheel.theme
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 val PrimaryColor = Color(0xFFFF7728)
 val SecondaryColor = Color(0xFFFFA45C)
 val TertiaryColor = Color(0xFFCC5E20)
-val GradientColor = Color(0xFFFFC9AB).copy(alpha = 0.6f)
+val PeachColor = Color(0xFFFEDED4)
+val SuccessColor = Color(0xFF3C8D4F)
 
-val BackgroundColorLight = Color(0xFFFFFFFF)
-val BackgroundColorDark = Color(0xFF121212)
+val OrangeGradient = Brush.linearGradient(listOf(Color(0xFFFF5C02), Color(0xFFF5853F)))

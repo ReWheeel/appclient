@@ -22,7 +22,6 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material)
             implementation(compose.ui)
-            implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.lifecycle.viewmodel)
@@ -34,8 +33,6 @@ kotlin {
             implementation(libs.ktor.serialization.json)
 
             implementation(libs.voyager.navigator)
-            implementation(libs.voyager.koin)
-            implementation(libs.voyager.transitions)
 
             implementation(libs.bignum)
             implementation(libs.multiplatform.settings)
