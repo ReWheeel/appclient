@@ -35,6 +35,7 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import org.app.rewheel.R
 import org.app.rewheel.components.buttons.CustomButton
+import org.app.rewheel.components.common.Logo
 import org.app.rewheel.components.common.MessageDialog
 import org.app.rewheel.components.inputs.CustomTextField
 import org.app.rewheel.components.inputs.PasswordField
@@ -72,7 +73,7 @@ class LoginScreen : Screen {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Image(painterResource(R.drawable.logo), contentDescription = "ReWheel", modifier = Modifier.width(200.dp), contentScale = ContentScale.FillWidth)
+                Logo(modifier = Modifier.width(200.dp).height(65.dp))
                 Text("¡Bienvenido!", style = MaterialTheme.typography.headlineSmall)
                 CustomTextField(email, { email = it }, "Correo electrónico", keyboardType = KeyboardType.Email)
                 PasswordField(password, { password = it })

@@ -1,6 +1,5 @@
 package org.app.rewheel.components.bars
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,12 +14,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import org.app.rewheel.R
+import org.app.rewheel.components.common.Logo
 
 /** Shows the logo, or [title] when it is given. */
 @Composable
@@ -39,9 +37,7 @@ fun TopBar(modifier: Modifier = Modifier, title: String? = null, withBackButton:
             }
         }
         if (title == null) {
-            Image(
-                painter = painterResource(R.drawable.logo),
-                contentDescription = "ReWheel",
+            Logo(
                 modifier = Modifier
                     .height(44.dp)
                     .align(Alignment.Center),

@@ -71,8 +71,8 @@ class SettingsScreen : Screen {
                 }
                 SettingsSection("Sistema") {
                     SettingsItem(R.drawable.language, "Idioma", subtitle = "Español")
-                    SettingsItem(R.drawable.security, "Modo oscuro") {
-                        Switch(checked = isDark, onCheckedChange = AppContainer.session::setDarkMode)
+                    SettingsItem(R.drawable.security, "Modo oscuro", onClick = { AppContainer.session.setDarkMode(!isDark) }) {
+                        Switch(checked = isDark, onCheckedChange = null)
                     }
                 }
                 CustomButton("Cerrar sesión", onClick = AppContainer.auth::logout)
