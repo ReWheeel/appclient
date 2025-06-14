@@ -1,95 +1,79 @@
 package org.app.rewheel.screens.friends
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.screen.Screen
-import kotlinx.coroutines.launch
-import org.app.rewheel.components.TopBarCustomText
-import org.app.rewheel.components.common.LoadScreens
+import org.app.rewheel.components.bars.TopBar
+import org.app.rewheel.components.common.EmptyMessage
+import org.app.rewheel.components.common.MessageDialog
+import org.app.rewheel.components.common.StateContent
 import org.app.rewheel.components.friends.UserCard
 import org.app.rewheel.components.inputs.CustomTextField
+import org.app.rewheel.data.AppContainer
 import org.app.rewheel.models.User
-import org.app.rewheel.viewmodels.FriendsViewModel
+import org.app.rewheel.state.LoadScreenModel
 
-class SearchFriendsScreen(private val initialName: String) : Screen {
+data class SearchData(val me: User, val users: List<User>)
+
+class SearchFriendsScreenModel : LoadScreenModel<SearchData>() {
+
+    override suspend fun fetch(): SearchData {
+        val me = AppContainer.users.me()
+        return SearchData(me, AppContainer.friends.getSuggestions(me.uuid).filter { it.uuid != me.uuid })
+    }
+
+    fun add(data: SearchData, user: User) = launchAction {
+        AppContainer.friends.sendRequest(data.me.uuid, user.uuid)
+        updateData { it.copy(users = it.users - user) }
+    }
+}
+
+class SearchFriendsScreen : Screen {
     @Composable
     override fun Content() {
-        var searchText by remember { mutableStateOf("") }
-        val friendsViewModel = remember { FriendsViewModel() }
-        val scope = rememberCoroutineScope()
+        val model = rememberScreenModel { SearchFriendsScreenModel() }
+        val busy by model.busy.collectAsState()
+        val message by model.message.collectAsState()
+        var search by rememberSaveable { mutableStateOf("") }
+        message?.let { MessageDialog("Algo salió mal", it, onDismiss = model::clearMessage) }
 
-        var myUser by remember { mutableStateOf<User?>(null) }
-        var userList by remember { mutableStateOf<List<User>>(emptyList()) }
-        val loadingStates = remember { mutableStateMapOf<String, Boolean>() }
-
-        val filteredUsers =
-                remember(searchText, userList) {
-                    if (searchText.isBlank()) {
-                        userList
-                    } else {
-                        userList.filter { user ->
-                            user?.name?.contains(searchText, ignoreCase = true) == true ||
-                                    user.nickname?.contains(searchText, ignoreCase = true) == true
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopBar(title = "Buscar amigos")
+            StateContent(model) { data ->
+                val users = data.users.filter {
+                    it.name.orEmpty().contains(search.trim(), ignoreCase = true) ||
+                        it.nickname.orEmpty().contains(search.trim(), ignoreCase = true)
+                }
+                Column {
+                    CustomTextField(
+                        search, { search = it }, "Buscar por nombre o apodo",
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                    if (users.isEmpty()) EmptyMessage("Sin resultados", "No encontramos a nadie con ese nombre.")
+                    LazyColumn(
+                        contentPadding = PaddingValues(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(users, key = { it.uuid }) { user ->
+                            UserCard(user, enabled = !busy, onAdd = { model.add(data, user) })
                         }
                     }
                 }
-
-        LoadScreens(
-                loadData = {
-                    val me = friendsViewModel.fetchUser()
-                    myUser = me
-                    userList = friendsViewModel.getUserForSearch().filter { it.uuid != me.uuid }
-                },
-                content = {
-                    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-                        TopBarCustomText(text = "Buscar amigos")
-
-                        CustomTextField(
-                                value = searchText,
-                                onValueChange = { searchText = it },
-                                label = "Buscar por nombre o apodo",
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                        )
-
-                        LazyColumn(modifier = Modifier.fillMaxSize()) {
-                            items(filteredUsers) { user ->
-                                val isLoading = loadingStates[user.uuid] == true
-
-                                UserCard(
-                                        user = user,
-                                        isLoading = isLoading,
-                                        onClick = {
-                                            scope.launch {
-                                                loadingStates[user.uuid] = true
-                                                friendsViewModel.addFriend(user.uuid)
-                                                userList =
-                                                        userList.filterNot { it.uuid == user.uuid }
-                                                loadingStates.remove(user.uuid)
-                                            }
-                                        }
-                                )
-                                Spacer(modifier = Modifier.height(12.dp))
-                            }
-                        }
-                    }
-                }
-        )
+            }
+        }
     }
 }

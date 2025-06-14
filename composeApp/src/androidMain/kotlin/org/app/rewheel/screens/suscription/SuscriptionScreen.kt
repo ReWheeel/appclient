@@ -3,248 +3,187 @@ package org.app.rewheel.screens.suscription
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.RadioButton
-import androidx.compose.material.RadioButtonDefaults
-import androidx.compose.material.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.runtime.*
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
+import cafe.adriel.voyager.core.model.rememberScreenModel
+import cafe.adriel.voyager.core.screen.Screen
 import org.app.rewheel.R
-import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.app.rewheel.components.bars.TopBar
+import org.app.rewheel.components.buttons.CustomButton
+import org.app.rewheel.components.common.MessageDialog
+import org.app.rewheel.components.common.StateContent
+import org.app.rewheel.data.AppContainer
+import org.app.rewheel.enums.TypePlan
+import org.app.rewheel.models.Suscription
+import org.app.rewheel.state.LoadScreenModel
+import org.app.rewheel.utils.formatPrice
 
-@OptIn(ExperimentalResourceApi::class)
-@Composable
-fun SuscriptionScreen(onBackClicked: () -> Unit) {
-    val subscriptionOptions = listOf(
-        SubscriptionOption("Anual", "$1500.00", "cada año", "-65% de descuento", true),
-        SubscriptionOption("Mensual", "$172.00", "cada mes", "-10% de descuento", false),
-        SubscriptionOption("Gratis", "$0.00", "por siempre", null, false)
-    )
+private const val MONTHS_IN_YEAR = 12
 
-    val benefits = listOf(
-        "Eventos ilimitados",
-        "Libre de anuncios",
-        "Puntajes dobles"
-    )
+data class SuscriptionData(val current: TypePlan, val plans: List<Suscription>) {
 
-    var selectedOption by remember { mutableStateOf(subscriptionOptions[0]) }
+    val benefits: List<String> get() = plans.flatMap { it.benefits }.distinct()
 
-    val orangeColor = Color(0xFFFF8A3D)
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(vertical = 8.dp)
-        ) {
-            IconButton(onClick = onBackClicked) {
-                Icon(
-                    imageVector = Icons.Default.ArrowBack,
-                    contentDescription = "Volver atrás"
-                )
-            }
-
-            Text(
-                text = "Escoge\ntu suscripcion",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(start = 8.dp)
-            )
+    /** How much cheaper the yearly plan is than paying every month, in percent. */
+    val yearlyDiscount: Int
+        get() {
+            val month = price(TypePlan.PREMIUM) ?: return 0
+            val year = price(TypePlan.PREMIUM_PLUS) ?: return 0
+            return if (month == 0.0) 0 else ((1 - year / (month * MONTHS_IN_YEAR)) * 100).toInt()
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+    private fun price(plan: TypePlan) = plans.find { it.plan == plan }?.price?.toDoubleOrNull()
+}
 
-        Text(
-            text = "¡Disfruta de ventajas únicas!",
-            color = Color.Gray,
-            fontSize = 16.sp
-        )
+class SuscriptionScreenModel : LoadScreenModel<SuscriptionData>() {
 
-        Spacer(modifier = Modifier.height(24.dp))
+    override suspend fun fetch() = SuscriptionData(
+        current = AppContainer.users.me().suscription?.plan ?: TypePlan.BASIC,
+        plans = AppContainer.suscriptions.getPlans().sortedByDescending { it.plan },
+    )
 
-        Column(Modifier.selectableGroup()) {
-            subscriptionOptions.forEach { option ->
-                Box {
-                    SubscriptionOptionItem(
-                        option = option,
-                        selected = option == selectedOption,
-                        orangeColor = orangeColor,
-                        onSelected = { selectedOption = option }
-                    )
+    fun subscribe(suscription: Suscription) = launchAction {
+        AppContainer.suscriptions.subscribe(suscription.uuid)
+        updateData { it.copy(current = suscription.plan) }
+    }
+}
 
-                    // Mostrar la estrella cuando la opción está seleccionada
-                    if (option == selectedOption) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .size(20.dp)
-                                .offset(x = (8).dp, y = (-8).dp)
-                                .align(Alignment.TopEnd)
-                                .zIndex(1f)
-                                .background(orangeColor, CircleShape)
-                        ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.white_star),
-                                contentDescription = "estrella blanca",
-                                modifier = Modifier.size(14.dp)
-                            )
+class SuscriptionScreen : Screen {
+    @Composable
+    override fun Content() {
+        val model = rememberScreenModel { SuscriptionScreenModel() }
+        val busy by model.busy.collectAsState()
+        val message by model.message.collectAsState()
+        message?.let { MessageDialog("No pudimos cambiar tu plan", it, onDismiss = model::clearMessage) }
+
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopBar(title = "Suscripción")
+            StateContent(model) { data ->
+                var selected by remember(data.current) { mutableStateOf(data.current) }
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .navigationBarsPadding()
+                        .padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    if (data.current == TypePlan.BASIC) {
+                        Text("Escoge tu suscripción", style = MaterialTheme.typography.headlineSmall)
+                        Text("¡Disfruta de ventajas únicas!", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    } else {
+                        Text(
+                            "¡Bienvenido a ReWheel Pro!",
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Text("Disfruta beneficios exclusivos y lleva tus recorridos al siguiente nivel. 🔥")
+                    }
+                    Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        data.plans.forEach { plan ->
+                            PlanOption(plan, data, selected = plan.plan == selected, onSelect = { selected = plan.plan })
                         }
                     }
+                    Text("Beneficios de pago:", style = MaterialTheme.typography.titleMedium)
+                    data.benefits.forEach { Benefit(it) }
+                    CustomButton(
+                        text = if (selected == data.current) "Es tu plan actual" else "Cambiar de plan",
+                        enabled = selected != data.current,
+                        loading = busy,
+                        onClick = { data.plans.find { it.plan == selected }?.let(model::subscribe) },
+                    )
+                    Text(
+                        "Versión de demostración: no se realiza ningún cobro.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
-
-                Spacer(modifier = Modifier.height(16.dp))
             }
         }
+    }
+}
 
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Text(
-            text = "Beneficios:",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        benefits.forEach { benefit ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(vertical = 4.dp)
-            ) {
-                Image(
-                    painter = painterResource(id  = R.drawable.orange_star),
-                    contentDescription = "estrella naranja",
-                    modifier = Modifier.size(24.dp)
-                )
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                Text(
-                    text = benefit,
-                    fontSize = 16.sp
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        Button(
-            onClick = { /* Implementar acción de suscripción */ },
+@Composable
+private fun PlanOption(suscription: Suscription, data: SuscriptionData, selected: Boolean, onSelect: () -> Unit) {
+    Box {
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp),
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(backgroundColor = orangeColor)
-        ) {
-            Text(
-                text = "Suscribirse",
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color.White
-            )
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-    }
-}
-
-@OptIn(ExperimentalResourceApi::class)
-@Composable
-fun SubscriptionOptionItem(
-    option: SubscriptionOption,
-    selected: Boolean,
-    orangeColor: Color,
-    onSelected: () -> Unit
-) {
-    val backgroundColor = if (selected) orangeColor.copy(alpha = 0.2f) else Color.Transparent
-    val borderColor = if (selected) orangeColor else Color.LightGray
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
-            .background(backgroundColor)
-            .selectable(
-                selected = selected,
-                onClick = onSelected,
-                role = Role.RadioButton
-            )
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        RadioButton(
-            selected = selected,
-            onClick = null,
-            colors = RadioButtonDefaults.colors(
-                selectedColor = orangeColor,
-                unselectedColor = Color.Gray
-            )
-        )
-
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 8.dp)
-        ) {
-            Text(
-                text = option.name,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp
-            )
-
-            if (option.discount != null) {
-                Text(
-                    text = option.discount,
-                    color = orangeColor,
-                    fontSize = 14.sp
+                .clip(MaterialTheme.shapes.medium)
+                .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+                .border(
+                    1.dp,
+                    if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                    MaterialTheme.shapes.medium,
                 )
+                .selectable(selected, role = Role.RadioButton, onClick = onSelect)
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            RadioButton(selected = selected, onClick = null)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(suscription.name, style = MaterialTheme.typography.titleMedium)
+                if (suscription.plan == TypePlan.PREMIUM_PLUS && data.yearlyDiscount > 0) {
+                    Text("Ahorra ${data.yearlyDiscount}%", color = MaterialTheme.colorScheme.primary)
+                }
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(formatPrice(suscription.price), style = MaterialTheme.typography.titleMedium)
+                Text(suscription.period, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-
-        Column(
-            horizontalAlignment = Alignment.End
-        ) {
-            Text(
-                text = option.price,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp
-            )
-
-            Text(
-                text = option.frequency,
-                color = Color.Gray,
-                fontSize = 14.sp
+        if (selected) {
+            Image(
+                painterResource(R.drawable.white_star),
+                contentDescription = null,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 8.dp, y = (-8).dp)
+                    .size(24.dp)
+                    .background(MaterialTheme.colorScheme.primary, CircleShape)
+                    .padding(4.dp),
             )
         }
     }
 }
 
-data class SubscriptionOption(
-    val name: String,
-    val price: String,
-    val frequency: String,
-    val discount: String?,
-    val isRecommended: Boolean
-)
+@Composable
+private fun Benefit(text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Image(painterResource(R.drawable.orange_star), contentDescription = null, modifier = Modifier.size(24.dp))
+        Text(text)
+    }
+}
