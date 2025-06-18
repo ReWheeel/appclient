@@ -1,73 +1,68 @@
 package org.app.rewheel.components.friends
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.Text
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import appclient.composeapp.generated.resources.Res
-import appclient.composeapp.generated.resources.crown
-import com.ionspin.kotlin.bignum.integer.BigInteger
+import org.app.rewheel.R
 import org.app.rewheel.components.common.UserProfileImage
 import org.app.rewheel.models.User
-import org.jetbrains.compose.resources.painterResource
+import org.app.rewheel.utils.formatPoints
 
+/** Expects the users sorted by points. */
 @Composable
-fun Podium(users: List<User>, currentUserId: String?) {
-    val first = users.getOrNull(0)
-    val second = users.getOrNull(1)
-    val third = users.getOrNull(2)
-
+fun Podium(users: List<User>, currentUserId: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.Bottom
+        verticalAlignment = Alignment.Bottom,
     ) {
-        second?.let { PodiumItem(it, position = 2, crown = false, height = 10.dp, currentUserId) }
-        first?.let { PodiumItem(it, position = 1, crown = true, height = 50.dp, currentUserId) }
-        third?.let { PodiumItem(it, position = 3, crown = false, height = 10.dp, currentUserId) }
+        // The first place goes in the middle
+        listOf(1, 0, 2).forEach { index ->
+            users.getOrNull(index)?.let { PodiumItem(it, position = index + 1, isCurrentUser = it.uuid == currentUserId) }
+        }
     }
 }
 
 @Composable
-fun PodiumItem(user: User, position: Int, crown: Boolean, height: Dp, currentUserId: String?) {
-    val isCurrentUser = user.uuid == currentUserId
-
+private fun PodiumItem(user: User, position: Int, isCurrentUser: Boolean) {
+    val isFirst = position == 1
     Column(
         modifier = Modifier
-            .width(80.dp)
-            .padding(top = 8.dp)
-            .offset(y = -height),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .width(104.dp)
+            .padding(bottom = if (isFirst) 32.dp else 0.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (crown) {
-            Image(
-                painter = painterResource(Res.drawable.crown),
-                contentDescription = "corona",
-                modifier = Modifier.size(24.dp)
-            )
+        if (isFirst) {
+            Image(painterResource(R.drawable.crown), contentDescription = null, modifier = Modifier.size(32.dp))
         }
-        UserProfileImage(user, size = 60, onClick = {})
-        Text(text = "$position", fontWeight = FontWeight.Bold)
-        Text(text = user.nickname ?: user.name ?: "Desconocido", fontSize = 12.sp)
-        Text(text = "${user.points ?: BigInteger.ZERO} pts", fontSize = 12.sp)
-        if (isCurrentUser) {
-            Text(text = "Tú", fontSize = 10.sp, color = Color(0xFFFF9800))
-        }
+        UserProfileImage(
+            user.photo,
+            size = if (isFirst) 84.dp else 64.dp,
+            modifier = Modifier.border(3.dp, MaterialTheme.colorScheme.primary, CircleShape),
+        )
+        Text("$position", style = MaterialTheme.typography.titleMedium)
+        Text(if (isCurrentUser) "Tú" else user.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            "${formatPoints(user.points ?: 0)} pts",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }

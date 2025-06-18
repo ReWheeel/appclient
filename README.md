@@ -1,21 +1,65 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Web.
+# ReWheel
 
-* `/composeApp` is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - `commonMain` is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    `iosMain` would be the right folder for such calls.
+Android app that turns bike rides into points you can exchange for coupons from
+local businesses. It works with the ReWheel API, in the `apiservice` repository.
 
-* `/iosApp` contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform, 
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+![ReWheel](docs/cover.jpg)
 
+It started as a university team project and was later finished as a personal
+portfolio project. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html),
-[Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform/#compose-multiplatform),
-[Kotlin/Wasm](https://kotl.in/wasm/)…
+## Features
 
-We would appreciate your feedback on Compose/Web and Kotlin/Wasm in the public Slack channel [#compose-web](https://slack-chats.kotlinlang.org/c/compose-web).
-If you face any issues, please report them on [GitHub](https://github.com/JetBrains/compose-multiplatform/issues).
+- Records rides with GPS on a map, also with the screen off
+- Points for each ride, calculated by the server
+- Coupon store with categories and redeemed coupons
+- Group rides with route and participants
+- Friends, requests and leaderboard
+- Subscription plans that double the points
+- Light and dark theme
 
-You can open the web application by running the `:composeApp:wasmJsBrowserDevelopmentRun` Gradle task.
+| Ride | Route | Coupon | Event |
+|---|---|---|---|
+| ![](docs/screenshots/ride.jpg) | ![](docs/screenshots/route.jpg) | ![](docs/screenshots/coupon.jpg) | ![](docs/screenshots/event.jpg) |
+
+| Friends | Leaderboard | Plans | Dark theme |
+|---|---|---|---|
+| ![](docs/screenshots/friends.jpg) | ![](docs/screenshots/leaderboard.jpg) | ![](docs/screenshots/plans.jpg) | ![](docs/screenshots/dark.jpg) |
+
+## Stack
+
+Kotlin, Jetpack Compose (Material 3), Voyager, Ktor, Coil, osmdroid with
+OpenStreetMap, and Google Play Services Location.
+
+## Run it
+
+1. Start the API with Docker, following its README.
+2. Open this project in Android Studio and run `composeApp` on an emulator.
+3. Log in with `demo@rewheel.app` / `Demo1234`.
+
+The app looks for the API on the computer that runs the emulator. For a real
+phone, use the address of your computer:
+
+```sh
+./gradlew installDebug -PapiUrl=http://192.168.1.10:8080/api/v1/
+```
+
+Docker Compose publishes the API only on `127.0.0.1`, so change that port in
+`docker-compose.yml` to reach it from the phone.
+
+## Structure
+
+```
+data/        HTTP client, session and one repository per resource
+state/       loading, error and success states shared by the screens
+tracking/    foreground service that records the ride
+screens/     one screen with its screen model per file
+components/  reusable pieces of the interface
+```
+
+## Known limits
+
+- Businesses, coupons and subscriptions are sample data, no payment is taken.
+- Login with Google, Facebook and X is not available yet.
+- A ride is lost if Android closes the app before it is saved.
+- The debug setup uses HTTP. A public release needs an HTTPS API.

@@ -3,14 +3,11 @@ package org.app.rewheel.models
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class Business (
+data class Business(
     val uuid: String,
     val name: String,
-    val email: String,
-    val category: String,
-    val location: String,
-    val phone: String,
-    val website: String,
-    val status: Boolean,
-    val rewards: List<Reward>? = emptyList(),
+    val category: String? = null,
+    val location: String? = null,
+    val phone: String? = null,
+    val website: String? = null,
 )

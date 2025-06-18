@@ -1,102 +1,58 @@
 package org.app.rewheel.screens.tours
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.Text
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
-import org.app.rewheel.components.NavBar
-import org.app.rewheel.components.TopBar
-import org.app.rewheel.components.common.LoadScreens
+import cafe.adriel.voyager.navigator.currentOrThrow
+import org.app.rewheel.components.bars.NavBar
+import org.app.rewheel.components.bars.NavTab
+import org.app.rewheel.components.bars.TopBar
+import org.app.rewheel.components.common.EmptyMessage
+import org.app.rewheel.components.common.StateContent
 import org.app.rewheel.components.maps.RouteItem
+import org.app.rewheel.data.AppContainer
 import org.app.rewheel.models.Route
-import org.app.rewheel.viewmodels.LiveTourViewModel
+import org.app.rewheel.state.LoadScreenModel
 
-class MyTours(private val initialSelectedTab: Int = 2): Screen {
+class MyToursScreenModel : LoadScreenModel<List<Route>>() {
+    override suspend fun fetch() = AppContainer.routes.getMine(AppContainer.users.me().uuid)
+}
+
+class MyTours : Screen {
     @Composable
     override fun Content() {
-        val scrollState = rememberScrollState()
-        val scope = rememberCoroutineScope()
-        val navigator = LocalNavigator.current!!
-        var selectedTab by remember { mutableStateOf(initialSelectedTab) }
-        val context = LocalContext.current
-        var tourViewModel = remember { LiveTourViewModel(context) }
+        val navigator = LocalNavigator.currentOrThrow
+        val model = rememberScreenModel { MyToursScreenModel() }
 
-        LoadScreens(
-            loadData = {
-                tourViewModel.fetchMyRoutes()
-            },
-            content = {
-                routes: List<Route>? ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.White)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .padding(bottom = 8.dp)
-                    ) {
-                        TopBar(withBackButton = true)
-
-                        Text(
-                            text = "Mis Rutas",
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(16.dp)
-                        )
-
-                        if (routes.isNullOrEmpty()) {
-                            Text(
-                                text = "No tienes rutas guardadas",
-                                fontSize = 16.sp,
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                                color = Color.Gray
-                            )
-                        } else {
-                            Column(
-                                modifier = Modifier.fillMaxSize()
-                            ) {
-                                for (route in routes ?: emptyList()) {
-                                    RouteItem(
-                                        route = route,
-                                        onClick = {
-                                            navigator.push(TourDetails(route.uuid))
-                                        },
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    NavBar(
-                        selectedIndex = selectedTab,
-                        onItemSelected = { selectedTab = it },
-                        modifier = Modifier.fillMaxWidth()
-                    )
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopBar()
+            Text("Mis rutas", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(16.dp))
+            StateContent(model, modifier = Modifier.weight(1f)) { routes ->
+                if (routes.isEmpty()) {
+                    EmptyMessage("Aún no tienes rutas", "Toca la bicicleta para iniciar tu primer recorrido.")
                 }
-
-
+                LazyColumn(
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(routes, key = { it.uuid }) { route ->
+                        RouteItem(route, onClick = { navigator.push(TourDetails(route.uuid)) })
+                    }
+                }
             }
-        )
+            NavBar(NavTab.TOURS)
+        }
     }
 }

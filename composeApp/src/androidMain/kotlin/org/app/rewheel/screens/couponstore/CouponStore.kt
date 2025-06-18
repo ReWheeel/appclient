@@ -3,157 +3,112 @@ package org.app.rewheel.screens.couponstore
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Divider
-import androidx.compose.material.Text
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
-import com.ionspin.kotlin.bignum.integer.BigInteger
-import org.app.rewheel.components.CouponCard
-import org.app.rewheel.components.NavBar
-import org.app.rewheel.components.FiltersRow
-import org.app.rewheel.components.TopBar
-import org.app.rewheel.components.TopBarCustomText
-import org.app.rewheel.components.common.LoadScreens
-import org.app.rewheel.models.Business
+import cafe.adriel.voyager.navigator.currentOrThrow
+import org.app.rewheel.R
+import org.app.rewheel.components.bars.NavBar
+import org.app.rewheel.components.bars.NavTab
+import org.app.rewheel.components.bars.TopBar
+import org.app.rewheel.components.common.EmptyMessage
+import org.app.rewheel.components.common.StateContent
+import org.app.rewheel.components.coupons.CouponCard
+import org.app.rewheel.data.AppContainer
 import org.app.rewheel.models.Reward
-import org.app.rewheel.viewmodels.CouponViewModel
+import org.app.rewheel.state.LoadScreenModel
+import org.app.rewheel.utils.formatPoints
 
+data class CouponStoreData(val points: Long, val rewards: List<Reward>)
 
-class CouponStoreScreen() : Screen {
+class CouponStoreScreenModel : LoadScreenModel<CouponStoreData>() {
+    override suspend fun fetch(): CouponStoreData {
+        val me = AppContainer.users.me()
+        return CouponStoreData(me.points ?: 0, AppContainer.rewards.getAvailable(me.uuid).sortedBy { it.points })
+    }
+}
+
+class CouponStoreScreen : Screen {
     @Composable
     override fun Content() {
-        val navigator = LocalNavigator.current
-        var selectedTab by remember { mutableStateOf(0) }
-        val couponViewModel = CouponViewModel()
-        val primaryColor = androidx.compose.material3.MaterialTheme.colorScheme.primary
+        val navigator = LocalNavigator.currentOrThrow
+        val model = rememberScreenModel { CouponStoreScreenModel() }
+        // null means all of them
+        var category by rememberSaveable { mutableStateOf<String?>(null) }
 
-        LoadScreens(
-            loadData = {
-                couponViewModel.getFilterRewardsForUser()
-            },
-            content = { rewards ->
-                var selectedCategory by remember { mutableStateOf("Todos") }
-                val categories = listOf("Todos", "Alimentos", "Tecnología", "Hogar", "Salud")
-                val user = couponViewModel._currentUser.value
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopBar()
+            StateContent(model, modifier = Modifier.weight(1f)) { store ->
+                val categories = store.rewards.mapNotNull { it.business?.category }.distinct().sorted()
+                val rewards = store.rewards.filter { category == null || it.business?.category == category }
+                LazyColumn(
+                    contentPadding = PaddingValues(vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 16.dp)
-                    ) {
-                        TopBar(withBackButton = true)
-                        Spacer(modifier = Modifier.height(32.dp))
-                        Text(
-                            text = "Tienda de cupones",
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 16.dp)
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Text(
-                            text = "Mis puntos para canjear: ${user?.points ?: 0}",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = primaryColor,
-                            modifier = Modifier.padding(horizontal = 16.dp)
-                        )
-                        Spacer(modifier = Modifier.height(32.dp))
-
-                        Text(
-                            text = "Filtros:",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 22.sp,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                        )
-                        LazyRow(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            items(categories) { category ->
-                                val isSelected = category == selectedCategory
-
-                                Button (
-                                    onClick = { selectedCategory = category },
-
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (isSelected) primaryColor else Color.LightGray,
-                                        contentColor = if (isSelected) Color.White else Color.Black
-                                    ),
-                                    shape = RoundedCornerShape(20.dp),
-                                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp),
-                                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp)
-                                ) {
-                                    Text(text = category, fontSize = 14.sp, color = Color.White)
-                                }
-                            }
-                        }
-                        Spacer(modifier = Modifier.height(32.dp))
-                        Text(
-                            text = "Cupones disponibles:",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 22.sp,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                        )
-                    }
-                    LazyColumn(
-                        modifier = Modifier
-                            .weight(1f)
-                            .padding(horizontal = 16.dp)
-                    ) {
-                        items(rewards) { reward ->
-                            CouponCard(
-                                reward = reward,
-                                onClick = {
-                                    navigator?.push(
-                                        CouponDetailScreen(rewardUuid = reward.uuid)
-                                    )
-                                }
+                    item {
+                        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                            Text("Tienda de cupones", style = MaterialTheme.typography.headlineSmall)
+                            Text(
+                                "Mis puntos para canjear: ${formatPoints(store.points)}",
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Medium,
                             )
-                            Spacer(modifier = Modifier.height(16.dp))
                         }
                     }
-                    NavBar(
-                        selectedIndex = selectedTab,
-                        onItemSelected = { selectedTab = it },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .alpha(1f)
-                    )
+                    item { CategoryFilter(categories, category, onSelect = { category = it }) }
+                    if (rewards.isEmpty()) {
+                        item { EmptyMessage("No hay cupones", "Ya canjeaste todos los de esta categoría.", icon = R.drawable.coupons) }
+                    }
+                    items(rewards, key = { it.uuid }) { reward ->
+                        CouponCard(
+                            reward,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                            onClick = { navigator.push(CouponDetailScreen(reward.uuid)) },
+                        )
+                    }
                 }
             }
-        )
+            NavBar(NavTab.HOME)
+        }
+    }
+}
 
-
+@Composable
+private fun CategoryFilter(categories: List<String>, selected: String?, onSelect: (String?) -> Unit) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items(listOf(null) + categories) { category ->
+            FilterChip(
+                selected = category == selected,
+                onClick = { onSelect(category) },
+                label = { Text(category ?: "Todos") },
+                shape = RoundedCornerShape(20.dp),
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                    selectedLabelColor = Color.White,
+                ),
+            )
+        }
     }
 }

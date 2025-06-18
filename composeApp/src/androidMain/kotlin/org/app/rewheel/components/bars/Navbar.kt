@@ -1,162 +1,106 @@
-package org.app.rewheel.components
+package org.app.rewheel.components.bars
 
-
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.Surface
-import androidx.compose.runtime.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.Image
-import appclient.composeapp.generated.resources.Res
-import org.jetbrains.compose.resources.painterResource
-import appclient.composeapp.generated.resources.ic_home_black
-import appclient.composeapp.generated.resources.ic_home_white
-import appclient.composeapp.generated.resources.ic_calendar_black
-import appclient.composeapp.generated.resources.ic_calendar_white
-import appclient.composeapp.generated.resources.ic_navigation_black
-import appclient.composeapp.generated.resources.ic_navigation_white
-import appclient.composeapp.generated.resources.ic_people_black
-import appclient.composeapp.generated.resources.ic_people_white
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.Navigator
+import cafe.adriel.voyager.navigator.currentOrThrow
+import org.app.rewheel.R
 import org.app.rewheel.components.buttons.ButtonRide
 import org.app.rewheel.screens.HomeScreen
-import org.app.rewheel.screens.LiveTourScreen
 import org.app.rewheel.screens.events.EventsListScreen
 import org.app.rewheel.screens.friends.FriendsScreen
+import org.app.rewheel.screens.tours.LiveTourScreen
 import org.app.rewheel.screens.tours.MyTours
-import org.jetbrains.compose.resources.DrawableResource
 
-//import org.app.rewheel.screens.events.
+enum class NavTab(val label: String, @DrawableRes val icon: Int) {
+    HOME("Inicio", R.drawable.ic_home_black),
+    EVENTS("Eventos", R.drawable.ic_calendar_black),
+    TOURS("Mis rutas", R.drawable.ic_navigation_black),
+    FRIENDS("Amigos", R.drawable.ic_people_black);
 
-// Colores de la UI
-val OrangeColor = Color(0xFFFF7D3B)
-val BlackColor = Color.Black
-val WhiteColor = Color.White
+    fun screen(): Screen = when (this) {
+        HOME -> HomeScreen()
+        EVENTS -> EventsListScreen()
+        TOURS -> MyTours()
+        FRIENDS -> FriendsScreen()
+    }
+}
 
-/**
- * Componente NavBar que permite iconos en lugar central con selección visual
- */
 @Composable
-fun NavBar(
-    selectedIndex: Int,
-    onItemSelected: (Int) -> Unit,
-    modifier: Modifier
-) {
-    val navigator = LocalNavigator.current!!
+fun NavBar(selected: NavTab, modifier: Modifier = Modifier) {
+    val navigator = LocalNavigator.currentOrThrow
+
+    fun open(tab: NavTab) {
+        // Home stays at the bottom of the stack so "back" always returns there
+        if (tab == NavTab.HOME) navigator.replaceAll(HomeScreen())
+        else navigator.replaceAll(listOf(HomeScreen(), tab.screen()))
+    }
+
     Surface(
         modifier = modifier.fillMaxWidth(),
-        elevation = 8.dp,
-        color = Color.White
+        shadowElevation = 12.dp,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Row(
-            modifier = modifier
+            modifier = Modifier
+                .navigationBarsPadding()
                 .fillMaxWidth()
-                .height(80.dp)
+                .height(84.dp)
                 .padding(horizontal = 8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Home
-            NavItem(
-                index = 0,
-                selectedIndex = selectedIndex,
-                iconResBlack = Res.drawable.ic_home_black,
-                iconResWhite = Res.drawable.ic_home_white,
-                onItemSelected = onItemSelected,
-                screen = HomeScreen(),
-                navigator = navigator
-            )
-            // Calendar
-            NavItem(
-                index = 1,
-                selectedIndex = selectedIndex,
-                iconResBlack = Res.drawable.ic_calendar_black,
-                iconResWhite = Res.drawable.ic_calendar_white,
-                onItemSelected = onItemSelected,
-                screen = EventsListScreen(),
-                navigator = navigator
-            )
-            ButtonRide(
-                modifier = Modifier,
-                is_active = false,
-                onClick = {
-                    navigator.push(
-                        LiveTourScreen()
-                    )
-                }
-            )
-            NavItem(
-                index = 2,
-                selectedIndex = selectedIndex,
-                iconResBlack = Res.drawable.ic_navigation_black,
-                iconResWhite = Res.drawable.ic_navigation_white,
-                onItemSelected = onItemSelected,
-                screen = MyTours(),
-                navigator = navigator
-            )
-
-            NavItem(
-                index = 3,
-                selectedIndex = selectedIndex,
-                iconResBlack = Res.drawable.ic_people_black,
-                iconResWhite = Res.drawable.ic_people_white,
-                onItemSelected = onItemSelected,
-                screen = FriendsScreen(),
-                navigator = navigator
-            )
+            NavItem(NavTab.HOME, selected, ::open)
+            NavItem(NavTab.EVENTS, selected, ::open)
+            ButtonRide(isActive = false, onClick = { navigator.push(LiveTourScreen()) })
+            NavItem(NavTab.TOURS, selected, ::open)
+            NavItem(NavTab.FRIENDS, selected, ::open)
         }
     }
 }
 
-/**
- * Componente para cada ítem de la barra de navegación
- */
 @Composable
-fun NavItem(
-    index: Int,
-    selectedIndex: Int,
-    iconResBlack: DrawableResource,
-    iconResWhite: DrawableResource,
-    onItemSelected: (Int) -> Unit,
-    screen: Screen,
-    navigator: Navigator
-) {
-    val isSelected = index == selectedIndex
-
+private fun NavItem(tab: NavTab, selected: NavTab, onOpen: (NavTab) -> Unit) {
+    val isSelected = tab == selected
+    val background by animateColorAsState(
+        if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent, label = "tab"
+    )
     Box(
         modifier = Modifier
             .size(52.dp)
             .clip(CircleShape)
-            .background(if (isSelected) OrangeColor else Color.Transparent)
-            .clickable { navigator.push(screen) },
-        contentAlignment = Alignment.Center
+            .background(background)
+            .clickable(enabled = !isSelected) { onOpen(tab) },
+        contentAlignment = Alignment.Center,
     ) {
-        // Usar el icono blanco cuando está seleccionado, negro cuando no
-        val iconRes = if (isSelected) iconResWhite else iconResBlack
-
-        Image(
-            painter = painterResource(iconRes),
-            contentDescription = null,
-            modifier = Modifier.size(24.dp)
+        Icon(
+            painter = painterResource(tab.icon),
+            contentDescription = tab.label,
+            tint = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(24.dp),
         )
     }
 }
-//Para agregar la navbar se pone esto en la pantalla
-
-//import org.app.rewheel.components.NavBar
-
-//var selectedTab by remember { mutableStateOf(0) }
-
-// Barra de navegación en la parte inferior
-//NavBar(
-//    selectedIndex = selectedTab,
-//    onItemSelected = { selectedTab = it }
-//)
